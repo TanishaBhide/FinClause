@@ -1,0 +1,16 @@
+{
+  "document_id": "MOCK_EXCEPTIONS",
+  "data_origin": "synthetic",
+  "clauses": [
+    {
+      "clause_id": "E001",
+      "page_number": 1,
+      "text": "No foreclosure charges shall apply to floating-rate loans."
+    },
+    {
+      "clause_id": "E002",
+      "page_number": 1,
+      "text": "A foreclosure charge of 4% shall apply to fixed-rate loans."
+    }
+  ]
+}

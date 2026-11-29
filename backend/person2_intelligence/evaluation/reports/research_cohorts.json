@@ -1,0 +1,76 @@
+{
+  "source_rows": 838,
+  "rows": 794,
+  "near_duplicate_exclusions": 44,
+  "split_version": "v2; replaced initial allocation before any model fitting; no metrics used for resplitting",
+  "provenance_hashes_verified": 14,
+  "human_verified": 0,
+  "weak_labels": 794,
+  "uncertain": 619,
+  "blind_test_rows": 47,
+  "splits": {
+    "train": {
+      "rows": 666,
+      "lenders": [
+        "AU Small Finance Bank",
+        "Axis Bank",
+        "Axis Finance",
+        "Bajaj Finance",
+        "Bandhan Bank",
+        "Deutsche Bank India",
+        "RBL Bank",
+        "SMFG India Credit",
+        "Shinhan Bank India",
+        "Ujjivan Small Finance Bank"
+      ],
+      "classes": {
+        "NON_FINANCIAL": 272,
+        "LATE_PAYMENT_PENALTY": 52,
+        "OTHER_FINANCIAL_OBLIGATION": 59,
+        "INTEREST_RATE": 94,
+        "FORECLOSURE_PREPAYMENT_CHARGE": 34,
+        "REPAYMENT_CONDITION": 67,
+        "VARIABLE_INTEREST_RATE": 32,
+        "ADDITIONAL_FEE": 48,
+        "PROCESSING_FEE": 8
+      }
+    },
+    "validation": {
+      "rows": 81,
+      "lenders": [
+        "HDFC Bank",
+        "IndusInd Bank"
+      ],
+      "classes": {
+        "NON_FINANCIAL": 24,
+        "INTEREST_RATE": 8,
+        "VARIABLE_INTEREST_RATE": 3,
+        "REPAYMENT_CONDITION": 11,
+        "PROCESSING_FEE": 1,
+        "FORECLOSURE_PREPAYMENT_CHARGE": 7,
+        "OTHER_FINANCIAL_OBLIGATION": 10,
+        "LATE_PAYMENT_PENALTY": 12,
+        "ADDITIONAL_FEE": 5
+      }
+    },
+    "test": {
+      "rows": 47,
+      "lenders": [
+        "Kotak Mahindra Bank",
+        "Tata Capital"
+      ],
+      "classes": {
+        "NON_FINANCIAL": 26,
+        "OTHER_FINANCIAL_OBLIGATION": 3,
+        "PROCESSING_FEE": 4,
+        "INTEREST_RATE": 4,
+        "REPAYMENT_CONDITION": 6,
+        "ADDITIONAL_FEE": 2,
+        "FORECLOSURE_PREPAYMENT_CHARGE": 2
+      }
+    }
+  },
+  "quarantine_recovered": 0,
+  "recovery_reason": "No automatic text repair justified without PDF transcription review",
+  "teacher_warning": "Keyword performance against its own targets is tautological. Weak agreement is not financial accuracy."
+}

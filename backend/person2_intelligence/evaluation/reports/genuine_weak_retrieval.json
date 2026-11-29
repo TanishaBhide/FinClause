@@ -1,0 +1,1117 @@
+{
+  "cohort": "genuine text with machine topic-proxy relevance; not verified relevance",
+  "queries": 26,
+  "corpus": 794,
+  "judgment_definition": "same ordered-keyword category within same document, excluding self",
+  "weak_judgments": {
+    "AU_P1_6": [
+      "AU_P3_14",
+      "AU_P4_2",
+      "AU_P4_3",
+      "AU_P4_7",
+      "AU_P4_10",
+      "AU_P5_3",
+      "AU_P6_5",
+      "AU_P6_6",
+      "AU_P8_5",
+      "AU_P11_3",
+      "AU_P11_6",
+      "AU_P17_3",
+      "AU_P19_4",
+      "AU_P20_2",
+      "AU_P20_5",
+      "AU_P22_10",
+      "AU_P22_11",
+      "AU_P23_6"
+    ],
+    "AU_P2_1": [
+      "AU_P4_6",
+      "AU_P4_9",
+      "AU_P4_12",
+      "AU_P4_13",
+      "AU_P7_10",
+      "AU_P13_7",
+      "AU_P13_11",
+      "AU_P22_3",
+      "AU_P22_9",
+      "AU_P22_12"
+    ],
+    "AXIS_BANK_P1_7": [
+      "AXIS_BANK_P13_4"
+    ],
+    "AXIS_BANK_P5_2": [
+      "AXIS_BANK_P5_7",
+      "AXIS_BANK_P5_11",
+      "AXIS_BANK_P5_12",
+      "AXIS_BANK_P6_1",
+      "AXIS_BANK_P8_12",
+      "AXIS_BANK_P9_3",
+      "AXIS_BANK_P9_6",
+      "AXIS_BANK_P11_14",
+      "AXIS_BANK_P11_16",
+      "AXIS_BANK_P12_11",
+      "AXIS_BANK_P13_15",
+      "AXIS_BANK_P15_5",
+      "AXIS_BANK_P15_16",
+      "AXIS_BANK_P17_3",
+      "AXIS_BANK_P18_3"
+    ],
+    "AXIS_FIN_P3_2": [
+      "AXIS_FIN_P9_2",
+      "AXIS_FIN_P13_2",
+      "AXIS_FIN_P14_0",
+      "AXIS_FIN_P23_2",
+      "AXIS_FIN_P23_3",
+      "AXIS_FIN_P27_1",
+      "AXIS_FIN_P28_0",
+      "AXIS_FIN_P35_0"
+    ],
+    "AXIS_FIN_P4_0": [
+      "AXIS_FIN_P6_1",
+      "AXIS_FIN_P13_0",
+      "AXIS_FIN_P24_1",
+      "AXIS_FIN_P36_0",
+      "AXIS_FIN_P36_3"
+    ],
+    "BAJAJ_P5_1": [
+      "BAJAJ_P9_13",
+      "BAJAJ_P17_11",
+      "BAJAJ_P22_1"
+    ],
+    "BAJAJ_P7_1": [
+      "BAJAJ_P8_4",
+      "BAJAJ_P8_5",
+      "BAJAJ_P15_2",
+      "BAJAJ_P16_4",
+      "BAJAJ_P18_2",
+      "BAJAJ_P21_0",
+      "BAJAJ_P22_2"
+    ],
+    "BANDHAN_P3_3": [
+      "BANDHAN_P3_4",
+      "BANDHAN_P3_9",
+      "BANDHAN_P3_12",
+      "BANDHAN_P3_17",
+      "BANDHAN_P3_18",
+      "BANDHAN_P3_19"
+    ],
+    "BANDHAN_P3_4": [
+      "BANDHAN_P3_3",
+      "BANDHAN_P3_9",
+      "BANDHAN_P3_12",
+      "BANDHAN_P3_17",
+      "BANDHAN_P3_18",
+      "BANDHAN_P3_19"
+    ],
+    "DEUTSCHE_P1_0": [
+      "DEUTSCHE_P2_12",
+      "DEUTSCHE_P3_12",
+      "DEUTSCHE_P7_14",
+      "DEUTSCHE_P9_18",
+      "DEUTSCHE_P9_19"
+    ],
+    "DEUTSCHE_P2_2": [
+      "DEUTSCHE_P2_11",
+      "DEUTSCHE_P3_8",
+      "DEUTSCHE_P3_9",
+      "DEUTSCHE_P3_10",
+      "DEUTSCHE_P4_12",
+      "DEUTSCHE_P9_12",
+      "DEUTSCHE_P11_24",
+      "DEUTSCHE_P11_27",
+      "DEUTSCHE_P16_4"
+    ],
+    "HDFC_P1_1": [
+      "HDFC_P1_2",
+      "HDFC_P1_12",
+      "HDFC_P2_5",
+      "HDFC_P2_6"
+    ],
+    "HDFC_P1_2": [
+      "HDFC_P1_1",
+      "HDFC_P1_12",
+      "HDFC_P2_5",
+      "HDFC_P2_6"
+    ],
+    "INDUSIND_P1_4": [
+      "INDUSIND_P3_4",
+      "INDUSIND_P4_4",
+      "INDUSIND_P5_3",
+      "INDUSIND_P7_3"
+    ],
+    "INDUSIND_P1_5": [
+      "INDUSIND_P3_5",
+      "INDUSIND_P4_3",
+      "INDUSIND_P8_3",
+      "INDUSIND_P8_4",
+      "INDUSIND_P8_5",
+      "INDUSIND_P10_5"
+    ],
+    "KOTAK_MITC_P1_7": [
+      "KOTAK_MITC_P1_8",
+      "KOTAK_MITC_P3_0",
+      "KOTAK_MITC_P3_1"
+    ],
+    "KOTAK_MITC_P1_8": [
+      "KOTAK_MITC_P1_7",
+      "KOTAK_MITC_P3_0",
+      "KOTAK_MITC_P3_1"
+    ],
+    "RBL_P3_1": [
+      "RBL_P3_3",
+      "RBL_P3_22",
+      "RBL_P3_27",
+      "RBL_P3_28",
+      "RBL_P3_30",
+      "RBL_P3_31",
+      "RBL_P3_32",
+      "RBL_P3_33",
+      "RBL_P3_34",
+      "RBL_P3_42",
+      "RBL_P3_44",
+      "RBL_P5_19",
+      "RBL_P5_36",
+      "RBL_P9_10"
+    ],
+    "RBL_P3_2": [
+      "RBL_P3_4",
+      "RBL_P3_38",
+      "RBL_P3_47",
+      "RBL_P3_48",
+      "RBL_P3_49",
+      "RBL_P5_12"
+    ],
+    "SHINHAN_P5_7": [
+      "SHINHAN_P10_3",
+      "SHINHAN_P12_2",
+      "SHINHAN_P12_7",
+      "SHINHAN_P16_1",
+      "SHINHAN_P18_1",
+      "SHINHAN_P22_1",
+      "SHINHAN_P27_2",
+      "SHINHAN_P28_3",
+      "SHINHAN_P44_6"
+    ],
+    "SHINHAN_P5_8": [
+      "SHINHAN_P10_1",
+      "SHINHAN_P21_2",
+      "SHINHAN_P38_5",
+      "SHINHAN_P38_12"
+    ],
+    "SMFG_P1_5": [
+      "SMFG_P4_5",
+      "SMFG_P8_6"
+    ],
+    "SMFG_P1_7": [
+      "SMFG_P5_1",
+      "SMFG_P6_12",
+      "SMFG_P9_4"
+    ],
+    "TATA_P1_3": [
+      "TATA_P1_16"
+    ],
+    "TATA_P1_4": [
+      "TATA_P1_7",
+      "TATA_P1_17",
+      "TATA_P1_18"
+    ]
+  },
+  "methods": {
+    "lexical": {
+      "metrics": {
+        "1": {
+          "precision_at_k": 0.23076923076923078,
+          "recall_at_k": 0.044230769230769226,
+          "mrr_at_k": 0.23076923076923078,
+          "hit_rate_at_k": 0.23076923076923078
+        },
+        "3": {
+          "precision_at_k": 0.1794871794871795,
+          "recall_at_k": 0.10683760683760683,
+          "mrr_at_k": 0.3269230769230769,
+          "hit_rate_at_k": 0.46153846153846156
+        },
+        "5": {
+          "precision_at_k": 0.20769230769230773,
+          "recall_at_k": 0.1907814407814408,
+          "mrr_at_k": 0.3538461538461538,
+          "hit_rate_at_k": 0.5769230769230769
+        }
+      },
+      "median_search_seconds": 0.01042170001892373,
+      "repeat_seconds": [
+        0.01042170001892373,
+        0.011324999970383942,
+        0.009630899992771447,
+        0.009566400025505573,
+        0.011293000017758459
+      ],
+      "coverage": 1.0
+    },
+    "numpy": {
+      "metrics": {
+        "1": {
+          "precision_at_k": 0.3076923076923077,
+          "recall_at_k": 0.05143467643467643,
+          "mrr_at_k": 0.3076923076923077,
+          "hit_rate_at_k": 0.3076923076923077
+        },
+        "3": {
+          "precision_at_k": 0.25641025641025633,
+          "recall_at_k": 0.1327075702075702,
+          "mrr_at_k": 0.4038461538461539,
+          "hit_rate_at_k": 0.5384615384615384
+        },
+        "5": {
+          "precision_at_k": 0.21538461538461545,
+          "recall_at_k": 0.2245879120879121,
+          "mrr_at_k": 0.4211538461538462,
+          "hit_rate_at_k": 0.6153846153846154
+        }
+      },
+      "median_search_seconds": 0.04223500000080094,
+      "repeat_seconds": [
+        0.04223500000080094,
+        0.07178110000677407,
+        0.022021399985533208,
+        0.04519380000419915,
+        0.01242490002186969
+      ],
+      "coverage": 1.0
+    },
+    "faiss": {
+      "metrics": {
+        "1": {
+          "precision_at_k": 0.3076923076923077,
+          "recall_at_k": 0.05143467643467643,
+          "mrr_at_k": 0.3076923076923077,
+          "hit_rate_at_k": 0.3076923076923077
+        },
+        "3": {
+          "precision_at_k": 0.25641025641025633,
+          "recall_at_k": 0.1327075702075702,
+          "mrr_at_k": 0.4038461538461539,
+          "hit_rate_at_k": 0.5384615384615384
+        },
+        "5": {
+          "precision_at_k": 0.21538461538461545,
+          "recall_at_k": 0.2245879120879121,
+          "mrr_at_k": 0.4211538461538462,
+          "hit_rate_at_k": 0.6153846153846154
+        }
+      },
+      "median_search_seconds": 0.014003299991600215,
+      "repeat_seconds": [
+        0.011723500036168844,
+        0.014003299991600215,
+        0.014333400002215058,
+        0.017948699998669326,
+        0.013500100001692772
+      ],
+      "coverage": 1.0
+    },
+    "hybrid": {
+      "metrics": {
+        "1": {
+          "precision_at_k": 0.23076923076923078,
+          "recall_at_k": 0.040170940170940174,
+          "mrr_at_k": 0.23076923076923078,
+          "hit_rate_at_k": 0.23076923076923078
+        },
+        "3": {
+          "precision_at_k": 0.23076923076923073,
+          "recall_at_k": 0.13525641025641025,
+          "mrr_at_k": 0.3205128205128205,
+          "hit_rate_at_k": 0.46153846153846156
+        },
+        "5": {
+          "precision_at_k": 0.23076923076923084,
+          "recall_at_k": 0.2531135531135531,
+          "mrr_at_k": 0.3647435897435898,
+          "hit_rate_at_k": 0.6538461538461539
+        }
+      },
+      "median_search_seconds": 0.05620430002454668,
+      "repeat_seconds": [
+        0.061182199977338314,
+        0.026702500006649643,
+        0.06257860001642257,
+        0.03606050001690164,
+        0.05620430002454668
+      ],
+      "coverage": 1.0
+    }
+  },
+  "rankings": {
+    "lexical": {
+      "AU_P1_6": [
+        "AU_P4_9",
+        "AU_P2_1",
+        "AU_P8_5",
+        "AU_P3_7",
+        "AU_P4_3"
+      ],
+      "AU_P2_1": [
+        "AU_P1_6",
+        "AU_P3_7",
+        "AU_P4_9",
+        "AU_P1_7",
+        "AU_P4_6"
+      ],
+      "AXIS_BANK_P1_7": [
+        "AXIS_BANK_P6_3",
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P19_4",
+        "AXIS_BANK_P6_5",
+        "AXIS_BANK_P11_16"
+      ],
+      "AXIS_BANK_P5_2": [
+        "AXIS_BANK_P5_7",
+        "AXIS_BANK_P9_13",
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P5_11",
+        "AXIS_BANK_P5_8"
+      ],
+      "AXIS_FIN_P3_2": [
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P6_2",
+        "AXIS_FIN_P24_2",
+        "AXIS_FIN_P15_3",
+        "AXIS_FIN_P24_0"
+      ],
+      "AXIS_FIN_P4_0": [
+        "AXIS_FIN_P15_1",
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P6_2",
+        "AXIS_FIN_P6_0",
+        "AXIS_FIN_P4_3"
+      ],
+      "BAJAJ_P5_1": [
+        "BAJAJ_P16_1",
+        "BAJAJ_P19_1",
+        "BAJAJ_P15_7",
+        "BAJAJ_P18_7",
+        "BAJAJ_P15_5"
+      ],
+      "BAJAJ_P7_1": [
+        "BAJAJ_P10_3",
+        "BAJAJ_P8_1",
+        "BAJAJ_P9_7",
+        "BAJAJ_P5_1",
+        "BAJAJ_P9_6"
+      ],
+      "BANDHAN_P3_3": [
+        "BANDHAN_P3_4",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_0",
+        "BANDHAN_P3_9",
+        "BANDHAN_P3_19"
+      ],
+      "BANDHAN_P3_4": [
+        "BANDHAN_P3_3",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_0",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_1"
+      ],
+      "DEUTSCHE_P1_0": [
+        "DEUTSCHE_P2_4",
+        "DEUTSCHE_P2_7",
+        "DEUTSCHE_P16_4",
+        "DEUTSCHE_P10_17",
+        "DEUTSCHE_P11_12"
+      ],
+      "DEUTSCHE_P2_2": [
+        "DEUTSCHE_P4_0",
+        "DEUTSCHE_P3_8",
+        "DEUTSCHE_P2_11",
+        "DEUTSCHE_P11_24",
+        "DEUTSCHE_P3_10"
+      ],
+      "HDFC_P1_1": [
+        "HDFC_P1_9",
+        "HDFC_P1_2",
+        "HDFC_P2_2",
+        "HDFC_P2_22",
+        "HDFC_P1_17"
+      ],
+      "HDFC_P1_2": [
+        "HDFC_P2_6",
+        "HDFC_P2_1",
+        "HDFC_P1_3",
+        "HDFC_P1_17",
+        "HDFC_P2_21"
+      ],
+      "INDUSIND_P1_4": [
+        "INDUSIND_P1_5",
+        "INDUSIND_P4_3",
+        "INDUSIND_P7_6",
+        "INDUSIND_P8_6",
+        "INDUSIND_P7_3"
+      ],
+      "INDUSIND_P1_5": [
+        "INDUSIND_P4_3",
+        "INDUSIND_P5_3",
+        "INDUSIND_P3_4",
+        "INDUSIND_P1_4",
+        "INDUSIND_P3_3"
+      ],
+      "KOTAK_MITC_P1_7": [
+        "KOTAK_MITC_P1_5",
+        "KOTAK_MITC_P1_10",
+        "KOTAK_MITC_P1_8",
+        "KOTAK_MITC_P2_1",
+        "KOTAK_MITC_P3_4"
+      ],
+      "KOTAK_MITC_P1_8": [
+        "KOTAK_MITC_P3_1",
+        "KOTAK_MITC_P2_3",
+        "KOTAK_MITC_P3_4",
+        "KOTAK_MITC_P3_0",
+        "KOTAK_MITC_P1_7"
+      ],
+      "RBL_P3_1": [
+        "RBL_P1_4",
+        "RBL_P3_37",
+        "RBL_P3_86",
+        "RBL_P3_30",
+        "RBL_P3_92"
+      ],
+      "RBL_P3_2": [
+        "RBL_P3_44",
+        "RBL_P3_23",
+        "RBL_P3_37",
+        "RBL_P3_20",
+        "RBL_P3_28"
+      ],
+      "SHINHAN_P5_7": [
+        "SHINHAN_P6_3",
+        "SHINHAN_P6_2",
+        "SHINHAN_P5_6",
+        "SHINHAN_P18_3",
+        "SHINHAN_P6_1"
+      ],
+      "SHINHAN_P5_8": [
+        "SHINHAN_P18_3",
+        "SHINHAN_P6_1",
+        "SHINHAN_P6_2",
+        "SHINHAN_P10_1",
+        "SHINHAN_P5_6"
+      ],
+      "SMFG_P1_5": [
+        "SMFG_P2_4",
+        "SMFG_P3_1",
+        "SMFG_P1_6",
+        "SMFG_P2_2",
+        "SMFG_P2_7"
+      ],
+      "SMFG_P1_7": [
+        "SMFG_P3_1",
+        "SMFG_P1_4",
+        "SMFG_P1_5",
+        "SMFG_P2_6",
+        "SMFG_P10_2"
+      ],
+      "TATA_P1_3": [
+        "TATA_P2_15",
+        "TATA_P1_2",
+        "TATA_P2_3",
+        "TATA_P1_7",
+        "TATA_P1_18"
+      ],
+      "TATA_P1_4": [
+        "TATA_P1_11",
+        "TATA_P1_18",
+        "TATA_P1_17",
+        "TATA_P1_2",
+        "TATA_P2_16"
+      ]
+    },
+    "numpy": {
+      "AU_P1_6": [
+        "AU_P16_7",
+        "AU_P4_2",
+        "AU_P4_10",
+        "AU_P12_12",
+        "AU_P4_13"
+      ],
+      "AU_P2_1": [
+        "AU_P4_9",
+        "AU_P3_7",
+        "AU_P8_6",
+        "AU_P4_5",
+        "AU_P1_5"
+      ],
+      "AXIS_BANK_P1_7": [
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P6_3",
+        "AXIS_BANK_P18_3",
+        "AXIS_BANK_P9_10",
+        "AXIS_BANK_P13_4"
+      ],
+      "AXIS_BANK_P5_2": [
+        "AXIS_BANK_P5_12",
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P9_16",
+        "AXIS_BANK_P9_13",
+        "AXIS_BANK_P5_8"
+      ],
+      "AXIS_FIN_P3_2": [
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P28_12",
+        "AXIS_FIN_P23_2",
+        "AXIS_FIN_P29_2",
+        "AXIS_FIN_P4_3"
+      ],
+      "AXIS_FIN_P4_0": [
+        "AXIS_FIN_P9_3",
+        "AXIS_FIN_P2_0",
+        "AXIS_FIN_P6_0",
+        "AXIS_FIN_P10_0",
+        "AXIS_FIN_P6_2"
+      ],
+      "BAJAJ_P5_1": [
+        "BAJAJ_P16_1",
+        "BAJAJ_P19_1",
+        "BAJAJ_P8_1",
+        "BAJAJ_P15_7",
+        "BAJAJ_P15_6"
+      ],
+      "BAJAJ_P7_1": [
+        "BAJAJ_P8_4",
+        "BAJAJ_P9_7",
+        "BAJAJ_P10_3",
+        "BAJAJ_P8_1",
+        "BAJAJ_P9_10"
+      ],
+      "BANDHAN_P3_3": [
+        "BANDHAN_P3_4",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_6",
+        "BANDHAN_P3_0",
+        "BANDHAN_P3_9"
+      ],
+      "BANDHAN_P3_4": [
+        "BANDHAN_P3_9",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_3",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_0"
+      ],
+      "DEUTSCHE_P1_0": [
+        "DEUTSCHE_P12_0",
+        "DEUTSCHE_P7_16",
+        "DEUTSCHE_P16_4",
+        "DEUTSCHE_P10_17",
+        "DEUTSCHE_P11_12"
+      ],
+      "DEUTSCHE_P2_2": [
+        "DEUTSCHE_P3_8",
+        "DEUTSCHE_P2_11",
+        "DEUTSCHE_P3_10",
+        "DEUTSCHE_P11_27",
+        "DEUTSCHE_P11_24"
+      ],
+      "HDFC_P1_1": [
+        "HDFC_P1_2",
+        "HDFC_P1_17",
+        "HDFC_P1_0",
+        "HDFC_P2_22",
+        "HDFC_P2_16"
+      ],
+      "HDFC_P1_2": [
+        "HDFC_P1_3",
+        "HDFC_P2_6",
+        "HDFC_P1_17",
+        "HDFC_P3_11",
+        "HDFC_P2_22"
+      ],
+      "INDUSIND_P1_4": [
+        "INDUSIND_P4_3",
+        "INDUSIND_P9_4",
+        "INDUSIND_P5_5",
+        "INDUSIND_P5_6",
+        "INDUSIND_P1_5"
+      ],
+      "INDUSIND_P1_5": [
+        "INDUSIND_P3_4",
+        "INDUSIND_P2_4",
+        "INDUSIND_P1_4",
+        "INDUSIND_P8_4",
+        "INDUSIND_P7_2"
+      ],
+      "KOTAK_MITC_P1_7": [
+        "KOTAK_MITC_P1_5",
+        "KOTAK_MITC_P2_1",
+        "KOTAK_MITC_P1_8",
+        "KOTAK_MITC_P3_0",
+        "KOTAK_MITC_P2_2"
+      ],
+      "KOTAK_MITC_P1_8": [
+        "KOTAK_MITC_P3_4",
+        "KOTAK_MITC_P1_7",
+        "KOTAK_MITC_P2_3",
+        "KOTAK_MITC_P2_4",
+        "KOTAK_MITC_P3_0"
+      ],
+      "RBL_P3_1": [
+        "RBL_P1_4",
+        "RBL_P3_7",
+        "RBL_P3_3",
+        "RBL_P3_92",
+        "RBL_P3_70"
+      ],
+      "RBL_P3_2": [
+        "RBL_P5_3",
+        "RBL_P3_28",
+        "RBL_P3_44",
+        "RBL_P3_9",
+        "RBL_P3_22"
+      ],
+      "SHINHAN_P5_7": [
+        "SHINHAN_P12_6",
+        "SHINHAN_P6_1",
+        "SHINHAN_P22_3",
+        "SHINHAN_P11_3",
+        "SHINHAN_P19_1"
+      ],
+      "SHINHAN_P5_8": [
+        "SHINHAN_P6_1",
+        "SHINHAN_P6_2",
+        "SHINHAN_P8_2",
+        "SHINHAN_P12_7",
+        "SHINHAN_P12_6"
+      ],
+      "SMFG_P1_5": [
+        "SMFG_P1_4",
+        "SMFG_P2_2",
+        "SMFG_P2_6",
+        "SMFG_P1_7",
+        "SMFG_P2_7"
+      ],
+      "SMFG_P1_7": [
+        "SMFG_P2_9",
+        "SMFG_P1_8",
+        "SMFG_P3_1",
+        "SMFG_P2_4",
+        "SMFG_P2_8"
+      ],
+      "TATA_P1_3": [
+        "TATA_P2_1",
+        "TATA_P1_13",
+        "TATA_P1_2",
+        "TATA_P1_11",
+        "TATA_P2_3"
+      ],
+      "TATA_P1_4": [
+        "TATA_P1_17",
+        "TATA_P1_11",
+        "TATA_P1_18",
+        "TATA_P1_3",
+        "TATA_P2_1"
+      ]
+    },
+    "faiss": {
+      "AU_P1_6": [
+        "AU_P16_7",
+        "AU_P4_2",
+        "AU_P4_10",
+        "AU_P12_12",
+        "AU_P4_13"
+      ],
+      "AU_P2_1": [
+        "AU_P4_9",
+        "AU_P3_7",
+        "AU_P8_6",
+        "AU_P4_5",
+        "AU_P1_5"
+      ],
+      "AXIS_BANK_P1_7": [
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P6_3",
+        "AXIS_BANK_P18_3",
+        "AXIS_BANK_P9_10",
+        "AXIS_BANK_P13_4"
+      ],
+      "AXIS_BANK_P5_2": [
+        "AXIS_BANK_P5_12",
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P9_16",
+        "AXIS_BANK_P9_13",
+        "AXIS_BANK_P5_8"
+      ],
+      "AXIS_FIN_P3_2": [
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P28_12",
+        "AXIS_FIN_P23_2",
+        "AXIS_FIN_P29_2",
+        "AXIS_FIN_P4_3"
+      ],
+      "AXIS_FIN_P4_0": [
+        "AXIS_FIN_P9_3",
+        "AXIS_FIN_P2_0",
+        "AXIS_FIN_P6_0",
+        "AXIS_FIN_P10_0",
+        "AXIS_FIN_P6_2"
+      ],
+      "BAJAJ_P5_1": [
+        "BAJAJ_P16_1",
+        "BAJAJ_P19_1",
+        "BAJAJ_P8_1",
+        "BAJAJ_P15_7",
+        "BAJAJ_P15_6"
+      ],
+      "BAJAJ_P7_1": [
+        "BAJAJ_P8_4",
+        "BAJAJ_P9_7",
+        "BAJAJ_P10_3",
+        "BAJAJ_P8_1",
+        "BAJAJ_P9_10"
+      ],
+      "BANDHAN_P3_3": [
+        "BANDHAN_P3_4",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_6",
+        "BANDHAN_P3_0",
+        "BANDHAN_P3_9"
+      ],
+      "BANDHAN_P3_4": [
+        "BANDHAN_P3_9",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_3",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_0"
+      ],
+      "DEUTSCHE_P1_0": [
+        "DEUTSCHE_P12_0",
+        "DEUTSCHE_P7_16",
+        "DEUTSCHE_P16_4",
+        "DEUTSCHE_P10_17",
+        "DEUTSCHE_P11_12"
+      ],
+      "DEUTSCHE_P2_2": [
+        "DEUTSCHE_P3_8",
+        "DEUTSCHE_P2_11",
+        "DEUTSCHE_P3_10",
+        "DEUTSCHE_P11_27",
+        "DEUTSCHE_P11_24"
+      ],
+      "HDFC_P1_1": [
+        "HDFC_P1_2",
+        "HDFC_P1_17",
+        "HDFC_P1_0",
+        "HDFC_P2_22",
+        "HDFC_P2_16"
+      ],
+      "HDFC_P1_2": [
+        "HDFC_P1_3",
+        "HDFC_P2_6",
+        "HDFC_P1_17",
+        "HDFC_P3_11",
+        "HDFC_P2_22"
+      ],
+      "INDUSIND_P1_4": [
+        "INDUSIND_P4_3",
+        "INDUSIND_P9_4",
+        "INDUSIND_P5_5",
+        "INDUSIND_P5_6",
+        "INDUSIND_P1_5"
+      ],
+      "INDUSIND_P1_5": [
+        "INDUSIND_P3_4",
+        "INDUSIND_P2_4",
+        "INDUSIND_P1_4",
+        "INDUSIND_P8_4",
+        "INDUSIND_P7_2"
+      ],
+      "KOTAK_MITC_P1_7": [
+        "KOTAK_MITC_P1_5",
+        "KOTAK_MITC_P2_1",
+        "KOTAK_MITC_P1_8",
+        "KOTAK_MITC_P3_0",
+        "KOTAK_MITC_P2_2"
+      ],
+      "KOTAK_MITC_P1_8": [
+        "KOTAK_MITC_P3_4",
+        "KOTAK_MITC_P1_7",
+        "KOTAK_MITC_P2_3",
+        "KOTAK_MITC_P2_4",
+        "KOTAK_MITC_P3_0"
+      ],
+      "RBL_P3_1": [
+        "RBL_P1_4",
+        "RBL_P3_7",
+        "RBL_P3_3",
+        "RBL_P3_92",
+        "RBL_P3_70"
+      ],
+      "RBL_P3_2": [
+        "RBL_P5_3",
+        "RBL_P3_28",
+        "RBL_P3_44",
+        "RBL_P3_9",
+        "RBL_P3_22"
+      ],
+      "SHINHAN_P5_7": [
+        "SHINHAN_P12_6",
+        "SHINHAN_P6_1",
+        "SHINHAN_P22_3",
+        "SHINHAN_P11_3",
+        "SHINHAN_P19_1"
+      ],
+      "SHINHAN_P5_8": [
+        "SHINHAN_P6_1",
+        "SHINHAN_P6_2",
+        "SHINHAN_P8_2",
+        "SHINHAN_P12_7",
+        "SHINHAN_P12_6"
+      ],
+      "SMFG_P1_5": [
+        "SMFG_P1_4",
+        "SMFG_P2_2",
+        "SMFG_P2_6",
+        "SMFG_P1_7",
+        "SMFG_P2_7"
+      ],
+      "SMFG_P1_7": [
+        "SMFG_P2_9",
+        "SMFG_P1_8",
+        "SMFG_P3_1",
+        "SMFG_P2_4",
+        "SMFG_P2_8"
+      ],
+      "TATA_P1_3": [
+        "TATA_P2_1",
+        "TATA_P1_13",
+        "TATA_P1_2",
+        "TATA_P1_11",
+        "TATA_P2_3"
+      ],
+      "TATA_P1_4": [
+        "TATA_P1_17",
+        "TATA_P1_11",
+        "TATA_P1_18",
+        "TATA_P1_3",
+        "TATA_P2_1"
+      ]
+    },
+    "hybrid": {
+      "AU_P1_6": [
+        "AU_P4_9",
+        "AU_P2_1",
+        "AU_P4_13",
+        "AU_P12_12",
+        "AU_P8_5"
+      ],
+      "AU_P2_1": [
+        "AU_P4_9",
+        "AU_P3_7",
+        "AU_P4_6",
+        "AU_P7_10",
+        "AU_P8_6"
+      ],
+      "AXIS_BANK_P1_7": [
+        "AXIS_BANK_P6_3",
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P9_10",
+        "AXIS_BANK_P13_4",
+        "AXIS_BANK_P6_5"
+      ],
+      "AXIS_BANK_P5_2": [
+        "AXIS_BANK_P6_4",
+        "AXIS_BANK_P9_13",
+        "AXIS_BANK_P5_12",
+        "AXIS_BANK_P5_8",
+        "AXIS_BANK_P6_5"
+      ],
+      "AXIS_FIN_P3_2": [
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P6_2",
+        "AXIS_FIN_P6_0",
+        "AXIS_FIN_P24_2",
+        "AXIS_FIN_P12_2"
+      ],
+      "AXIS_FIN_P4_0": [
+        "AXIS_FIN_P6_0",
+        "AXIS_FIN_P4_2",
+        "AXIS_FIN_P6_2",
+        "AXIS_FIN_P2_0",
+        "AXIS_FIN_P4_3"
+      ],
+      "BAJAJ_P5_1": [
+        "BAJAJ_P16_1",
+        "BAJAJ_P19_1",
+        "BAJAJ_P15_7",
+        "BAJAJ_P18_7",
+        "BAJAJ_P15_2"
+      ],
+      "BAJAJ_P7_1": [
+        "BAJAJ_P10_3",
+        "BAJAJ_P9_7",
+        "BAJAJ_P8_1",
+        "BAJAJ_P9_6",
+        "BAJAJ_P8_4"
+      ],
+      "BANDHAN_P3_3": [
+        "BANDHAN_P3_4",
+        "BANDHAN_P3_19",
+        "BANDHAN_P3_0",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_9"
+      ],
+      "BANDHAN_P3_4": [
+        "BANDHAN_P3_3",
+        "BANDHAN_P7_0",
+        "BANDHAN_P3_9",
+        "BANDHAN_P3_0",
+        "BANDHAN_P3_19"
+      ],
+      "DEUTSCHE_P1_0": [
+        "DEUTSCHE_P16_4",
+        "DEUTSCHE_P12_0",
+        "DEUTSCHE_P10_17",
+        "DEUTSCHE_P11_12",
+        "DEUTSCHE_P4_10"
+      ],
+      "DEUTSCHE_P2_2": [
+        "DEUTSCHE_P3_8",
+        "DEUTSCHE_P2_11",
+        "DEUTSCHE_P3_10",
+        "DEUTSCHE_P11_24",
+        "DEUTSCHE_P4_0"
+      ],
+      "HDFC_P1_1": [
+        "HDFC_P1_2",
+        "HDFC_P1_17",
+        "HDFC_P2_22",
+        "HDFC_P1_9",
+        "HDFC_P1_0"
+      ],
+      "HDFC_P1_2": [
+        "HDFC_P2_6",
+        "HDFC_P1_3",
+        "HDFC_P1_17",
+        "HDFC_P2_1",
+        "HDFC_P1_8"
+      ],
+      "INDUSIND_P1_4": [
+        "INDUSIND_P4_3",
+        "INDUSIND_P1_5",
+        "INDUSIND_P7_3",
+        "INDUSIND_P7_6",
+        "INDUSIND_P7_2"
+      ],
+      "INDUSIND_P1_5": [
+        "INDUSIND_P3_4",
+        "INDUSIND_P4_3",
+        "INDUSIND_P1_4",
+        "INDUSIND_P2_4",
+        "INDUSIND_P5_3"
+      ],
+      "KOTAK_MITC_P1_7": [
+        "KOTAK_MITC_P1_5",
+        "KOTAK_MITC_P2_1",
+        "KOTAK_MITC_P1_8",
+        "KOTAK_MITC_P1_10",
+        "KOTAK_MITC_P3_1"
+      ],
+      "KOTAK_MITC_P1_8": [
+        "KOTAK_MITC_P3_4",
+        "KOTAK_MITC_P2_3",
+        "KOTAK_MITC_P3_1",
+        "KOTAK_MITC_P1_7",
+        "KOTAK_MITC_P3_0"
+      ],
+      "RBL_P3_1": [
+        "RBL_P1_4",
+        "RBL_P3_92",
+        "RBL_P3_7",
+        "RBL_P3_3",
+        "RBL_P3_37"
+      ],
+      "RBL_P3_2": [
+        "RBL_P3_44",
+        "RBL_P3_28",
+        "RBL_P5_3",
+        "RBL_P3_23",
+        "RBL_P3_15"
+      ],
+      "SHINHAN_P5_7": [
+        "SHINHAN_P6_1",
+        "SHINHAN_P6_2",
+        "SHINHAN_P12_6",
+        "SHINHAN_P13_1",
+        "SHINHAN_P22_3"
+      ],
+      "SHINHAN_P5_8": [
+        "SHINHAN_P6_1",
+        "SHINHAN_P6_2",
+        "SHINHAN_P5_6",
+        "SHINHAN_P10_1",
+        "SHINHAN_P8_2"
+      ],
+      "SMFG_P1_5": [
+        "SMFG_P2_2",
+        "SMFG_P3_1",
+        "SMFG_P1_4",
+        "SMFG_P2_7",
+        "SMFG_P2_4"
+      ],
+      "SMFG_P1_7": [
+        "SMFG_P3_1",
+        "SMFG_P2_9",
+        "SMFG_P1_4",
+        "SMFG_P1_8",
+        "SMFG_P2_4"
+      ],
+      "TATA_P1_3": [
+        "TATA_P1_2",
+        "TATA_P2_3",
+        "TATA_P1_11",
+        "TATA_P3_2",
+        "TATA_P1_7"
+      ],
+      "TATA_P1_4": [
+        "TATA_P1_11",
+        "TATA_P1_17",
+        "TATA_P1_18",
+        "TATA_P1_2",
+        "TATA_P1_13"
+      ]
+    }
+  },
+  "embedding_load_or_generation_seconds": 4.302473900024779,
+  "lexical_index_build_seconds": 0.3164528000052087,
+  "timing": "precomputed vectors, one warmup + five measurements, same scoped pools",
+  "human_verified_judgments": 0,
+  "default_changed": false,
+  "limits": [
+    "Topic proxy can favour lexical retrieval and is not contradiction relevance ground truth.",
+    "No method is promoted based on these weak labels. Human full-pool review is prepared."
+  ],
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}

@@ -1,0 +1,2483 @@
+{
+  "cohort": "genuine text, machine_weak targets",
+  "source": "data\\research\\weak_labels.csv",
+  "train_rows": 666,
+  "test_rows": 47,
+  "validation_rows": 81,
+  "split_manifest": "data/research/split_manifest_v2.json",
+  "models": {
+    "keyword": {
+      "accuracy": 1.0,
+      "classification_report": {
+        "ADDITIONAL_FEE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "FORECLOSURE_PREPAYMENT_CHARGE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "INTEREST_RATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "NON_FINANCIAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 26.0
+        },
+        "OTHER_FINANCIAL_OBLIGATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 3.0
+        },
+        "PROCESSING_FEE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "REPAYMENT_CONDITION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 6.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 47.0
+        }
+      },
+      "labels": [
+        "ADDITIONAL_FEE",
+        "FORECLOSURE_PREPAYMENT_CHARGE",
+        "INTEREST_RATE",
+        "NON_FINANCIAL",
+        "OTHER_FINANCIAL_OBLIGATION",
+        "PROCESSING_FEE",
+        "REPAYMENT_CONDITION"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          26,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6
+        ]
+      ],
+      "lender_results": {
+        "Kotak Mahindra Bank": {
+          "accuracy": 1.0,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "FORECLOSURE_PREPAYMENT_CHARGE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "INTEREST_RATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 3.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 4.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "FORECLOSURE_PREPAYMENT_CHARGE",
+            "INTEREST_RATE",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "REPAYMENT_CONDITION"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              4
+            ]
+          ]
+        },
+        "Tata Capital": {
+          "accuracy": 1.0,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "INTEREST_RATE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 3.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 23.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "PROCESSING_FEE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 4.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 2.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 35.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 35.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "INTEREST_RATE",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "PROCESSING_FEE",
+            "REPAYMENT_CONDITION"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              23,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "tfidf": {
+      "accuracy": 0.6595744680851063,
+      "classification_report": {
+        "ADDITIONAL_FEE": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "FORECLOSURE_PREPAYMENT_CHARGE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "INTEREST_RATE": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 4.0
+        },
+        "LATE_PAYMENT_PENALTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "NON_FINANCIAL": {
+          "precision": 0.7352941176470589,
+          "recall": 0.9615384615384616,
+          "f1-score": 0.8333333333333334,
+          "support": 26.0
+        },
+        "OTHER_FINANCIAL_OBLIGATION": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "PROCESSING_FEE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 4.0
+        },
+        "REPAYMENT_CONDITION": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 6.0
+        },
+        "accuracy": 0.6595744680851063,
+        "macro avg": {
+          "precision": 0.46691176470588236,
+          "recall": 0.41185897435897434,
+          "f1-score": 0.4,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 0.5698790154359615,
+          "recall": 0.6595744680851063,
+          "f1-score": 0.5893617021276596,
+          "support": 47.0
+        }
+      },
+      "labels": [
+        "ADDITIONAL_FEE",
+        "FORECLOSURE_PREPAYMENT_CHARGE",
+        "INTEREST_RATE",
+        "LATE_PAYMENT_PENALTY",
+        "NON_FINANCIAL",
+        "OTHER_FINANCIAL_OBLIGATION",
+        "PROCESSING_FEE",
+        "REPAYMENT_CONDITION"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          25,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "calibration": {
+        "multiclass_brier_sum": 0.4690410199265959,
+        "negative_log_likelihood": 1.0647091134149798,
+        "top_label_ece": 0.15523586874536086,
+        "bins": [
+          {
+            "count": 5,
+            "accuracy": 0.2,
+            "confidence": 0.24382430359595614
+          },
+          {
+            "count": 7,
+            "accuracy": 0.2857142857142857,
+            "confidence": 0.3434460588386898
+          },
+          {
+            "count": 4,
+            "accuracy": 0.75,
+            "confidence": 0.457061750879409
+          },
+          {
+            "count": 10,
+            "accuracy": 0.6,
+            "confidence": 0.5491655707473887
+          },
+          {
+            "count": 15,
+            "accuracy": 0.8666666666666667,
+            "confidence": 0.6501316186087647
+          },
+          {
+            "count": 6,
+            "accuracy": 1.0,
+            "confidence": 0.7092135181159427
+          }
+        ],
+        "rows": 47
+      },
+      "lender_results": {
+        "Kotak Mahindra Bank": {
+          "accuracy": 0.5,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "FORECLOSURE_PREPAYMENT_CHARGE": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 2.0
+            },
+            "INTEREST_RATE": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 1.0
+            },
+            "LATE_PAYMENT_PENALTY": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 3.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "accuracy": 0.5,
+            "macro avg": {
+              "precision": 0.5595238095238095,
+              "recall": 0.5952380952380951,
+              "f1-score": 0.5333333333333333,
+              "support": 12.0
+            },
+            "weighted avg": {
+              "precision": 0.5208333333333334,
+              "recall": 0.5,
+              "f1-score": 0.4777777777777777,
+              "support": 12.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "FORECLOSURE_PREPAYMENT_CHARGE",
+            "INTEREST_RATE",
+            "LATE_PAYMENT_PENALTY",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "REPAYMENT_CONDITION"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              1,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "Tata Capital": {
+          "accuracy": 0.7142857142857143,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1-score": 0.6666666666666666,
+              "support": 1.0
+            },
+            "INTEREST_RATE": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 0.7419354838709677,
+              "recall": 1.0,
+              "f1-score": 0.8518518518518519,
+              "support": 23.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "PROCESSING_FEE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 4.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "accuracy": 0.7142857142857143,
+            "macro avg": {
+              "precision": 0.2903225806451613,
+              "recall": 0.38888888888888884,
+              "f1-score": 0.3197530864197531,
+              "support": 35.0
+            },
+            "weighted avg": {
+              "precision": 0.5447004608294931,
+              "recall": 0.7142857142857143,
+              "f1-score": 0.6131216931216931,
+              "support": 35.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "INTEREST_RATE",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "PROCESSING_FEE",
+            "REPAYMENT_CONDITION"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              23,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "minilm": {
+      "accuracy": 0.7021276595744681,
+      "classification_report": {
+        "ADDITIONAL_FEE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "FORECLOSURE_PREPAYMENT_CHARGE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "INTEREST_RATE": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1-score": 0.4,
+          "support": 4.0
+        },
+        "LATE_PAYMENT_PENALTY": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "NON_FINANCIAL": {
+          "precision": 0.75,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.8275862068965517,
+          "support": 26.0
+        },
+        "OTHER_FINANCIAL_OBLIGATION": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 3.0
+        },
+        "PROCESSING_FEE": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1-score": 0.6666666666666666,
+          "support": 4.0
+        },
+        "REPAYMENT_CONDITION": {
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 6.0
+        },
+        "VARIABLE_INTEREST_RATE": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "accuracy": 0.7021276595744681,
+        "macro avg": {
+          "precision": 0.675925925925926,
+          "recall": 0.3988603988603988,
+          "f1-score": 0.46973180076628357,
+          "support": 47.0
+        },
+        "weighted avg": {
+          "precision": 0.8049645390070922,
+          "recall": 0.7021276595744681,
+          "f1-score": 0.7010760577158229,
+          "support": 47.0
+        }
+      },
+      "labels": [
+        "ADDITIONAL_FEE",
+        "FORECLOSURE_PREPAYMENT_CHARGE",
+        "INTEREST_RATE",
+        "LATE_PAYMENT_PENALTY",
+        "NON_FINANCIAL",
+        "OTHER_FINANCIAL_OBLIGATION",
+        "PROCESSING_FEE",
+        "REPAYMENT_CONDITION",
+        "VARIABLE_INTEREST_RATE"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          24,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          3,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "calibration": {
+        "multiclass_brier_sum": 0.4566321840497015,
+        "negative_log_likelihood": 1.0105961576501161,
+        "top_label_ece": 0.17337037476828704,
+        "bins": [
+          {
+            "count": 1,
+            "accuracy": 0.0,
+            "confidence": 0.17979318785361595
+          },
+          {
+            "count": 4,
+            "accuracy": 0.25,
+            "confidence": 0.2792345593242424
+          },
+          {
+            "count": 9,
+            "accuracy": 0.4444444444444444,
+            "confidence": 0.3398597903634849
+          },
+          {
+            "count": 6,
+            "accuracy": 0.6666666666666666,
+            "confidence": 0.45875251761152774
+          },
+          {
+            "count": 4,
+            "accuracy": 0.75,
+            "confidence": 0.5627328285686513
+          },
+          {
+            "count": 11,
+            "accuracy": 1.0,
+            "confidence": 0.6538864344371432
+          },
+          {
+            "count": 11,
+            "accuracy": 0.8181818181818182,
+            "confidence": 0.73268277639844
+          },
+          {
+            "count": 1,
+            "accuracy": 1.0,
+            "confidence": 0.8338779586345443
+          }
+        ],
+        "rows": 47
+      },
+      "lender_results": {
+        "Kotak Mahindra Bank": {
+          "accuracy": 0.5,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1.0
+            },
+            "FORECLOSURE_PREPAYMENT_CHARGE": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 2.0
+            },
+            "INTEREST_RATE": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1-score": 0.4,
+              "support": 1.0
+            },
+            "LATE_PAYMENT_PENALTY": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 4.0
+            },
+            "VARIABLE_INTEREST_RATE": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 0.0
+            },
+            "accuracy": 0.5,
+            "macro avg": {
+              "precision": 0.46875,
+              "recall": 0.41666666666666663,
+              "f1-score": 0.3916666666666666,
+              "support": 12.0
+            },
+            "weighted avg": {
+              "precision": 0.7291666666666666,
+              "recall": 0.5,
+              "f1-score": 0.55,
+              "support": 12.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "FORECLOSURE_PREPAYMENT_CHARGE",
+            "INTEREST_RATE",
+            "LATE_PAYMENT_PENALTY",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "REPAYMENT_CONDITION",
+            "VARIABLE_INTEREST_RATE"
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Tata Capital": {
+          "accuracy": 0.7714285714285715,
+          "classification_report": {
+            "ADDITIONAL_FEE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 1.0
+            },
+            "INTEREST_RATE": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 3.0
+            },
+            "NON_FINANCIAL": {
+              "precision": 0.7666666666666667,
+              "recall": 1.0,
+              "f1-score": 0.8679245283018868,
+              "support": 23.0
+            },
+            "OTHER_FINANCIAL_OBLIGATION": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "PROCESSING_FEE": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1-score": 0.6666666666666666,
+              "support": 4.0
+            },
+            "REPAYMENT_CONDITION": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 2.0
+            },
+            "accuracy": 0.7714285714285715,
+            "macro avg": {
+              "precision": 0.5444444444444444,
+              "recall": 0.47222222222222215,
+              "f1-score": 0.4890985324947588,
+              "support": 35.0
+            },
+            "weighted avg": {
+              "precision": 0.6895238095238095,
+              "recall": 0.7714285714285715,
+              "f1-score": 0.7093980233602876,
+              "support": 35.0
+            }
+          },
+          "labels": [
+            "ADDITIONAL_FEE",
+            "INTEREST_RATE",
+            "NON_FINANCIAL",
+            "OTHER_FINANCIAL_OBLIGATION",
+            "PROCESSING_FEE",
+            "REPAYMENT_CONDITION"
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              23,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "decisions": [
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_3",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "OTHER_FINANCIAL_OBLIGATION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_4",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_6",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_7",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_9",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_11",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_12",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_14",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_16",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "OTHER_FINANCIAL_OBLIGATION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_17",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_18",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_19",
+      "document_id": "TATA",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P1_20",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_3",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_4",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_5",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_6",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_7",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_8",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_11",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_14",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_16",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P2_17",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P3_0",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "TATA_P3_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P1_5",
+      "document_id": "KOTAK_MITC",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P1_7",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P1_8",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P1_9",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P1_10",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P2_1",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P2_2",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P2_3",
+      "document_id": "KOTAK_MITC",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "OTHER_FINANCIAL_OBLIGATION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P2_4",
+      "document_id": "KOTAK_MITC",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P3_0",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P3_1",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": null
+    },
+    {
+      "model": "keyword",
+      "clause_id": "KOTAK_MITC_P3_4",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": null
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6383542212478917
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.675341967639922
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_3",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.31319950070632485
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_4",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.2566438188502425
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_6",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.39763985833017196
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_7",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.20696370126688254
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_9",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6577396065175966
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6272880714790325
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_11",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5088678961263261
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_12",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7040982850004128
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5962867394069177
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_14",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.4955277695114684
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.64524144759392
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_16",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5264080143999762
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_17",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.33447643740353117
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_18",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": 0.21293447071321028
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_19",
+      "document_id": "TATA",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": 0.71882472699175
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P1_20",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5464809135677217
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6388969801812344
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7082591442560048
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_3",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6202747791407228
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_4",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7043451295576535
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_5",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6849756320752985
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_6",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7050000805563198
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_7",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7147537423335154
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_8",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5998260241549864
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5947190908056329
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_11",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.32406821218069165
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6825808167279123
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_14",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6174616851571733
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6879259536357547
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_16",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.603480373698292
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P2_17",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6611331639089957
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P3_0",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6390986376682153
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "TATA_P3_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6721809424595079
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P1_5",
+      "document_id": "KOTAK_MITC",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.5452083118055184
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P1_7",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.5303404110177797
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P1_8",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.3868976782992945
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P1_9",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5228307189056424
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P1_10",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.3380925665215982
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P2_1",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "LATE_PAYMENT_PENALTY",
+      "confidence": 0.40955589308148577
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P2_2",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "confidence": 0.4532015509834017
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P2_3",
+      "document_id": "KOTAK_MITC",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "OTHER_FINANCIAL_OBLIGATION",
+      "confidence": 0.3097481584292165
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P2_4",
+      "document_id": "KOTAK_MITC",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": 0.2511061784122488
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P3_0",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5206875872833859
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P3_1",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "LATE_PAYMENT_PENALTY",
+      "confidence": 0.29147334873719677
+    },
+    {
+      "model": "tfidf",
+      "clause_id": "KOTAK_MITC_P3_4",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.4699617899412801
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6729801766180361
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5866442316310342
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_3",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.3242547342105003
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_4",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": 0.28950439870491723
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_6",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.5927896684973639
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_7",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.32125964258290646
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_9",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7475722120829241
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7327292580713521
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_11",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.33929987237997516
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_12",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7955586374101102
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6523853115778806
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_14",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.4461987532309986
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6417106254744327
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_16",
+      "document_id": "TATA",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7267224635884618
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_17",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.17979318785361595
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_18",
+      "document_id": "TATA",
+      "target": "PROCESSING_FEE",
+      "prediction": "PROCESSING_FEE",
+      "confidence": 0.3484185828018236
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_19",
+      "document_id": "TATA",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "ADDITIONAL_FEE",
+      "confidence": 0.41913924058423985
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P1_20",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.3710353686213468
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_1",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6620981327791253
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6282123392445951
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_3",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6585540374897996
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_4",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.8338779586345443
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_5",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7062164977098986
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_6",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7275277853011154
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_7",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6955509075623554
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_8",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7025679283349354
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_10",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7210221745787092
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_11",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.43792369347582866
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_13",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6130020268157169
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_14",
+      "document_id": "TATA",
+      "target": "INTEREST_RATE",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.736703788818511
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_15",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7582704047380712
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_16",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.7046193897487504
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P2_17",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.6829172077134787
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P3_0",
+      "document_id": "TATA",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.5509307750109301
+    },
+    {
+      "model": "minilm",
+      "clause_id": "TATA_P3_2",
+      "document_id": "TATA",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.64614041601659
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P1_5",
+      "document_id": "KOTAK_MITC",
+      "target": "INTEREST_RATE",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.6391995975165649
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P1_7",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": 0.46473154505324166
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P1_8",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "REPAYMENT_CONDITION",
+      "confidence": 0.31514321694312114
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P1_9",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.3992122607649186
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P1_10",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.3197149646934073
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P2_1",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "LATE_PAYMENT_PENALTY",
+      "confidence": 0.49794581615856043
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P2_2",
+      "document_id": "KOTAK_MITC",
+      "target": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "prediction": "FORECLOSURE_PREPAYMENT_CHARGE",
+      "confidence": 0.5205666391352769
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P2_3",
+      "document_id": "KOTAK_MITC",
+      "target": "OTHER_FINANCIAL_OBLIGATION",
+      "prediction": "OTHER_FINANCIAL_OBLIGATION",
+      "confidence": 0.3203994702733648
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P2_4",
+      "document_id": "KOTAK_MITC",
+      "target": "ADDITIONAL_FEE",
+      "prediction": "VARIABLE_INTEREST_RATE",
+      "confidence": 0.24490658862145018
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P3_0",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "INTEREST_RATE",
+      "confidence": 0.29826602703660005
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P3_1",
+      "document_id": "KOTAK_MITC",
+      "target": "REPAYMENT_CONDITION",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.28426122293400224
+    },
+    {
+      "model": "minilm",
+      "clause_id": "KOTAK_MITC_P3_4",
+      "document_id": "KOTAK_MITC",
+      "target": "NON_FINANCIAL",
+      "prediction": "NON_FINANCIAL",
+      "confidence": 0.48657605716629715
+    }
+  ],
+  "human_verified_count": 0,
+  "confidence_intervals": {
+    "status": "not reported",
+    "reason": "Only two held-out lender groups; clause-iid intervals would understate clustered uncertainty."
+  },
+  "limits": [
+    "Weak target agreement is not real-world accuracy. Keyword teacher evaluated against itself is tautological.",
+    "No global threshold tuning on held-out data. C grid 0.1/1/10 and grouped sigmoid calibration use training folds only.",
+    "Macro averages include classes present in targets or predictions; zero-support classes are not validated."
+  ],
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}

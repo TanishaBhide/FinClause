@@ -1,0 +1,56 @@
+{
+  "data_origin": "synthetic",
+  "annotation_status": "synthetic_fixture",
+  "clauses": [
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "0",
+      "text": "The loan may be prepaid before maturity."
+    },
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "1",
+      "text": "Early closure attracts a foreclosure fee."
+    },
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "2",
+      "text": "A processing fee is due at origination."
+    },
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "3",
+      "text": "The lender charges for processing the application."
+    },
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "4",
+      "text": "Notices must be in writing."
+    },
+    {
+      "document_id": "SYN_RET",
+      "clause_id": "5",
+      "text": "Written communications go to the registered address."
+    }
+  ],
+  "relevant": {
+    "0": [
+      "1"
+    ],
+    "1": [
+      "0"
+    ],
+    "2": [
+      "3"
+    ],
+    "3": [
+      "2"
+    ],
+    "4": [
+      "5"
+    ],
+    "5": [
+      "4"
+    ]
+  }
+}

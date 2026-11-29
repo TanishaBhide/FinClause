@@ -1,0 +1,13 @@
+{
+  "verdict": "CONDITIONAL PASS",
+  "implementation": "functional; regression-tested",
+  "genuine_classifier_training": "blocked: zero verified labels",
+  "genuine_classification_metrics": null,
+  "genuine_contradiction_metrics": null,
+  "genuine_retrieval_metrics": null,
+  "genuine_kfs_metrics": null,
+  "weak_supervision": "suggestions only; no additional weak-trained model or ground-truth claim",
+  "threshold_calibration": "gated tool implemented; default unchanged without verified validation data",
+  "deberta_finetuning": "not performed: insufficient genuine labels",
+  "external_benchmark": "frozen NDA dev baseline; no new full inference run"
+}
