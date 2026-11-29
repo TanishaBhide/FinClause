@@ -1,0 +1,17 @@
+# Candidate constraints. requirements-lock.txt records the actually resolved environment.
+sentence-transformers>=3.4,<4
+transformers>=4.48,<5
+torch>=2.6,<3
+scikit-learn>=1.6,<1.8
+faiss-cpu>=1.10,<2
+numpy>=1.26,<3
+pandas>=2.2,<3
+joblib>=1.4,<2
+matplotlib>=3.9,<4
+PyYAML>=6,<7
+sentencepiece>=0.2,<0.3
+protobuf>=5,<7
+pytest>=8,<9
+pypdf>=6,<8
+jsonschema>=4,<5
+
