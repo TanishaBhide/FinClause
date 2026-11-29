@@ -1,0 +1,108 @@
+{
+  "kind": "tfidf",
+  "seed": 42,
+  "training_rows": 666,
+  "training_document_ids": [
+    "AU",
+    "AXIS_BANK",
+    "AXIS_FIN",
+    "BAJAJ",
+    "BANDHAN",
+    "DEUTSCHE",
+    "RBL",
+    "SHINHAN",
+    "SMFG",
+    "UJJIVAN"
+  ],
+  "document_groups": 10,
+  "best_params": {
+    "svm__C": 1.0
+  },
+  "grouped_selection_macro_f1": 0.4883774051797302,
+  "classes": [
+    "ADDITIONAL_FEE",
+    "FORECLOSURE_PREPAYMENT_CHARGE",
+    "INTEREST_RATE",
+    "LATE_PAYMENT_PENALTY",
+    "NON_FINANCIAL",
+    "OTHER_FINANCIAL_OBLIGATION",
+    "PROCESSING_FEE",
+    "REPAYMENT_CONDITION",
+    "VARIABLE_INTEREST_RATE"
+  ],
+  "calibration": "grouped sigmoid CV",
+  "cv_method": "StratifiedGroupKFold(seed=43)",
+  "cv_fold_sizes": [
+    [
+      607,
+      59
+    ],
+    [
+      450,
+      216
+    ],
+    [
+      275,
+      391
+    ]
+  ],
+  "encoder_identity": null,
+  "data_origins": [
+    "genuine"
+  ],
+  "supervision": "machine_weak",
+  "annotation_statuses": [
+    "machine_weak"
+  ],
+  "class_distribution": {
+    "NON_FINANCIAL": 272,
+    "LATE_PAYMENT_PENALTY": 52,
+    "OTHER_FINANCIAL_OBLIGATION": 59,
+    "INTEREST_RATE": 94,
+    "FORECLOSURE_PREPAYMENT_CHARGE": 34,
+    "REPAYMENT_CONDITION": 67,
+    "VARIABLE_INTEREST_RATE": 32,
+    "ADDITIONAL_FEE": 48,
+    "PROCESSING_FEE": 8
+  },
+  "training_lenders": [
+    "AU Small Finance Bank",
+    "Axis Bank",
+    "Axis Finance",
+    "Bajaj Finance",
+    "Bandhan Bank",
+    "Deutsche Bank India",
+    "RBL Bank",
+    "SMFG India Credit",
+    "Shinhan Bank India",
+    "Ujjivan Small Finance Bank"
+  ],
+  "source_sha256": "bd49635d492dec51f95dbee35b85c11e1635cc10553a25390e7ea4402b7b7ae5",
+  "research_validated": false,
+  "label_teacher": "ordered_keyword_teacher_v1",
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}
