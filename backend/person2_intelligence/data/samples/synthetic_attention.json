@@ -1,0 +1,86 @@
+{
+  "data_origin": "synthetic",
+  "annotation_status": "synthetic_fixture",
+  "document": {
+    "document_id": "MOCK001",
+    "document_name": "synthetic_loan_agreement",
+    "data_origin": "synthetic",
+    "clauses": [
+      {
+        "clause_id": "C001",
+        "page_number": 2,
+        "text": "A processing fee of 2% shall apply.",
+        "section_heading": "Fees and Charges",
+        "entities": [
+          {
+            "type": "PROCESSING_FEE",
+            "value": "2%",
+            "normalized_value": 2.0,
+            "unit": "percent"
+          }
+        ],
+        "source_location": {
+          "bbox": [
+            72,
+            100,
+            480,
+            120
+          ],
+          "coordinate_system": "mock_pdf_points"
+        }
+      },
+      {
+        "clause_id": "C002",
+        "page_number": 5,
+        "text": "The borrower may prepay the loan without additional charges.",
+        "entities": []
+      },
+      {
+        "clause_id": "C003",
+        "page_number": 8,
+        "text": "A foreclosure charge of 4% shall apply to all early repayments.",
+        "entities": [
+          {
+            "type": "FORECLOSURE_CHARGE",
+            "value": "4%"
+          }
+        ]
+      },
+      {
+        "clause_id": "C004",
+        "page_number": 9,
+        "text": "This agreement shall be governed by Indian law."
+      }
+    ],
+    "kfs": {
+      "document_id": "MOCK_KFS001",
+      "associated_document_id": "MOCK001",
+      "data_origin": "synthetic",
+      "clauses": [
+        {
+          "clause_id": "K001",
+          "page_number": 1,
+          "text": "Processing fee: 2% of the loan amount."
+        }
+      ]
+    }
+  },
+  "labels": {
+    "C001": {
+      "attention_flag": true,
+      "disclosure_status": "POSSIBLE_MATCH"
+    },
+    "C002": {
+      "attention_flag": true,
+      "disclosure_status": "POSSIBLE_MISMATCH"
+    },
+    "C003": {
+      "attention_flag": true,
+      "disclosure_status": "POSSIBLE_MISMATCH"
+    },
+    "C004": {
+      "attention_flag": false,
+      "disclosure_status": "NOT_ASSESSED"
+    }
+  }
+}

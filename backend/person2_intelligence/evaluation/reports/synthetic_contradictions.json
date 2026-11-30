@@ -1,0 +1,539 @@
+{
+  "data_origin": "synthetic",
+  "rows": 8,
+  "nli_coverage": 1.0,
+  "semantic_labelled_pair_coverage": 0.75,
+  "rule": {
+    "accuracy": 1.0,
+    "classification_report": {
+      "CONSISTENT_DIFFERENT_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "NO_CONFLICT_DETECTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "POSSIBLE_CONTRADICTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "REQUIRES_REVIEW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      }
+    },
+    "labels": [
+      "CONSISTENT_DIFFERENT_SCOPE",
+      "NO_CONFLICT_DETECTED",
+      "POSSIBLE_CONTRADICTION",
+      "REQUIRES_REVIEW"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "hybrid": {
+    "accuracy": 1.0,
+    "classification_report": {
+      "CONSISTENT_DIFFERENT_SCOPE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "NO_CONFLICT_DETECTED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "POSSIBLE_CONTRADICTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "REQUIRES_REVIEW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      }
+    },
+    "labels": [
+      "CONSISTENT_DIFFERENT_SCOPE",
+      "NO_CONFLICT_DETECTED",
+      "POSSIBLE_CONTRADICTION",
+      "REQUIRES_REVIEW"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "nli": {
+    "accuracy": 0.75,
+    "classification_report": {
+      "CONTRADICTION": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1-score": 0.8,
+        "support": 2.0
+      },
+      "ENTAILMENT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "NEUTRAL": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8,
+        "support": 5.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.48888888888888893,
+        "recall": 0.6,
+        "f1-score": 0.5333333333333333,
+        "support": 8.0
+      },
+      "weighted avg": {
+        "precision": 0.6666666666666666,
+        "recall": 0.75,
+        "f1-score": 0.7,
+        "support": 8.0
+      }
+    },
+    "labels": [
+      "CONTRADICTION",
+      "ENTAILMENT",
+      "NEUTRAL"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        4
+      ]
+    ]
+  },
+  "decisions": [
+    {
+      "pair_id": "SYN_PAIR_0",
+      "expected": "POSSIBLE_CONTRADICTION",
+      "rule": "POSSIBLE_CONTRADICTION",
+      "hybrid": "POSSIBLE_CONTRADICTION",
+      "nli_forward": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 6.20047576376237e-05,
+          "NEUTRAL": 0.005651472602039576,
+          "CONTRADICTION": 0.9942864775657654
+        }
+      },
+      "nli_reverse": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 9.104368655243888e-05,
+          "NEUTRAL": 0.0008159372373484075,
+          "CONTRADICTION": 0.9990930557250977
+        }
+      },
+      "candidate_retrieved": false,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Same financial topic contains a no-charge statement and a positive charge; confirm scope and overrides.",
+      "context": "unconditional"
+    },
+    {
+      "pair_id": "SYN_PAIR_1",
+      "expected": "CONSISTENT_DIFFERENT_SCOPE",
+      "rule": "CONSISTENT_DIFFERENT_SCOPE",
+      "hybrid": "CONSISTENT_DIFFERENT_SCOPE",
+      "nli_forward": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.0006453538662753999,
+          "NEUTRAL": 0.9909781217575073,
+          "CONTRADICTION": 0.008376462385058403
+        }
+      },
+      "nli_reverse": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.0016527337720617652,
+          "NEUTRAL": 0.9876924157142639,
+          "CONTRADICTION": 0.010654831305146217
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Clauses expressly concern different fixed/floating rate regimes.",
+      "context": "fixed versus floating"
+    },
+    {
+      "pair_id": "SYN_PAIR_2",
+      "expected": "REQUIRES_REVIEW",
+      "rule": "REQUIRES_REVIEW",
+      "hybrid": "REQUIRES_REVIEW",
+      "nli_forward": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 0.0002246544900117442,
+          "NEUTRAL": 0.0016621770337224007,
+          "CONTRADICTION": 0.9981131553649902
+        }
+      },
+      "nli_reverse": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 0.00029945510323159397,
+          "NEUTRAL": 0.002743529388681054,
+          "CONTRADICTION": 0.9969570636749268
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Amounts differ; calculation bases, currencies, periods and applicability must be checked.",
+      "context": "unknown calculation base"
+    },
+    {
+      "pair_id": "SYN_PAIR_3",
+      "expected": "REQUIRES_REVIEW",
+      "rule": "REQUIRES_REVIEW",
+      "hybrid": "REQUIRES_REVIEW",
+      "nli_forward": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.004178464412689209,
+          "NEUTRAL": 0.9838802218437195,
+          "CONTRADICTION": 0.011941325850784779
+        }
+      },
+      "nli_reverse": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.009399631060659885,
+          "NEUTRAL": 0.9815296530723572,
+          "CONTRADICTION": 0.009070594795048237
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Apparent difference has conditional, temporal or exception language; applicability needs verification.",
+      "context": "different periods"
+    },
+    {
+      "pair_id": "SYN_PAIR_4",
+      "expected": "NO_CONFLICT_DETECTED",
+      "rule": "NO_CONFLICT_DETECTED",
+      "hybrid": "NO_CONFLICT_DETECTED",
+      "nli_forward": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.28076696395874023,
+          "NEUTRAL": 0.7182655930519104,
+          "CONTRADICTION": 0.0009674601024016738
+        }
+      },
+      "nli_reverse": {
+        "label": "ENTAILMENT",
+        "probabilities": {
+          "ENTAILMENT": 0.9962456822395325,
+          "NEUTRAL": 0.003275158815085888,
+          "CONTRADICTION": 0.000479054608149454
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "No supported inconsistency detected; this is not proof of consistency.",
+      "context": "same obligation"
+    },
+    {
+      "pair_id": "SYN_PAIR_5",
+      "expected": "NO_CONFLICT_DETECTED",
+      "rule": "NO_CONFLICT_DETECTED",
+      "hybrid": "NO_CONFLICT_DETECTED",
+      "nli_forward": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.0011361218057572842,
+          "NEUTRAL": 0.9984157085418701,
+          "CONTRADICTION": 0.0004480888892430812
+        }
+      },
+      "nli_reverse": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.002938635414466262,
+          "NEUTRAL": 0.9930256605148315,
+          "CONTRADICTION": 0.004035685211420059
+        }
+      },
+      "candidate_retrieved": false,
+      "hybrid_candidate_retrieved": false,
+      "reason": "No supported inconsistency detected; this is not proof of consistency.",
+      "context": "unrelated"
+    },
+    {
+      "pair_id": "SYN_PAIR_6",
+      "expected": "REQUIRES_REVIEW",
+      "rule": "REQUIRES_REVIEW",
+      "hybrid": "REQUIRES_REVIEW",
+      "nli_forward": {
+        "label": "NEUTRAL",
+        "probabilities": {
+          "ENTAILMENT": 0.00028503709472715855,
+          "NEUTRAL": 0.9963799118995667,
+          "CONTRADICTION": 0.003335071261972189
+        }
+      },
+      "nli_reverse": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 0.004675301723182201,
+          "NEUTRAL": 0.0937613844871521,
+          "CONTRADICTION": 0.901563286781311
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Apparent difference has conditional, temporal or exception language; applicability needs verification.",
+      "context": "exception"
+    },
+    {
+      "pair_id": "SYN_PAIR_7",
+      "expected": "REQUIRES_REVIEW",
+      "rule": "REQUIRES_REVIEW",
+      "hybrid": "REQUIRES_REVIEW",
+      "nli_forward": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 0.00017011658928822726,
+          "NEUTRAL": 0.0013630649773404002,
+          "CONTRADICTION": 0.9984667897224426
+        }
+      },
+      "nli_reverse": {
+        "label": "CONTRADICTION",
+        "probabilities": {
+          "ENTAILMENT": 0.00024246418615803123,
+          "NEUTRAL": 0.001056509092450142,
+          "CONTRADICTION": 0.9987009763717651
+        }
+      },
+      "candidate_retrieved": true,
+      "hybrid_candidate_retrieved": true,
+      "reason": "Amounts differ; calculation bases, currencies, periods and applicability must be checked.",
+      "context": "different calculation bases"
+    }
+  ],
+  "false_positive_analysis": [],
+  "end_to_end_flag_metrics": {
+    "accuracy": 1.0,
+    "classification_report": {
+      "False": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "True": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 8.0
+      }
+    },
+    "labels": [
+      false,
+      true
+    ],
+    "confusion_matrix": [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        5
+      ]
+    ]
+  },
+  "conditional_subset": {
+    "rows": 4,
+    "hybrid": {
+      "accuracy": 1.0,
+      "classification_report": {
+        "CONSISTENT_DIFFERENT_SCOPE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1.0
+        },
+        "REQUIRES_REVIEW": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 3.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 4.0
+        }
+      },
+      "labels": [
+        "CONSISTENT_DIFFERENT_SCOPE",
+        "REQUIRES_REVIEW"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  },
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}

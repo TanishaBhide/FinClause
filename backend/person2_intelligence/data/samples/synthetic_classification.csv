@@ -1,0 +1,73 @@
+document_id,clause_id,lender,page_number,clause_text,primary_label,secondary_labels,source_url,annotation_status,data_origin,split
+SYN_TRAIN_0,C0,SYNTHETIC,1,The annual interest rate is 12%.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C1,SYNTHETIC,1,A processing fee of 2% is payable.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C2,SYNTHETIC,1,A late payment penalty of Rs. 500 applies.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C3,SYNTHETIC,1,A foreclosure charge of 4% applies.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C4,SYNTHETIC,1,An administrative fee of Rs. 100 applies.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C5,SYNTHETIC,1,The EMI is due on the fifth of each month.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C6,SYNTHETIC,1,The floating interest rate resets quarterly.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C7,SYNTHETIC,1,The borrower shall reimburse all recovery expenses.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_0,C8,SYNTHETIC,1,This agreement is governed by Indian law.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C0,SYNTHETIC,1,Borrowing attracts interest at 10% each year.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C1,SYNTHETIC,1,Processing this loan costs 1% upfront.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C2,SYNTHETIC,1,Failure to pay on time attracts a penalty.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C3,SYNTHETIC,1,Paying off the loan early attracts a fee.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C4,SYNTHETIC,1,Documentation attracts a service charge.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C5,SYNTHETIC,1,Repay the principal over 24 equal instalments.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C6,SYNTHETIC,1,Borrowing costs change with the benchmark rate.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C7,SYNTHETIC,1,Reimburse the bank for recovery expenses.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_1,C8,SYNTHETIC,1,Disputes are subject to the courts of Delhi.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C0,SYNTHETIC,1,The annual percentage rate is twelve percent.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C1,SYNTHETIC,1,An origination processing charge is payable at sanction.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C2,SYNTHETIC,1,An overdue EMI carries a charge of INR 300.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C3,SYNTHETIC,1,Foreclosing the account costs 3% of principal.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C4,SYNTHETIC,1,Insurance premiums are deducted at disbursement.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C5,SYNTHETIC,1,Your scheduled EMI must arrive by the tenth.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C6,SYNTHETIC,1,The interest rate may be revised every quarter.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C7,SYNTHETIC,1,The borrower bears enforcement costs.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_2,C8,SYNTHETIC,1,The parties sign this document in two counterparts.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C0,SYNTHETIC,1,Daily interest uses a yearly rate of 14%.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C1,SYNTHETIC,1,The application processing fee is INR 700.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C2,SYNTHETIC,1,Delayed instalments incur penal interest.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C3,SYNTHETIC,1,A part-prepayment penalty of 2% applies.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C4,SYNTHETIC,1,The borrower must pay stamp duty.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C5,SYNTHETIC,1,The monthly repayment is collected by direct debit.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C6,SYNTHETIC,1,Floating rates are reset when repo rates move.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C7,SYNTHETIC,1,Customers indemnify the lender against collection losses.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_3,C8,SYNTHETIC,1,Send correspondence to the address stated above.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C0,SYNTHETIC,1,Interest on principal accrues at 9% per annum.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C1,SYNTHETIC,1,The bank deducts a processing expense of 3%.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C2,SYNTHETIC,1,A default surcharge is imposed for late repayment.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C3,SYNTHETIC,1,Early settlement requires an extra charge.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C4,SYNTHETIC,1,A cancellation fee of INR 800 is payable.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C5,SYNTHETIC,1,Payments are due every thirty days.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C6,SYNTHETIC,1,The bank can adjust the variable borrowing rate.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C7,SYNTHETIC,1,All legal recovery expenditure is payable by the debtor.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_4,C8,SYNTHETIC,1,Headings are included only for convenience.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C0,SYNTHETIC,1,The contractual lending rate equals 13%.,INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C1,SYNTHETIC,1,Pay Rs. 600 as the loan processing charge.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C2,SYNTHETIC,1,Pay a fine when the monthly payment is overdue.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C3,SYNTHETIC,1,Prepayment before maturity incurs Rs. 900.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C4,SYNTHETIC,1,GST is added to administrative charges.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C5,SYNTHETIC,1,The amortisation schedule lists each instalment date.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C6,SYNTHETIC,1,Interest follows a changing external benchmark.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C7,SYNTHETIC,1,The bank may recover expenses incurred in enforcing its rights.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,train
+SYN_TRAIN_5,C8,SYNTHETIC,1,Indian courts have exclusive jurisdiction.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,train
+SYN_validation,C0,SYNTHETIC,1,Interest accrues at 15 percent per annum.,INTEREST_RATE,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C1,SYNTHETIC,1,Loan origination attracts a processing charge.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C2,SYNTHETIC,1,Overdue instalments attract penal charges.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C3,SYNTHETIC,1,Prepayment is subject to a fee.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C4,SYNTHETIC,1,Stamp duty must be paid by the borrower.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C5,SYNTHETIC,1,Repayment shall be made in monthly instalments.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C6,SYNTHETIC,1,The lender may revise the interest rate periodically.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C7,SYNTHETIC,1,The customer must indemnify the lender against collection costs.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,validation
+SYN_validation,C8,SYNTHETIC,1,Notices must be sent to the registered address.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,validation
+SYN_test,C0,SYNTHETIC,1,The borrowing rate equals 11% annually.,INTEREST_RATE,[],,synthetic_fixture,synthetic,test
+SYN_test,C1,SYNTHETIC,1,Processing the application costs INR 900.,PROCESSING_FEE,[],,synthetic_fixture,synthetic,test
+SYN_test,C2,SYNTHETIC,1,Delayed payment incurs a fine of INR 400.,LATE_PAYMENT_PENALTY,[],,synthetic_fixture,synthetic,test
+SYN_test,C3,SYNTHETIC,1,Closing this loan early costs three percent.,FORECLOSURE_PREPAYMENT_CHARGE,[],,synthetic_fixture,synthetic,test
+SYN_test,C4,SYNTHETIC,1,Documentation services cost INR 200.,ADDITIONAL_FEE,[],,synthetic_fixture,synthetic,test
+SYN_test,C5,SYNTHETIC,1,Pay the outstanding principal in twelve equal payments.,REPAYMENT_CONDITION,[],,synthetic_fixture,synthetic,test
+SYN_test,C6,SYNTHETIC,1,Interest changes when the benchmark rate moves.,VARIABLE_INTEREST_RATE,[],,synthetic_fixture,synthetic,test
+SYN_test,C7,SYNTHETIC,1,Borrowers bear the cost of enforcing the debt.,OTHER_FINANCIAL_OBLIGATION,[],,synthetic_fixture,synthetic,test
+SYN_test,C8,SYNTHETIC,1,Each party shall retain a signed copy of this contract.,NON_FINANCIAL,[],,synthetic_fixture,synthetic,test

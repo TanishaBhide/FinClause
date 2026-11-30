@@ -1,0 +1,8 @@
+{
+  "kfs_template_fragments": 29,
+  "completed_borrower_kfs_pairs": 0,
+  "verified_attention_judgments": 0,
+  "verified_relevance_judgments": 0,
+  "near_duplicate_candidates": 79,
+  "kfs_status": "INSUFFICIENT_EVIDENCE for genuine mismatch accuracy; human pairing and completeness review required"
+}

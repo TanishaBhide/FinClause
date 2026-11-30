@@ -1,0 +1,27 @@
+{
+  "categories": [
+    "VARIABLE_INTEREST_RATE",
+    "FORECLOSURE_PREPAYMENT_CHARGE",
+    "LATE_PAYMENT_PENALTY",
+    "PROCESSING_FEE",
+    "ADDITIONAL_FEE",
+    "INTEREST_RATE",
+    "REPAYMENT_CONDITION",
+    "OTHER_FINANCIAL_OBLIGATION",
+    "NON_FINANCIAL"
+  ],
+  "financial_targets": [
+    "GENUINE_INCONSISTENCY",
+    "CONSISTENT_OBLIGATION",
+    "CONDITIONAL_DIFFERENCE",
+    "EXCEPTION",
+    "UNRELATED",
+    "INSUFFICIENT_CONTEXT"
+  ],
+  "review_statuses": [
+    "unverified",
+    "ambiguous",
+    "human_verified",
+    "adjudicated"
+  ]
+}

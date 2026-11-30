@@ -1,0 +1,14 @@
+seed: 42
+device: cpu
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+nli_model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+embedding_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+nli_revision: 6f5cf0a2b59cabb106aca4c287eed12e357e90eb
+cache_dir: .cache/finclause
+batch_size: 16
+top_k: 5
+similarity_threshold: 0.55
+low_confidence_threshold: 0.60
+contradiction_threshold: 0.80
+local_files_only: true
+

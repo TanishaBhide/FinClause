@@ -1,0 +1,55 @@
+{
+  "input_rows": 1439,
+  "cleaned_rows": 838,
+  "quarantined_rows": 601,
+  "quality_issue_counts": {
+    "incomplete_boundary": 91,
+    "short_fragment": 166,
+    "compound_page_requires_segmentation": 101,
+    "possibly_irrelevant_or_header": 275,
+    "continuation_requires_context": 3,
+    "unfilled_form": 38,
+    "exact_duplicate": 99
+  },
+  "clause_queue": 400,
+  "suggested_class_distribution": {
+    "INTEREST_RATE": 62,
+    "LATE_PAYMENT_PENALTY": 51,
+    "OTHER_FINANCIAL_OBLIGATION": 46,
+    "PROCESSING_FEE": 13,
+    "NON_FINANCIAL": 65,
+    "FORECLOSURE_PREPAYMENT_CHARGE": 41,
+    "REPAYMENT_CONDITION": 53,
+    "VARIABLE_INTEREST_RATE": 27,
+    "ADDITIONAL_FEE": 42
+  },
+  "clause_queue_lenders": {
+    "Bajaj Finance": 34,
+    "IndusInd Bank": 28,
+    "AU Small Finance Bank": 43,
+    "Axis Finance": 43,
+    "Tata Capital": 17,
+    "Axis Bank": 22,
+    "SMFG India Credit": 27,
+    "Deutsche Bank India": 41,
+    "RBL Bank": 44,
+    "HDFC Bank": 34,
+    "Kotak Mahindra Bank": 12,
+    "Shinhan Bank India": 36,
+    "Bandhan Bank": 15,
+    "Ujjivan Small Finance Bank": 4
+  },
+  "pair_queue": 200,
+  "cleaned_pair_candidates": 1964,
+  "original_pairs": 749,
+  "original_pairs_excluded_for_endpoint_quality": 317,
+  "human_verified_clauses": 0,
+  "human_verified_pairs": 0,
+  "input_sha256": "f9eab81d3bdc9a0ee9fab02086191bdd57f82967d46dd18dfb71320c8aef800d",
+  "limits": [
+    "Heuristic quality filtering is not manual certification.",
+    "Near duplicates remain for human comparison; grouped splitting must merge them before training.",
+    "Queues are purposive annotation samples, not an independently sampled test set.",
+    "Default maps to OTHER_FINANCIAL_OBLIGATION; conditional is an orthogonal tag, not a new class."
+  ]
+}

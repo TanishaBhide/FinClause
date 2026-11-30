@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "dev_ids": [
+    405,
+    15,
+    7,
+    482
+  ],
+  "test_ids": [
+    6,
+    65,
+    446,
+    496,
+    40,
+    611,
+    212,
+    85
+  ],
+  "threshold_grid": [
+    0.5,
+    0.65,
+    0.8
+  ],
+  "method": "320-token windows, stride 240, lexical/semantic RRF k=60, top3",
+  "test_policy": "Official test subset IDs frozen before tuning; one final evaluation. Remaining official test documents untouched.",
+  "archive_sha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b"
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "source_sha256": "fac2bb2398d96c6ce6ecac7e452b75a9bd850ad27db5d84952a50ecbdff50e20",
+  "method": "lender grouping with near-duplicate document union; seeded 70/15/15 group allocation",
+  "document_assignments": {
+    "HDFC": "validation",
+    "AXIS_FIN": "train",
+    "AXIS_BANK": "train",
+    "AU": "train",
+    "DEUTSCHE": "train",
+    "BANDHAN": "train",
+    "TATA": "test",
+    "INDUSIND": "validation",
+    "UJJIVAN": "train",
+    "SMFG": "train",
+    "SHINHAN": "train",
+    "RBL": "train",
+    "BAJAJ": "train",
+    "KOTAK_MITC": "test"
+  },
+  "test_locked_before_training": true
+}

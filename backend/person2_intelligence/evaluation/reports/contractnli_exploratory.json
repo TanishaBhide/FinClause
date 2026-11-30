@@ -1,0 +1,258 @@
+{
+  "dataset": "ContractNLI original document/hypothesis labels",
+  "split": "dev",
+  "documents": 1,
+  "hypotheses_evaluated": 17,
+  "subset_selection": "first N documents in original split order",
+  "method": "MiniLM top3 overlapping windows + DeBERTa NLI, .8 non-neutral aggregation",
+  "gold_evidence_used_for_prediction": false,
+  "evidence_span_task_evaluated": false,
+  "research_validated": false,
+  "metrics": {
+    "accuracy": 0.8235294117647058,
+    "classification_report": {
+      "CONTRADICTION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "ENTAILMENT": {
+        "precision": 1.0,
+        "recall": 0.7857142857142857,
+        "f1-score": 0.88,
+        "support": 14.0
+      },
+      "NEUTRAL": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1-score": 0.5714285714285714,
+        "support": 2.0
+      },
+      "accuracy": 0.8235294117647058,
+      "macro avg": {
+        "precision": 0.7999999999999999,
+        "recall": 0.9285714285714285,
+        "f1-score": 0.8171428571428571,
+        "support": 17.0
+      },
+      "weighted avg": {
+        "precision": 0.9294117647058824,
+        "recall": 0.8235294117647058,
+        "f1-score": 0.8507563025210084,
+        "support": 17.0
+      }
+    },
+    "labels": [
+      "CONTRADICTION",
+      "ENTAILMENT",
+      "NEUTRAL"
+    ],
+    "confusion_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        3
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "decisions": [
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-11",
+      "gold": "ENTAILMENT",
+      "prediction": "NEUTRAL",
+      "selected_window_indices": [
+        7,
+        6,
+        8
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-16",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        10,
+        9,
+        5
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-15",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        11,
+        10,
+        16
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-10",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        11,
+        16,
+        5
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "prediction": "CONTRADICTION",
+      "selected_window_indices": [
+        4,
+        11,
+        8
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-1",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        7,
+        4,
+        6
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        12,
+        13,
+        10
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-12",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-20",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        10,
+        9,
+        7
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        4,
+        6,
+        7
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "prediction": "NEUTRAL",
+      "selected_window_indices": [
+        6,
+        5,
+        7
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        6,
+        7,
+        5
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-17",
+      "gold": "ENTAILMENT",
+      "prediction": "NEUTRAL",
+      "selected_window_indices": [
+        7,
+        6,
+        9
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-8",
+      "gold": "NEUTRAL",
+      "prediction": "NEUTRAL",
+      "selected_window_indices": [
+        5,
+        7,
+        6
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        6,
+        9,
+        7
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "prediction": "NEUTRAL",
+      "selected_window_indices": [
+        6,
+        5,
+        7
+      ]
+    },
+    {
+      "document_id": 3,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "prediction": "ENTAILMENT",
+      "selected_window_indices": [
+        7,
+        11,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinClause intended analysis output 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classified_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "original_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "INTEREST_RATE",
+              "PROCESSING_FEE",
+              "LATE_PAYMENT_PENALTY",
+              "FORECLOSURE_PREPAYMENT_CHARGE",
+              "ADDITIONAL_FEE",
+              "REPAYMENT_CONDITION",
+              "VARIABLE_INTEREST_RATE",
+              "OTHER_FINANCIAL_OBLIGATION",
+              "NON_FINANCIAL"
+            ]
+          },
+          "classification_confidence": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification_method": {
+            "enum": [
+              "keyword",
+              "tfidf_svm",
+              "minilm_svm"
+            ]
+          },
+          "low_confidence": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "normalized_quantities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["original", "value", "unit", "period", "basis", "start", "end"],
+              "properties": {
+                "original": {"type": "string"},
+                "value": {"type": "string"},
+                "unit": {"enum": ["INR", "USD", "EUR", "UNSPECIFIED_DOLLAR", "PERCENT"]},
+                "period": {"type": ["string", "null"]},
+                "basis": {"type": ["string", "null"]},
+                "start": {"type": "integer", "minimum": 0},
+                "end": {"type": "integer", "minimum": 0}
+              }
+            }
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "not": {
+                    "type": "null"
+                  }
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "source_location": {},
+          "attention_flag": {
+            "type": "boolean"
+          },
+          "flag_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "disclosure_status": {
+            "enum": [
+              "NOT_ASSESSED",
+              "POSSIBLE_MATCH",
+              "POSSIBLE_MISMATCH",
+              "INSUFFICIENT_CONTEXT"
+            ]
+          },
+          "kfs_available": {
+            "type": "boolean"
+          },
+          "applicability_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "clause_id",
+          "page_number",
+          "original_text",
+          "category",
+          "classification_confidence",
+          "classification_method",
+          "low_confidence",
+          "entities",
+          "source_location",
+          "attention_flag",
+          "flag_reason",
+          "disclosure_status",
+          "kfs_available",
+          "applicability_conditions",
+          "exceptions"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "possible_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_a_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clause_b_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clause_a_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "clause_b_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "clause_a_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clause_b_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clause_a_document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clause_b_document_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nli_forward": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "ENTAILMENT",
+                      "NEUTRAL",
+                      "CONTRADICTION"
+                    ]
+                  },
+                  "probabilities": {
+                    "type": "object",
+                    "properties": {
+                      "ENTAILMENT": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "NEUTRAL": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "CONTRADICTION": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "ENTAILMENT",
+                      "NEUTRAL",
+                      "CONTRADICTION"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "label",
+                  "probabilities"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nli_reverse": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "enum": [
+                      "ENTAILMENT",
+                      "NEUTRAL",
+                      "CONTRADICTION"
+                    ]
+                  },
+                  "probabilities": {
+                    "type": "object",
+                    "properties": {
+                      "ENTAILMENT": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "NEUTRAL": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "CONTRADICTION": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "ENTAILMENT",
+                      "NEUTRAL",
+                      "CONTRADICTION"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "label",
+                  "probabilities"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "financial_assessment": {
+            "enum": [
+              "POSSIBLE_CONTRADICTION",
+              "REQUIRES_REVIEW"
+            ]
+          },
+          "contradiction_confidence": {"type": "null", "description": "No calibrated probability exists for the final financial assessment."},
+          "nli_contradiction_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "confidence_kind": {"enum": ["uncalibrated_nli_softmax_only", "unavailable"]},
+          "context_evidence": {"type": "object"},
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires_human_review": {
+            "const": true
+          }
+        },
+        "required": [
+          "clause_a_id",
+          "clause_b_id",
+          "clause_a_page",
+          "clause_b_page",
+          "clause_a_text",
+          "clause_b_text",
+          "clause_a_document_id",
+          "clause_b_document_id",
+          "nli_forward",
+          "nli_reverse",
+          "financial_assessment",
+          "reason",
+          "requires_human_review"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "total_clauses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "financial_clauses": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "attention_flags": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "possible_contradictions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total_clauses",
+        "financial_clauses",
+        "attention_flags",
+        "possible_contradictions"
+      ],
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "document_id",
+    "classified_clauses",
+    "possible_contradictions",
+    "summary",
+    "provenance",
+    "warnings"
+  ],
+  "additionalProperties": true
+}

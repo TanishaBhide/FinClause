@@ -1,0 +1,9 @@
+{
+  "faiss_inner_product": "passed",
+  "svm_fit_predict": "passed",
+  "bert_tiny_random_forward": "passed",
+  "deberta_tiny_random_forward": "passed",
+  "all_required_imports": "passed",
+  "pretrained_weights_tested": false,
+  "research_evaluation": false
+}

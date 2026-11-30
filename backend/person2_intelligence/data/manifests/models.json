@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "license": "apache-2.0",
+      "model_type": "bert",
+      "id2label": {},
+      "config_verified": true,
+      "weights_tested": true,
+      "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+      "smoke_embedding_shape": [
+        1,
+        384
+      ]
+    },
+    {
+      "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "license": "mit",
+      "model_type": "deberta-v2",
+      "id2label": {
+        "0": "ENTAILMENT",
+        "1": "NEUTRAL",
+        "2": "CONTRADICTION"
+      },
+      "config_verified": true,
+      "weights_tested": true,
+      "source_url": "https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "smoke_probabilities": {
+        "ENTAILMENT": 0.9954751133918762,
+        "NEUTRAL": 0.003845012513920665,
+        "CONTRADICTION": 0.0006798919639550149
+      }
+    }
+  ],
+  "purpose": "Availability and compatibility checks, not research evaluation"
+}

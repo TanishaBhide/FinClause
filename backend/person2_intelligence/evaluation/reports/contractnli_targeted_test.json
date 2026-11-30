@@ -1,0 +1,5423 @@
+{
+  "cohort": "external NDA official test subset; not financial-domain performance",
+  "plan": {
+    "seed": 42,
+    "dev_ids": [
+      405,
+      15,
+      7,
+      482
+    ],
+    "test_ids": [
+      6,
+      65,
+      446,
+      496,
+      40,
+      611,
+      212,
+      85
+    ],
+    "threshold_grid": [
+      0.5,
+      0.65,
+      0.8
+    ],
+    "method": "320-token windows, stride 240, lexical/semantic RRF k=60, top3",
+    "test_policy": "Official test subset IDs frozen before tuning; one final evaluation. Remaining official test documents untouched.",
+    "archive_sha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b"
+  },
+  "selected_threshold": 0.65,
+  "test_documents": 8,
+  "test_hypotheses": 136,
+  "baseline": {
+    "classification": {
+      "accuracy": 0.5220588235294118,
+      "classification_report": {
+        "CONTRADICTION": {
+          "precision": 0.19047619047619047,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.22857142857142856,
+          "support": 14.0
+        },
+        "ENTAILMENT": {
+          "precision": 0.7666666666666667,
+          "recall": 0.3898305084745763,
+          "f1-score": 0.5168539325842697,
+          "support": 59.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5176470588235295,
+          "recall": 0.6984126984126984,
+          "f1-score": 0.5945945945945946,
+          "support": 63.0
+        },
+        "accuracy": 0.5220588235294118,
+        "macro avg": {
+          "precision": 0.4915966386554622,
+          "recall": 0.45798583086718675,
+          "f1-score": 0.446673318583431,
+          "support": 136.0
+        },
+        "weighted avg": {
+          "precision": 0.5919982698961938,
+          "recall": 0.5220588235294118,
+          "f1-score": 0.5231900108965543,
+          "support": 136.0
+        }
+      },
+      "labels": [
+        "CONTRADICTION",
+        "ENTAILMENT",
+        "NEUTRAL"
+      ],
+      "confusion_matrix": [
+        [
+          4,
+          0,
+          10
+        ],
+        [
+          5,
+          23,
+          31
+        ],
+        [
+          12,
+          7,
+          44
+        ]
+      ]
+    },
+    "contradiction": {
+      "precision": 0.19047619047619047,
+      "recall": 0.2857142857142857,
+      "f1": 0.22857142857142856,
+      "false_positive_rate": 0.13934426229508196,
+      "tp": 4,
+      "fp": 17,
+      "fn": 10,
+      "tn": 105,
+      "false_negative_rate": 0.7142857142857143
+    }
+  },
+  "experimental": {
+    "classification": {
+      "accuracy": 0.5,
+      "classification_report": {
+        "CONTRADICTION": {
+          "precision": 0.13043478260869565,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.16216216216216217,
+          "support": 14.0
+        },
+        "ENTAILMENT": {
+          "precision": 0.6538461538461539,
+          "recall": 0.576271186440678,
+          "f1-score": 0.6126126126126126,
+          "support": 59.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5081967213114754,
+          "recall": 0.49206349206349204,
+          "f1-score": 0.5,
+          "support": 63.0
+        },
+        "accuracy": 0.5,
+        "macro avg": {
+          "precision": 0.4308258859221083,
+          "recall": 0.4275401309299614,
+          "f1-score": 0.42492492492492495,
+          "support": 136.0
+        },
+        "weighted avg": {
+          "precision": 0.532495613794616,
+          "recall": 0.5,
+          "f1-score": 0.5140765765765766,
+          "support": 136.0
+        }
+      },
+      "labels": [
+        "CONTRADICTION",
+        "ENTAILMENT",
+        "NEUTRAL"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          3,
+          8
+        ],
+        [
+          3,
+          34,
+          22
+        ],
+        [
+          17,
+          15,
+          31
+        ]
+      ]
+    },
+    "contradiction": {
+      "precision": 0.13043478260869565,
+      "recall": 0.21428571428571427,
+      "f1": 0.16216216216216217,
+      "false_positive_rate": 0.16393442622950818,
+      "tp": 3,
+      "fp": 20,
+      "fn": 11,
+      "tn": 102,
+      "false_negative_rate": 0.7857142857142857
+    }
+  },
+  "same_method_default_threshold": {
+    "classification": {
+      "accuracy": 0.5,
+      "classification_report": {
+        "CONTRADICTION": {
+          "precision": 0.13636363636363635,
+          "recall": 0.21428571428571427,
+          "f1-score": 0.16666666666666666,
+          "support": 14.0
+        },
+        "ENTAILMENT": {
+          "precision": 0.6904761904761905,
+          "recall": 0.4915254237288136,
+          "f1-score": 0.5742574257425742,
+          "support": 59.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5,
+          "recall": 0.5714285714285714,
+          "f1-score": 0.5333333333333333,
+          "support": 63.0
+        },
+        "accuracy": 0.5,
+        "macro avg": {
+          "precision": 0.44227994227994233,
+          "recall": 0.42574656981436637,
+          "f1-score": 0.4247524752475247,
+          "support": 136.0
+        },
+        "weighted avg": {
+          "precision": 0.5451998981410746,
+          "recall": 0.5,
+          "f1-score": 0.5133420695010678,
+          "support": 136.0
+        }
+      },
+      "labels": [
+        "CONTRADICTION",
+        "ENTAILMENT",
+        "NEUTRAL"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          2,
+          9
+        ],
+        [
+          3,
+          29,
+          27
+        ],
+        [
+          16,
+          11,
+          36
+        ]
+      ]
+    },
+    "contradiction": {
+      "precision": 0.13636363636363635,
+      "recall": 0.21428571428571427,
+      "f1": 0.16666666666666666,
+      "false_positive_rate": 0.1557377049180328,
+      "tp": 3,
+      "fp": 19,
+      "fn": 11,
+      "tn": 103,
+      "false_negative_rate": 0.7857142857142857
+    }
+  },
+  "coverage": 0.9632352941176471,
+  "abstention_rate": 0.03676470588235294,
+  "decisions": [
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12740091979503632,
+            "NEUTRAL": 0.8305836915969849,
+            "CONTRADICTION": 0.04201535880565643
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8707137703895569,
+            "NEUTRAL": 0.11431048810482025,
+            "CONTRADICTION": 0.014975751750171185
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2920321226119995,
+            "NEUTRAL": 0.6511138081550598,
+            "CONTRADICTION": 0.05685405433177948
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-16",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.07989287376403809,
+            "NEUTRAL": 0.06721395254135132,
+            "CONTRADICTION": 0.8528931736946106
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.039776511490345,
+            "NEUTRAL": 0.9437158107757568,
+            "CONTRADICTION": 0.016507629305124283
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.03342597559094429,
+            "NEUTRAL": 0.9506377577781677,
+            "CONTRADICTION": 0.015936272218823433
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-15",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6338297724723816,
+            "NEUTRAL": 0.3165171146392822,
+            "CONTRADICTION": 0.049653053283691406
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.18185123801231384,
+            "NEUTRAL": 0.6383042931556702,
+            "CONTRADICTION": 0.1798444390296936
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6457018852233887,
+            "NEUTRAL": 0.16769160330295563,
+            "CONTRADICTION": 0.1866064816713333
+          }
+        }
+      ],
+      "window_indices": [
+        5,
+        2,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08003082126379013,
+            "NEUTRAL": 0.8716840744018555,
+            "CONTRADICTION": 0.0482851080596447
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2138495296239853,
+            "NEUTRAL": 0.7562006115913391,
+            "CONTRADICTION": 0.02994985692203045
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3579883873462677,
+            "NEUTRAL": 0.6177507638931274,
+            "CONTRADICTION": 0.024260852485895157
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        3,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08235380053520203,
+            "NEUTRAL": 0.8071608543395996,
+            "CONTRADICTION": 0.11048538982868195
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0015948069049045444,
+            "NEUTRAL": 0.9878815412521362,
+            "CONTRADICTION": 0.010523674078285694
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.008492263965308666,
+            "NEUTRAL": 0.9854732155799866,
+            "CONTRADICTION": 0.006034610327333212
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-1",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.037150315940380096,
+            "NEUTRAL": 0.9425977468490601,
+            "CONTRADICTION": 0.02025187760591507
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12071149051189423,
+            "NEUTRAL": 0.8144626021385193,
+            "CONTRADICTION": 0.0648258849978447
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1891719400882721,
+            "NEUTRAL": 0.7710889577865601,
+            "CONTRADICTION": 0.039739109575748444
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9896677732467651,
+            "NEUTRAL": 0.008520962670445442,
+            "CONTRADICTION": 0.001811282359994948
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07700411975383759,
+            "NEUTRAL": 0.9052265882492065,
+            "CONTRADICTION": 0.017769306898117065
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9820247888565063,
+            "NEUTRAL": 0.015647392719984055,
+            "CONTRADICTION": 0.002327906433492899
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        5,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-12",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.14287592470645905,
+            "NEUTRAL": 0.8103602528572083,
+            "CONTRADICTION": 0.0467638298869133
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8688416481018066,
+            "NEUTRAL": 0.0843643844127655,
+            "CONTRADICTION": 0.04679396003484726
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12895643711090088,
+            "NEUTRAL": 0.5658085942268372,
+            "CONTRADICTION": 0.30523502826690674
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-20",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04747124761343002,
+            "NEUTRAL": 0.9052230715751648,
+            "CONTRADICTION": 0.04730572551488876
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.18280097842216492,
+            "NEUTRAL": 0.7690019011497498,
+            "CONTRADICTION": 0.04819713160395622
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7152977585792542,
+            "NEUTRAL": 0.2615051567554474,
+            "CONTRADICTION": 0.023197071626782417
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        2,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.00741844205185771,
+            "NEUTRAL": 0.9238460659980774,
+            "CONTRADICTION": 0.0687355324625969
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0033142867032438517,
+            "NEUTRAL": 0.9933117628097534,
+            "CONTRADICTION": 0.0033740531653165817
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0014436576748266816,
+            "NEUTRAL": 0.997892439365387,
+            "CONTRADICTION": 0.000663903309032321
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.062029581516981125,
+            "NEUTRAL": 0.8916017413139343,
+            "CONTRADICTION": 0.0463688001036644
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1251128762960434,
+            "NEUTRAL": 0.8622493147850037,
+            "CONTRADICTION": 0.012637810781598091
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.24911800026893616,
+            "NEUTRAL": 0.45237141847610474,
+            "CONTRADICTION": 0.2985105812549591
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        3,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.23389266431331635,
+            "NEUTRAL": 0.7445706129074097,
+            "CONTRADICTION": 0.021536748856306076
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11699379980564117,
+            "NEUTRAL": 0.8661836981773376,
+            "CONTRADICTION": 0.016822438687086105
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.09818693995475769,
+            "NEUTRAL": 0.7144940495491028,
+            "CONTRADICTION": 0.18731902539730072
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-17",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6199846863746643,
+            "NEUTRAL": 0.353616863489151,
+            "CONTRADICTION": 0.026398444548249245
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.17351394891738892,
+            "NEUTRAL": 0.7807357907295227,
+            "CONTRADICTION": 0.04575026407837868
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009218149818480015,
+            "NEUTRAL": 0.9887717366218567,
+            "CONTRADICTION": 0.0020100551191717386
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-8",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.09843715280294418,
+            "NEUTRAL": 0.8254454731941223,
+            "CONTRADICTION": 0.07611729949712753
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8283706307411194,
+            "NEUTRAL": 0.13435226678848267,
+            "CONTRADICTION": 0.03727717325091362
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.4257764220237732,
+            "NEUTRAL": 0.3135228753089905,
+            "CONTRADICTION": 0.2607007324695587
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7706654667854309,
+            "NEUTRAL": 0.20159631967544556,
+            "CONTRADICTION": 0.02773820236325264
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9139283895492554,
+            "NEUTRAL": 0.0648764818906784,
+            "CONTRADICTION": 0.02119510807096958
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.4519983232021332,
+            "NEUTRAL": 0.36322593688964844,
+            "CONTRADICTION": 0.1847757250070572
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.014711985364556313,
+            "NEUTRAL": 0.9714407920837402,
+            "CONTRADICTION": 0.01384726818650961
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1608242690563202,
+            "NEUTRAL": 0.8177078366279602,
+            "CONTRADICTION": 0.021467890590429306
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05160408467054367,
+            "NEUTRAL": 0.90269935131073,
+            "CONTRADICTION": 0.04569650813937187
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 6,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.18738265335559845,
+            "NEUTRAL": 0.7579364776611328,
+            "CONTRADICTION": 0.05468088760972023
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7103179693222046,
+            "NEUTRAL": 0.18981501460075378,
+            "CONTRADICTION": 0.09986700117588043
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7979735732078552,
+            "NEUTRAL": 0.16690285503864288,
+            "CONTRADICTION": 0.03512352332472801
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9272046685218811,
+            "NEUTRAL": 0.06392201036214828,
+            "CONTRADICTION": 0.008873309940099716
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.10493271797895432,
+            "NEUTRAL": 0.8899929523468018,
+            "CONTRADICTION": 0.005074355285614729
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3151056468486786,
+            "NEUTRAL": 0.6507359743118286,
+            "CONTRADICTION": 0.034158412367105484
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3264614939689636,
+            "NEUTRAL": 0.575112521648407,
+            "CONTRADICTION": 0.0984259843826294
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0385344997048378,
+            "NEUTRAL": 0.9552445411682129,
+            "CONTRADICTION": 0.006220979616045952
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.03719056397676468,
+            "NEUTRAL": 0.947393536567688,
+            "CONTRADICTION": 0.015415993519127369
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-15",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8890188932418823,
+            "NEUTRAL": 0.08354821056127548,
+            "CONTRADICTION": 0.027432899922132492
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.019529126584529877,
+            "NEUTRAL": 0.024028049781918526,
+            "CONTRADICTION": 0.9564428329467773
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0258389450609684,
+            "NEUTRAL": 0.052175723016262054,
+            "CONTRADICTION": 0.9219853281974792
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8225764036178589,
+            "NEUTRAL": 0.1632440686225891,
+            "CONTRADICTION": 0.014179526828229427
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7866872549057007,
+            "NEUTRAL": 0.206963911652565,
+            "CONTRADICTION": 0.00634888606145978
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7079736590385437,
+            "NEUTRAL": 0.24888728559017181,
+            "CONTRADICTION": 0.043139003217220306
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.10629134625196457,
+            "NEUTRAL": 0.842594563961029,
+            "CONTRADICTION": 0.05111406743526459
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.007671513594686985,
+            "NEUTRAL": 0.042225491255521774,
+            "CONTRADICTION": 0.9501030445098877
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0008089339244179428,
+            "NEUTRAL": 0.9984644651412964,
+            "CONTRADICTION": 0.0007266834145411849
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-1",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5433566570281982,
+            "NEUTRAL": 0.4375848174095154,
+            "CONTRADICTION": 0.019058529287576675
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0755530595779419,
+            "NEUTRAL": 0.9100261330604553,
+            "CONTRADICTION": 0.014420822262763977
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1205085813999176,
+            "NEUTRAL": 0.8651244044303894,
+            "CONTRADICTION": 0.014366998337209225
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-19",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1078561395406723,
+            "NEUTRAL": 0.8876786231994629,
+            "CONTRADICTION": 0.004465307574719191
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.012358119711279869,
+            "NEUTRAL": 0.98649662733078,
+            "CONTRADICTION": 0.001145288348197937
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6314744353294373,
+            "NEUTRAL": 0.36193645000457764,
+            "CONTRADICTION": 0.006589110009372234
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-12",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11441205441951752,
+            "NEUTRAL": 0.7051591873168945,
+            "CONTRADICTION": 0.18042880296707153
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.056205060333013535,
+            "NEUTRAL": 0.9229798913002014,
+            "CONTRADICTION": 0.020815052092075348
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.018311498686671257,
+            "NEUTRAL": 0.9614190459251404,
+            "CONTRADICTION": 0.020269522443413734
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-20",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5526623129844666,
+            "NEUTRAL": 0.40096545219421387,
+            "CONTRADICTION": 0.04637226089835167
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.09611696004867554,
+            "NEUTRAL": 0.8852452635765076,
+            "CONTRADICTION": 0.018637781962752342
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5322131514549255,
+            "NEUTRAL": 0.4608398377895355,
+            "CONTRADICTION": 0.0069470033049583435
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-3",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.023524301126599312,
+            "NEUTRAL": 0.9687321186065674,
+            "CONTRADICTION": 0.007743535563349724
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.007981039583683014,
+            "NEUTRAL": 0.9867936968803406,
+            "CONTRADICTION": 0.005225205793976784
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0019201976247131824,
+            "NEUTRAL": 0.9972639083862305,
+            "CONTRADICTION": 0.000815842766314745
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08497647941112518,
+            "NEUTRAL": 0.9101356267929077,
+            "CONTRADICTION": 0.004887836519628763
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2202552706003189,
+            "NEUTRAL": 0.7532064914703369,
+            "CONTRADICTION": 0.02653827890753746
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8889331817626953,
+            "NEUTRAL": 0.10010691732168198,
+            "CONTRADICTION": 0.010959908366203308
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01691266894340515,
+            "NEUTRAL": 0.9810540676116943,
+            "CONTRADICTION": 0.0020331419073045254
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.10101578384637833,
+            "NEUTRAL": 0.885015070438385,
+            "CONTRADICTION": 0.013969238847494125
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12460193783044815,
+            "NEUTRAL": 0.772313117980957,
+            "CONTRADICTION": 0.10308487713336945
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-17",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9477518796920776,
+            "NEUTRAL": 0.043815191835165024,
+            "CONTRADICTION": 0.008432864211499691
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.010311397723853588,
+            "NEUTRAL": 0.9887464642524719,
+            "CONTRADICTION": 0.0009421758586540818
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01594371534883976,
+            "NEUTRAL": 0.98117595911026,
+            "CONTRADICTION": 0.002880212152376771
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-8",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6820405125617981,
+            "NEUTRAL": 0.29386818408966064,
+            "CONTRADICTION": 0.02409125305712223
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.29819753766059875,
+            "NEUTRAL": 0.6741013526916504,
+            "CONTRADICTION": 0.027701128274202347
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3920249044895172,
+            "NEUTRAL": 0.4492536187171936,
+            "CONTRADICTION": 0.15872152149677277
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-13",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.48052313923835754,
+            "NEUTRAL": 0.4729958772659302,
+            "CONTRADICTION": 0.0464809387922287
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8870810866355896,
+            "NEUTRAL": 0.09911859035491943,
+            "CONTRADICTION": 0.013800258748233318
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8891865611076355,
+            "NEUTRAL": 0.1013827994465828,
+            "CONTRADICTION": 0.009430660866200924
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3494737446308136,
+            "NEUTRAL": 0.5989742875099182,
+            "CONTRADICTION": 0.05155196413397789
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05308273807168007,
+            "NEUTRAL": 0.9346550703048706,
+            "CONTRADICTION": 0.012262169271707535
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.017916640266776085,
+            "NEUTRAL": 0.979548990726471,
+            "CONTRADICTION": 0.002534250495955348
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 40,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9755540490150452,
+            "NEUTRAL": 0.02206031233072281,
+            "CONTRADICTION": 0.0023856007028371096
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5132381916046143,
+            "NEUTRAL": 0.47870731353759766,
+            "CONTRADICTION": 0.008054453879594803
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7606071829795837,
+            "NEUTRAL": 0.22765354812145233,
+            "CONTRADICTION": 0.011739309877157211
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.055863432586193085,
+            "NEUTRAL": 0.9399330019950867,
+            "CONTRADICTION": 0.004203499760478735
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5427308678627014,
+            "NEUTRAL": 0.4073181748390198,
+            "CONTRADICTION": 0.04995095357298851
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2641649544239044,
+            "NEUTRAL": 0.7224873304367065,
+            "CONTRADICTION": 0.01334771141409874
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        6,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.024226227775216103,
+            "NEUTRAL": 0.9591581225395203,
+            "CONTRADICTION": 0.016615668311715126
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07399588823318481,
+            "NEUTRAL": 0.899000346660614,
+            "CONTRADICTION": 0.027003776282072067
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.23759222030639648,
+            "NEUTRAL": 0.7506177425384521,
+            "CONTRADICTION": 0.011790025047957897
+          }
+        }
+      ],
+      "window_indices": [
+        6,
+        5,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-15",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9943221807479858,
+            "NEUTRAL": 0.0033687064424157143,
+            "CONTRADICTION": 0.0023091149050742388
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.39154261350631714,
+            "NEUTRAL": 0.562304675579071,
+            "CONTRADICTION": 0.04615268483757973
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.03441229462623596,
+            "NEUTRAL": 0.0936041921377182,
+            "CONTRADICTION": 0.871983528137207
+          }
+        }
+      ],
+      "window_indices": [
+        8,
+        4,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.10206391662359238,
+            "NEUTRAL": 0.869179904460907,
+            "CONTRADICTION": 0.02875623106956482
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1664397120475769,
+            "NEUTRAL": 0.8163373470306396,
+            "CONTRADICTION": 0.017223015427589417
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0243094339966774,
+            "NEUTRAL": 0.9590044021606445,
+            "CONTRADICTION": 0.016686124727129936
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        4,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0005990898935124278,
+            "NEUTRAL": 0.9965078234672546,
+            "CONTRADICTION": 0.0028931109700351954
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0025512278079986572,
+            "NEUTRAL": 0.9949852228164673,
+            "CONTRADICTION": 0.002463512821123004
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0012982164043933153,
+            "NEUTRAL": 0.9872661828994751,
+            "CONTRADICTION": 0.011435647495090961
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-1",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8682324290275574,
+            "NEUTRAL": 0.10627232491970062,
+            "CONTRADICTION": 0.025495246052742004
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5398367643356323,
+            "NEUTRAL": 0.42567408084869385,
+            "CONTRADICTION": 0.03448909893631935
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.030381599441170692,
+            "NEUTRAL": 0.9476190209388733,
+            "CONTRADICTION": 0.021999333053827286
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3015124499797821,
+            "NEUTRAL": 0.6928316950798035,
+            "CONTRADICTION": 0.005655884277075529
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7986127138137817,
+            "NEUTRAL": 0.19164100289344788,
+            "CONTRADICTION": 0.009746319614350796
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05855521932244301,
+            "NEUTRAL": 0.9296630620956421,
+            "CONTRADICTION": 0.011781751178205013
+          }
+        }
+      ],
+      "window_indices": [
+        10,
+        6,
+        9
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-12",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01932094804942608,
+            "NEUTRAL": 0.5781387090682983,
+            "CONTRADICTION": 0.40254029631614685
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1541082262992859,
+            "NEUTRAL": 0.8304335474967957,
+            "CONTRADICTION": 0.015458215959370136
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.16458569467067719,
+            "NEUTRAL": 0.8007485270500183,
+            "CONTRADICTION": 0.0346657894551754
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-20",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1524348109960556,
+            "NEUTRAL": 0.8253121972084045,
+            "CONTRADICTION": 0.02225296013057232
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8997605443000793,
+            "NEUTRAL": 0.08891841024160385,
+            "CONTRADICTION": 0.011321010999381542
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2610567510128021,
+            "NEUTRAL": 0.7098007798194885,
+            "CONTRADICTION": 0.029142487794160843
+          }
+        }
+      ],
+      "window_indices": [
+        5,
+        6,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8089385032653809,
+            "NEUTRAL": 0.07264985144138336,
+            "CONTRADICTION": 0.11841173470020294
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.002470796462148428,
+            "NEUTRAL": 0.9955026507377625,
+            "CONTRADICTION": 0.002026524394750595
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.017958056181669235,
+            "NEUTRAL": 0.9779456853866577,
+            "CONTRADICTION": 0.00409631198272109
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        3,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0043997373431921005,
+            "NEUTRAL": 0.9937250018119812,
+            "CONTRADICTION": 0.0018752036849036813
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12490653246641159,
+            "NEUTRAL": 0.8603683114051819,
+            "CONTRADICTION": 0.014725196175277233
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.008257442153990269,
+            "NEUTRAL": 0.9828265905380249,
+            "CONTRADICTION": 0.008915863931179047
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.25655603408813477,
+            "NEUTRAL": 0.7323849201202393,
+            "CONTRADICTION": 0.01105901412665844
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.005192148964852095,
+            "NEUTRAL": 0.9900374412536621,
+            "CONTRADICTION": 0.004770439583808184
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.02575603686273098,
+            "NEUTRAL": 0.9684922099113464,
+            "CONTRADICTION": 0.005751768127083778
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-17",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07725305110216141,
+            "NEUTRAL": 0.9164158701896667,
+            "CONTRADICTION": 0.006331067997962236
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8152618408203125,
+            "NEUTRAL": 0.17197543382644653,
+            "CONTRADICTION": 0.012762743048369884
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.769675076007843,
+            "NEUTRAL": 0.22010600566864014,
+            "CONTRADICTION": 0.010218947194516659
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-8",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.665973424911499,
+            "NEUTRAL": 0.3205580413341522,
+            "CONTRADICTION": 0.01346855890005827
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1294485330581665,
+            "NEUTRAL": 0.7934514284133911,
+            "CONTRADICTION": 0.07710005342960358
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.15833109617233276,
+            "NEUTRAL": 0.790040135383606,
+            "CONTRADICTION": 0.05162882059812546
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.902281641960144,
+            "NEUTRAL": 0.08156069368124008,
+            "CONTRADICTION": 0.01615767553448677
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8954944610595703,
+            "NEUTRAL": 0.08502831310033798,
+            "CONTRADICTION": 0.019477173686027527
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.20982910692691803,
+            "NEUTRAL": 0.7360383868217468,
+            "CONTRADICTION": 0.054132524877786636
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0018134124111384153,
+            "NEUTRAL": 0.9965041875839233,
+            "CONTRADICTION": 0.0016825079219415784
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.10018318146467209,
+            "NEUTRAL": 0.8926730751991272,
+            "CONTRADICTION": 0.007143723778426647
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.012056317180395126,
+            "NEUTRAL": 0.9800469279289246,
+            "CONTRADICTION": 0.00789666548371315
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 65,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9759867191314697,
+            "NEUTRAL": 0.020889490842819214,
+            "CONTRADICTION": 0.003123807953670621
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6278052926063538,
+            "NEUTRAL": 0.35057753324508667,
+            "CONTRADICTION": 0.02161724492907524
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2735907733440399,
+            "NEUTRAL": 0.6981016993522644,
+            "CONTRADICTION": 0.028307504951953888
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11401084065437317,
+            "NEUTRAL": 0.8808147311210632,
+            "CONTRADICTION": 0.005174502730369568
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.053907204419374466,
+            "NEUTRAL": 0.1566483974456787,
+            "CONTRADICTION": 0.7894444465637207
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.06454505771398544,
+            "NEUTRAL": 0.8946304321289062,
+            "CONTRADICTION": 0.04082454741001129
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01491321250796318,
+            "NEUTRAL": 0.9798529148101807,
+            "CONTRADICTION": 0.005233894567936659
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0653679296374321,
+            "NEUTRAL": 0.31997671723365784,
+            "CONTRADICTION": 0.6146553754806519
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.018861541524529457,
+            "NEUTRAL": 0.955467939376831,
+            "CONTRADICTION": 0.02567063458263874
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-15",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.006325236987322569,
+            "NEUTRAL": 0.010987872257828712,
+            "CONTRADICTION": 0.9826868176460266
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.12788617610931396,
+            "NEUTRAL": 0.013295578770339489,
+            "CONTRADICTION": 0.8588181734085083
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2742840349674225,
+            "NEUTRAL": 0.5621747970581055,
+            "CONTRADICTION": 0.16354121267795563
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.19479574263095856,
+            "NEUTRAL": 0.7959939241409302,
+            "CONTRADICTION": 0.009210428223013878
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.028441578149795532,
+            "NEUTRAL": 0.15607957541942596,
+            "CONTRADICTION": 0.8154788017272949
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.04314284399151802,
+            "NEUTRAL": 0.22508935630321503,
+            "CONTRADICTION": 0.7317677736282349
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-2",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0006242305389605463,
+            "NEUTRAL": 0.9984645843505859,
+            "CONTRADICTION": 0.0009112062980420887
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.018964027985930443,
+            "NEUTRAL": 0.06426779180765152,
+            "CONTRADICTION": 0.9167681932449341
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0015898507554084063,
+            "NEUTRAL": 0.9932451844215393,
+            "CONTRADICTION": 0.005164980888366699
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-1",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.15001548826694489,
+            "NEUTRAL": 0.8420400619506836,
+            "CONTRADICTION": 0.00794437900185585
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.043558571487665176,
+            "NEUTRAL": 0.8970465660095215,
+            "CONTRADICTION": 0.05939486622810364
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.11484532803297043,
+            "NEUTRAL": 0.2902936041355133,
+            "CONTRADICTION": 0.5948611497879028
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-19",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1757737100124359,
+            "NEUTRAL": 0.8180172443389893,
+            "CONTRADICTION": 0.006209091283380985
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0771394744515419,
+            "NEUTRAL": 0.9118558764457703,
+            "CONTRADICTION": 0.011004621163010597
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.06960326433181763,
+            "NEUTRAL": 0.5690624117851257,
+            "CONTRADICTION": 0.36133435368537903
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-12",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.027229879051446915,
+            "NEUTRAL": 0.9030765891075134,
+            "CONTRADICTION": 0.06969359517097473
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.01721920445561409,
+            "NEUTRAL": 0.12369769811630249,
+            "CONTRADICTION": 0.8590831160545349
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04884453862905502,
+            "NEUTRAL": 0.7984411716461182,
+            "CONTRADICTION": 0.1527143120765686
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-20",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.055200159549713135,
+            "NEUTRAL": 0.9237201809883118,
+            "CONTRADICTION": 0.021079599857330322
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.18632592260837555,
+            "NEUTRAL": 0.3128945231437683,
+            "CONTRADICTION": 0.5007795095443726
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.44677042961120605,
+            "NEUTRAL": 0.5221270322799683,
+            "CONTRADICTION": 0.031102590262889862
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-3",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009757828898727894,
+            "NEUTRAL": 0.9840098023414612,
+            "CONTRADICTION": 0.0062323641031980515
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01332524698227644,
+            "NEUTRAL": 0.8316506147384644,
+            "CONTRADICTION": 0.15502408146858215
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.00963471457362175,
+            "NEUTRAL": 0.9869509339332581,
+            "CONTRADICTION": 0.003414441365748644
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.02726285345852375,
+            "NEUTRAL": 0.40446844696998596,
+            "CONTRADICTION": 0.5682687163352966
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2661818563938141,
+            "NEUTRAL": 0.7127847671508789,
+            "CONTRADICTION": 0.021033352240920067
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.018509943038225174,
+            "NEUTRAL": 0.95609050989151,
+            "CONTRADICTION": 0.02539948932826519
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.023384954780340195,
+            "NEUTRAL": 0.9658394455909729,
+            "CONTRADICTION": 0.010775729082524776
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.14381708204746246,
+            "NEUTRAL": 0.5339893698692322,
+            "CONTRADICTION": 0.3221935033798218
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07076375186443329,
+            "NEUTRAL": 0.9218418598175049,
+            "CONTRADICTION": 0.0073944744653999805
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-17",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.007269489113241434,
+            "NEUTRAL": 0.9910992980003357,
+            "CONTRADICTION": 0.0016311279032379389
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5663622617721558,
+            "NEUTRAL": 0.2555737793445587,
+            "CONTRADICTION": 0.17806394398212433
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009833495132625103,
+            "NEUTRAL": 0.9873535633087158,
+            "CONTRADICTION": 0.0028129429556429386
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-8",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.017983010038733482,
+            "NEUTRAL": 0.06765672564506531,
+            "CONTRADICTION": 0.9143602848052979
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1129850223660469,
+            "NEUTRAL": 0.7652322053909302,
+            "CONTRADICTION": 0.12178276479244232
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.47784462571144104,
+            "NEUTRAL": 0.509636402130127,
+            "CONTRADICTION": 0.012518941424787045
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8482102751731873,
+            "NEUTRAL": 0.1450134962797165,
+            "CONTRADICTION": 0.00677614938467741
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7008278965950012,
+            "NEUTRAL": 0.06791134923696518,
+            "CONTRADICTION": 0.23126070201396942
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9370396733283997,
+            "NEUTRAL": 0.05681026726961136,
+            "CONTRADICTION": 0.006150060333311558
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05378233641386032,
+            "NEUTRAL": 0.9281793832778931,
+            "CONTRADICTION": 0.0180381890386343
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.21648767590522766,
+            "NEUTRAL": 0.5064235329627991,
+            "CONTRADICTION": 0.27708882093429565
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.005609588231891394,
+            "NEUTRAL": 0.9906041026115417,
+            "CONTRADICTION": 0.003786335000768304
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 85,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7908140420913696,
+            "NEUTRAL": 0.20610998570919037,
+            "CONTRADICTION": 0.003075988497585058
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.06536784768104553,
+            "NEUTRAL": 0.06992428749799728,
+            "CONTRADICTION": 0.864707887172699
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.13666141033172607,
+            "NEUTRAL": 0.8194594979286194,
+            "CONTRADICTION": 0.04387905076146126
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.42171916365623474,
+            "NEUTRAL": 0.547913134098053,
+            "CONTRADICTION": 0.030367709696292877
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5369212031364441,
+            "NEUTRAL": 0.4443715214729309,
+            "CONTRADICTION": 0.01870729774236679
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.132918581366539,
+            "NEUTRAL": 0.8595713376998901,
+            "CONTRADICTION": 0.007510198745876551
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.771138608455658,
+            "NEUTRAL": 0.20576608180999756,
+            "CONTRADICTION": 0.023095250129699707
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8734042048454285,
+            "NEUTRAL": 0.08282831311225891,
+            "CONTRADICTION": 0.04376748949289322
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.02970673143863678,
+            "NEUTRAL": 0.957946240901947,
+            "CONTRADICTION": 0.01234697736799717
+          }
+        }
+      ],
+      "window_indices": [
+        5,
+        6,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-15",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.061317648738622665,
+            "NEUTRAL": 0.0351373516023159,
+            "CONTRADICTION": 0.9035450220108032
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9446668028831482,
+            "NEUTRAL": 0.0408724769949913,
+            "CONTRADICTION": 0.014460748992860317
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.15756116807460785,
+            "NEUTRAL": 0.5132774114608765,
+            "CONTRADICTION": 0.3291613459587097
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-10",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.28928452730178833,
+            "NEUTRAL": 0.6373366117477417,
+            "CONTRADICTION": 0.073378786444664
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1383790522813797,
+            "NEUTRAL": 0.8364119529724121,
+            "CONTRADICTION": 0.02520899847149849
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.22371011972427368,
+            "NEUTRAL": 0.756460964679718,
+            "CONTRADICTION": 0.019828956574201584
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0012797738891094923,
+            "NEUTRAL": 0.9942225813865662,
+            "CONTRADICTION": 0.00449765007942915
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0023630019277334213,
+            "NEUTRAL": 0.9136708974838257,
+            "CONTRADICTION": 0.08396618068218231
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.004688802640885115,
+            "NEUTRAL": 0.7950758337974548,
+            "CONTRADICTION": 0.20023535192012787
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-1",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8374541401863098,
+            "NEUTRAL": 0.152828648686409,
+            "CONTRADICTION": 0.009717212989926338
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9359540343284607,
+            "NEUTRAL": 0.045054271817207336,
+            "CONTRADICTION": 0.01899164356291294
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04361896216869354,
+            "NEUTRAL": 0.9446032643318176,
+            "CONTRADICTION": 0.011777759529650211
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7644935250282288,
+            "NEUTRAL": 0.22856394946575165,
+            "CONTRADICTION": 0.006942547392100096
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9721882343292236,
+            "NEUTRAL": 0.020682942122220993,
+            "CONTRADICTION": 0.007128880359232426
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2702197730541229,
+            "NEUTRAL": 0.7171183824539185,
+            "CONTRADICTION": 0.01266180258244276
+          }
+        }
+      ],
+      "window_indices": [
+        5,
+        6,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-12",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05611122027039528,
+            "NEUTRAL": 0.9274144172668457,
+            "CONTRADICTION": 0.016474304720759392
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5476434230804443,
+            "NEUTRAL": 0.36063456535339355,
+            "CONTRADICTION": 0.0917220339179039
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.040819935500621796,
+            "NEUTRAL": 0.9452934861183167,
+            "CONTRADICTION": 0.013886634260416031
+          }
+        }
+      ],
+      "window_indices": [
+        5,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-20",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9845647811889648,
+            "NEUTRAL": 0.010563039220869541,
+            "CONTRADICTION": 0.004872210789471865
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.028922678902745247,
+            "NEUTRAL": 0.9563196897506714,
+            "CONTRADICTION": 0.014757604338228703
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.20297810435295105,
+            "NEUTRAL": 0.6527915596961975,
+            "CONTRADICTION": 0.14423030614852905
+          }
+        }
+      ],
+      "window_indices": [
+        6,
+        1,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0055873943492770195,
+            "NEUTRAL": 0.9833341240882874,
+            "CONTRADICTION": 0.01107849832624197
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006616399623453617,
+            "NEUTRAL": 0.9846783876419067,
+            "CONTRADICTION": 0.008705241605639458
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006260628812015057,
+            "NEUTRAL": 0.9913848638534546,
+            "CONTRADICTION": 0.002354489406570792
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        1,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8074094653129578,
+            "NEUTRAL": 0.14875179529190063,
+            "CONTRADICTION": 0.043838731944561005
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.14334961771965027,
+            "NEUTRAL": 0.834273636341095,
+            "CONTRADICTION": 0.022376753389835358
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.40509673953056335,
+            "NEUTRAL": 0.5307794809341431,
+            "CONTRADICTION": 0.06412374973297119
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05162161961197853,
+            "NEUTRAL": 0.9424115419387817,
+            "CONTRADICTION": 0.005966812372207642
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8416846394538879,
+            "NEUTRAL": 0.14540623128414154,
+            "CONTRADICTION": 0.012909116223454475
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.13769856095314026,
+            "NEUTRAL": 0.8528879284858704,
+            "CONTRADICTION": 0.009413511492311954
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        2,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-17",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.026594586670398712,
+            "NEUTRAL": 0.9702872633934021,
+            "CONTRADICTION": 0.0031181250233203173
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.008443721570074558,
+            "NEUTRAL": 0.9897700548171997,
+            "CONTRADICTION": 0.0017862074309960008
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.22435367107391357,
+            "NEUTRAL": 0.7593824863433838,
+            "CONTRADICTION": 0.01626390591263771
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-8",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8673025965690613,
+            "NEUTRAL": 0.11964232474565506,
+            "CONTRADICTION": 0.013055076822638512
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6286008954048157,
+            "NEUTRAL": 0.28319188952445984,
+            "CONTRADICTION": 0.08820720762014389
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04848808795213699,
+            "NEUTRAL": 0.9468039274215698,
+            "CONTRADICTION": 0.00470788823440671
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6308872699737549,
+            "NEUTRAL": 0.35342520475387573,
+            "CONTRADICTION": 0.015687573701143265
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8809642791748047,
+            "NEUTRAL": 0.09191657602787018,
+            "CONTRADICTION": 0.027119064703583717
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.03526508808135986,
+            "NEUTRAL": 0.9590946435928345,
+            "CONTRADICTION": 0.005640259012579918
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.033483315259218216,
+            "NEUTRAL": 0.9613981246948242,
+            "CONTRADICTION": 0.005118632223457098
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0115370973944664,
+            "NEUTRAL": 0.9853969216346741,
+            "CONTRADICTION": 0.003066078759729862
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006262228358536959,
+            "NEUTRAL": 0.9925516843795776,
+            "CONTRADICTION": 0.0011860065860673785
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        3,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 212,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9098775386810303,
+            "NEUTRAL": 0.0549280121922493,
+            "CONTRADICTION": 0.035194408148527145
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8090692758560181,
+            "NEUTRAL": 0.11802520602941513,
+            "CONTRADICTION": 0.07290556281805038
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11517079174518585,
+            "NEUTRAL": 0.8805890083312988,
+            "CONTRADICTION": 0.004240232985466719
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        4,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.3073924779891968,
+            "NEUTRAL": 0.09882979094982147,
+            "CONTRADICTION": 0.5937777161598206
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.000671297952067107,
+            "NEUTRAL": 0.0018072298262268305,
+            "CONTRADICTION": 0.9975214600563049
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.06220320612192154,
+            "NEUTRAL": 0.34672030806541443,
+            "CONTRADICTION": 0.5910765528678894
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0004740027361549437,
+            "NEUTRAL": 0.002267449861392379,
+            "CONTRADICTION": 0.9972585439682007
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.011597702279686928,
+            "NEUTRAL": 0.007139826659113169,
+            "CONTRADICTION": 0.9812625050544739
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0010251752100884914,
+            "NEUTRAL": 0.06297887861728668,
+            "CONTRADICTION": 0.9359959363937378
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-15",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.397876113653183,
+            "NEUTRAL": 0.19810153543949127,
+            "CONTRADICTION": 0.4040222764015198
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0011867533903568983,
+            "NEUTRAL": 0.034043144434690475,
+            "CONTRADICTION": 0.9647700190544128
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009244767017662525,
+            "NEUTRAL": 0.9594032764434814,
+            "CONTRADICTION": 0.03135199472308159
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.000466050609247759,
+            "NEUTRAL": 0.00250344630330801,
+            "CONTRADICTION": 0.99703049659729
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.037619899958372116,
+            "NEUTRAL": 0.03966706246137619,
+            "CONTRADICTION": 0.9227131009101868
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0005348894046619534,
+            "NEUTRAL": 0.002942821942269802,
+            "CONTRADICTION": 0.9965223073959351
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07650697231292725,
+            "NEUTRAL": 0.7920752763748169,
+            "CONTRADICTION": 0.13141773641109467
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.028466196730732918,
+            "NEUTRAL": 0.9282606840133667,
+            "CONTRADICTION": 0.04327324777841568
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.004711286164820194,
+            "NEUTRAL": 0.01038481667637825,
+            "CONTRADICTION": 0.9849039316177368
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-1",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0012889039935544133,
+            "NEUTRAL": 0.010574516840279102,
+            "CONTRADICTION": 0.9881366491317749
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.057411666959524155,
+            "NEUTRAL": 0.18631699681282043,
+            "CONTRADICTION": 0.7562713027000427
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006541160866618156,
+            "NEUTRAL": 0.6202187538146973,
+            "CONTRADICTION": 0.37324008345603943
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-19",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04992426186800003,
+            "NEUTRAL": 0.6800860166549683,
+            "CONTRADICTION": 0.2699896991252899
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0005248785600997508,
+            "NEUTRAL": 0.006225047167390585,
+            "CONTRADICTION": 0.9932501316070557
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.27379071712493896,
+            "NEUTRAL": 0.3822035491466522,
+            "CONTRADICTION": 0.3440057039260864
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-12",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0008254097774624825,
+            "NEUTRAL": 0.0027645775116980076,
+            "CONTRADICTION": 0.9964099526405334
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.01285900454968214,
+            "NEUTRAL": 0.11082658171653748,
+            "CONTRADICTION": 0.8763144016265869
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.000735352688934654,
+            "NEUTRAL": 0.009620881639420986,
+            "CONTRADICTION": 0.9896436929702759
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-20",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.029714148491621017,
+            "NEUTRAL": 0.7852877378463745,
+            "CONTRADICTION": 0.184998020529747
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0005830152658745646,
+            "NEUTRAL": 0.005137019325047731,
+            "CONTRADICTION": 0.9942799806594849
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.06956333667039871,
+            "NEUTRAL": 0.05642947927117348,
+            "CONTRADICTION": 0.8740071654319763
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-3",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0005858427612110972,
+            "NEUTRAL": 0.0016974766040220857,
+            "CONTRADICTION": 0.9977166652679443
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.03456360846757889,
+            "NEUTRAL": 0.017573053017258644,
+            "CONTRADICTION": 0.9478633999824524
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.004510137718170881,
+            "NEUTRAL": 0.026574892923235893,
+            "CONTRADICTION": 0.9689149856567383
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.016244404017925262,
+            "NEUTRAL": 0.3638066351413727,
+            "CONTRADICTION": 0.6199489235877991
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0007019051117822528,
+            "NEUTRAL": 0.014967158436775208,
+            "CONTRADICTION": 0.984330952167511
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.2491600215435028,
+            "NEUTRAL": 0.052815698087215424,
+            "CONTRADICTION": 0.6980242729187012
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-7",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.0012992005795240402,
+            "NEUTRAL": 0.005503467749804258,
+            "CONTRADICTION": 0.9931973218917847
+          }
+        }
+      ],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-17",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-8",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-13",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-5",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 446,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [],
+      "window_indices": [
+        0,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-11",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9769848585128784,
+            "NEUTRAL": 0.019343003630638123,
+            "CONTRADICTION": 0.0036721196956932545
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9898033142089844,
+            "NEUTRAL": 0.008041941560804844,
+            "CONTRADICTION": 0.0021546438802033663
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7264449000358582,
+            "NEUTRAL": 0.20556175708770752,
+            "CONTRADICTION": 0.06799335032701492
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        2,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5032747387886047,
+            "NEUTRAL": 0.45792749524116516,
+            "CONTRADICTION": 0.038797777146101
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.15901342034339905,
+            "NEUTRAL": 0.7820883989334106,
+            "CONTRADICTION": 0.05889822170138359
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.024192500859498978,
+            "NEUTRAL": 0.9705582857131958,
+            "CONTRADICTION": 0.0052491603419184685
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        4,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-15",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.654009222984314,
+            "NEUTRAL": 0.1151774674654007,
+            "CONTRADICTION": 0.23081333935260773
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7791835069656372,
+            "NEUTRAL": 0.06031465530395508,
+            "CONTRADICTION": 0.16050183773040771
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.015109648928046227,
+            "NEUTRAL": 0.03426758199930191,
+            "CONTRADICTION": 0.9506227374076843
+          }
+        }
+      ],
+      "window_indices": [
+        6,
+        4,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "CONTRADICTION"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08645495027303696,
+            "NEUTRAL": 0.9040088057518005,
+            "CONTRADICTION": 0.00953627284616232
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2856108844280243,
+            "NEUTRAL": 0.6939495801925659,
+            "CONTRADICTION": 0.020439548417925835
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8539303541183472,
+            "NEUTRAL": 0.04895882308483124,
+            "CONTRADICTION": 0.0971108078956604
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        6,
+        3
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.021958068013191223,
+            "NEUTRAL": 0.9709912538528442,
+            "CONTRADICTION": 0.007050616666674614
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.003654598956927657,
+            "NEUTRAL": 0.9797882437705994,
+            "CONTRADICTION": 0.016557255759835243
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.003490966511890292,
+            "NEUTRAL": 0.9934913516044617,
+            "CONTRADICTION": 0.0030176895670592785
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-1",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.17747339606285095,
+            "NEUTRAL": 0.7243643999099731,
+            "CONTRADICTION": 0.09816212952136993
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.06449126452207565,
+            "NEUTRAL": 0.9055580496788025,
+            "CONTRADICTION": 0.0299506988376379
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2120751589536667,
+            "NEUTRAL": 0.7526494264602661,
+            "CONTRADICTION": 0.035275429487228394
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9959985017776489,
+            "NEUTRAL": 0.0030872251372784376,
+            "CONTRADICTION": 0.000914214935619384
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2766599953174591,
+            "NEUTRAL": 0.6651122570037842,
+            "CONTRADICTION": 0.0582277737557888
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08817361295223236,
+            "NEUTRAL": 0.9088830351829529,
+            "CONTRADICTION": 0.00294339656829834
+          }
+        }
+      ],
+      "window_indices": [
+        8,
+        7,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-12",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.09357623010873795,
+            "NEUTRAL": 0.8354480862617493,
+            "CONTRADICTION": 0.07097566872835159
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.04309500381350517,
+            "NEUTRAL": 0.9380039572715759,
+            "CONTRADICTION": 0.01890104077756405
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2923763692378998,
+            "NEUTRAL": 0.6903721690177917,
+            "CONTRADICTION": 0.017251478508114815
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        2,
+        5
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-20",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.45917823910713196,
+            "NEUTRAL": 0.43322864174842834,
+            "CONTRADICTION": 0.1075931191444397
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9799222946166992,
+            "NEUTRAL": 0.011823855340480804,
+            "CONTRADICTION": 0.008253869600594044
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7420540452003479,
+            "NEUTRAL": 0.23414957523345947,
+            "CONTRADICTION": 0.023796333000063896
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006590674165636301,
+            "NEUTRAL": 0.9875246286392212,
+            "CONTRADICTION": 0.005884699989110231
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.003123449394479394,
+            "NEUTRAL": 0.9866776466369629,
+            "CONTRADICTION": 0.010198925621807575
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009368612430989742,
+            "NEUTRAL": 0.9866636991500854,
+            "CONTRADICTION": 0.003967614378780127
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.012919331900775433,
+            "NEUTRAL": 0.9835571050643921,
+            "CONTRADICTION": 0.0035235716495662928
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.051162440329790115,
+            "NEUTRAL": 0.9362319111824036,
+            "CONTRADICTION": 0.012605635449290276
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3769795596599579,
+            "NEUTRAL": 0.6095789074897766,
+            "CONTRADICTION": 0.013441490940749645
+          }
+        }
+      ],
+      "window_indices": [
+        2,
+        1,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9954772591590881,
+            "NEUTRAL": 0.0038047363050282,
+            "CONTRADICTION": 0.0007180540706031024
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.022360453382134438,
+            "NEUTRAL": 0.9554126262664795,
+            "CONTRADICTION": 0.022226881235837936
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3409450948238373,
+            "NEUTRAL": 0.6503776907920837,
+            "CONTRADICTION": 0.0086771659553051
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        1,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-17",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9923626184463501,
+            "NEUTRAL": 0.00666077109053731,
+            "CONTRADICTION": 0.0009766070870682597
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.011524135246872902,
+            "NEUTRAL": 0.9773218035697937,
+            "CONTRADICTION": 0.011154001578688622
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8387054800987244,
+            "NEUTRAL": 0.15612006187438965,
+            "CONTRADICTION": 0.005174486432224512
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        0,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-8",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9955724477767944,
+            "NEUTRAL": 0.0027314149774610996,
+            "CONTRADICTION": 0.0016961158253252506
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9790701866149902,
+            "NEUTRAL": 0.01227613352239132,
+            "CONTRADICTION": 0.008653705008327961
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.19181428849697113,
+            "NEUTRAL": 0.754422664642334,
+            "CONTRADICTION": 0.05376303941011429
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.23367799818515778,
+            "NEUTRAL": 0.6529282927513123,
+            "CONTRADICTION": 0.11339367926120758
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9957727789878845,
+            "NEUTRAL": 0.0030291383154690266,
+            "CONTRADICTION": 0.0011980908457189798
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5667924880981445,
+            "NEUTRAL": 0.3973263204097748,
+            "CONTRADICTION": 0.035881176590919495
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        3,
+        2
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9978245496749878,
+            "NEUTRAL": 0.0016674310900270939,
+            "CONTRADICTION": 0.0005080198170617223
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.002897722413763404,
+            "NEUTRAL": 0.9951015114784241,
+            "CONTRADICTION": 0.0020007246639579535
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.006635300815105438,
+            "NEUTRAL": 0.9882742166519165,
+            "CONTRADICTION": 0.005090572405606508
+          }
+        }
+      ],
+      "window_indices": [
+        3,
+        2,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 496,
+      "hypothesis_id": "nda-4",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3551943600177765,
+            "NEUTRAL": 0.6158004403114319,
+            "CONTRADICTION": 0.029005207121372223
+          }
+        },
+        {
+          "label": "CONTRADICTION",
+          "probabilities": {
+            "ENTAILMENT": 0.1072055920958519,
+            "NEUTRAL": 0.2091871052980423,
+            "CONTRADICTION": 0.683607280254364
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7007874846458435,
+            "NEUTRAL": 0.25054842233657837,
+            "CONTRADICTION": 0.04866400733590126
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        5,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-11",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.23283162713050842,
+            "NEUTRAL": 0.7545387148857117,
+            "CONTRADICTION": 0.012629657052457333
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.4778670370578766,
+            "NEUTRAL": 0.46599501371383667,
+            "CONTRADICTION": 0.056137923151254654
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3871433734893799,
+            "NEUTRAL": 0.5829700827598572,
+            "CONTRADICTION": 0.029886489734053612
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        7,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-16",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7646275758743286,
+            "NEUTRAL": 0.15471085906028748,
+            "CONTRADICTION": 0.0806616023182869
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.06608235836029053,
+            "NEUTRAL": 0.9277283549308777,
+            "CONTRADICTION": 0.006189233157783747
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.011095486581325531,
+            "NEUTRAL": 0.9853972792625427,
+            "CONTRADICTION": 0.003507271409034729
+          }
+        }
+      ],
+      "window_indices": [
+        7,
+        14,
+        15
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-15",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.44016000628471375,
+            "NEUTRAL": 0.5421148538589478,
+            "CONTRADICTION": 0.017725171521306038
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.4786350727081299,
+            "NEUTRAL": 0.4643430709838867,
+            "CONTRADICTION": 0.05702190846204758
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.3787173628807068,
+            "NEUTRAL": 0.37006875872612,
+            "CONTRADICTION": 0.25121384859085083
+          }
+        }
+      ],
+      "window_indices": [
+        13,
+        4,
+        7
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-10",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.33916211128234863,
+            "NEUTRAL": 0.64919513463974,
+            "CONTRADICTION": 0.011642790399491787
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.028854120522737503,
+            "NEUTRAL": 0.9597557783126831,
+            "CONTRADICTION": 0.011390122584998608
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3237341344356537,
+            "NEUTRAL": 0.5424184799194336,
+            "CONTRADICTION": 0.13384734094142914
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        15,
+        8
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-2",
+      "gold": "CONTRADICTION",
+      "baseline_prediction": "CONTRADICTION",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.00821739248931408,
+            "NEUTRAL": 0.9615052938461304,
+            "CONTRADICTION": 0.0302773155272007
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0008176143746823072,
+            "NEUTRAL": 0.9948364496231079,
+            "CONTRADICTION": 0.004345987923443317
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.0844457596540451,
+            "NEUTRAL": 0.5163611173629761,
+            "CONTRADICTION": 0.39919313788414
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        4,
+        7
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-1",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6986806392669678,
+            "NEUTRAL": 0.2652028501033783,
+            "CONTRADICTION": 0.03611646965146065
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.07305603474378586,
+            "NEUTRAL": 0.8863051533699036,
+            "CONTRADICTION": 0.04063878953456879
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.37668025493621826,
+            "NEUTRAL": 0.5976552367210388,
+            "CONTRADICTION": 0.025664543733000755
+          }
+        }
+      ],
+      "window_indices": [
+        7,
+        6,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-19",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9086388945579529,
+            "NEUTRAL": 0.08768685907125473,
+            "CONTRADICTION": 0.003674224019050598
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9888518452644348,
+            "NEUTRAL": 0.009244564920663834,
+            "CONTRADICTION": 0.0019037044839933515
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.13550691306591034,
+            "NEUTRAL": 0.8574488162994385,
+            "CONTRADICTION": 0.007044213358312845
+          }
+        }
+      ],
+      "window_indices": [
+        14,
+        7,
+        9
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-12",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11963498592376709,
+            "NEUTRAL": 0.7923744916915894,
+            "CONTRADICTION": 0.08799052983522415
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.03067246451973915,
+            "NEUTRAL": 0.9440488815307617,
+            "CONTRADICTION": 0.025278626009821892
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.05500394478440285,
+            "NEUTRAL": 0.7625705003738403,
+            "CONTRADICTION": 0.18242555856704712
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        3,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-20",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9378281235694885,
+            "NEUTRAL": 0.0541529506444931,
+            "CONTRADICTION": 0.008018922992050648
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.21599341928958893,
+            "NEUTRAL": 0.7191921472549438,
+            "CONTRADICTION": 0.0648145079612732
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.03113917075097561,
+            "NEUTRAL": 0.9247615337371826,
+            "CONTRADICTION": 0.044099245220422745
+          }
+        }
+      ],
+      "window_indices": [
+        7,
+        1,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-3",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.7871606945991516,
+            "NEUTRAL": 0.11818154901266098,
+            "CONTRADICTION": 0.09465771913528442
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.009283307939767838,
+            "NEUTRAL": 0.9858412742614746,
+            "CONTRADICTION": 0.00487555330619216
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.08046746253967285,
+            "NEUTRAL": 0.9084504842758179,
+            "CONTRADICTION": 0.011082114651799202
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        4,
+        7
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-18",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.3592979609966278,
+            "NEUTRAL": 0.6214442253112793,
+            "CONTRADICTION": 0.019257843494415283
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.27816465497016907,
+            "NEUTRAL": 0.6316823959350586,
+            "CONTRADICTION": 0.09015284478664398
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.19040808081626892,
+            "NEUTRAL": 0.7831377387046814,
+            "CONTRADICTION": 0.02645418606698513
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        7,
+        10
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-7",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.9410935044288635,
+            "NEUTRAL": 0.051574934273958206,
+            "CONTRADICTION": 0.0073314872570335865
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.32534030079841614,
+            "NEUTRAL": 0.6438260078430176,
+            "CONTRADICTION": 0.030833641067147255
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.25144943594932556,
+            "NEUTRAL": 0.6931179761886597,
+            "CONTRADICTION": 0.05543260648846626
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        5,
+        4
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-17",
+      "gold": "NEUTRAL",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.017963862046599388,
+            "NEUTRAL": 0.9734367728233337,
+            "CONTRADICTION": 0.008599384687840939
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.12184277921915054,
+            "NEUTRAL": 0.8662033081054688,
+            "CONTRADICTION": 0.011953952722251415
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.019776593893766403,
+            "NEUTRAL": 0.9765145778656006,
+            "CONTRADICTION": 0.0037088000681251287
+          }
+        }
+      ],
+      "window_indices": [
+        6,
+        5,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-8",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.8390034437179565,
+            "NEUTRAL": 0.12931561470031738,
+            "CONTRADICTION": 0.03168094903230667
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.5958850979804993,
+            "NEUTRAL": 0.343182772397995,
+            "CONTRADICTION": 0.06093212962150574
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.1016896516084671,
+            "NEUTRAL": 0.8618825674057007,
+            "CONTRADICTION": 0.036427874118089676
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        7,
+        6
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-13",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.20971660315990448,
+            "NEUTRAL": 0.451514333486557,
+            "CONTRADICTION": 0.3387690484523773
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.09947867691516876,
+            "NEUTRAL": 0.8799983263015747,
+            "CONTRADICTION": 0.020522981882095337
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.11015143990516663,
+            "NEUTRAL": 0.8266820311546326,
+            "CONTRADICTION": 0.0631665512919426
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        1
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-5",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "NEUTRAL",
+      "window_outputs": [
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.23975259065628052,
+            "NEUTRAL": 0.7453428506851196,
+            "CONTRADICTION": 0.014904567040503025
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.2777378261089325,
+            "NEUTRAL": 0.6976876258850098,
+            "CONTRADICTION": 0.024574534967541695
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.01011724304407835,
+            "NEUTRAL": 0.9872204661369324,
+            "CONTRADICTION": 0.0026622405275702477
+          }
+        }
+      ],
+      "window_indices": [
+        1,
+        4,
+        0
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "NEUTRAL"
+    },
+    {
+      "document_id": 611,
+      "hypothesis_id": "nda-4",
+      "gold": "ENTAILMENT",
+      "baseline_prediction": "ENTAILMENT",
+      "window_outputs": [
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.6993120908737183,
+            "NEUTRAL": 0.2890019416809082,
+            "CONTRADICTION": 0.011685958132147789
+          }
+        },
+        {
+          "label": "ENTAILMENT",
+          "probabilities": {
+            "ENTAILMENT": 0.754281759262085,
+            "NEUTRAL": 0.23485854268074036,
+            "CONTRADICTION": 0.010859709233045578
+          }
+        },
+        {
+          "label": "NEUTRAL",
+          "probabilities": {
+            "ENTAILMENT": 0.4638198912143707,
+            "NEUTRAL": 0.5311133861541748,
+            "CONTRADICTION": 0.005066701211035252
+          }
+        }
+      ],
+      "window_indices": [
+        4,
+        3,
+        14
+      ],
+      "abstained_windows": 0,
+      "experimental_prediction": "ENTAILMENT"
+    }
+  ],
+  "deployment": "Research-only opt-in. No engine default or financial threshold changed.",
+  "limits": "Small document sample; selection and aggregation effects not isolated. Reverse entailment is not a valid NDA document/hypothesis target; inference here remains directional.",
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}

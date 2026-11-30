@@ -1,0 +1,40 @@
+{
+  "cohort": "four synthetic KFS cases",
+  "previous_status_accuracy": 1.0,
+  "current_status_accuracy": 0.75,
+  "case": "C001",
+  "agreement": "A processing fee of 2% shall apply.",
+  "kfs": "Processing fee: 2% of the loan amount.",
+  "old_fixture_target": "POSSIBLE_MATCH",
+  "current_prediction": "INSUFFICIENT_CONTEXT",
+  "analysis": "Equal values do not establish equal calculation bases; one text omits the base. Conservative abstention is intended. The fixture target is preserved, so the measured decline is retained.",
+  "human_review_needed": true,
+  "genuine_paired_kfs_count": 0,
+  "genuine_precision_recall_f1": null,
+  "evidence_inventory": "data/review/kfs_evidence_review.csv",
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "data_origin": "synthetic",
+  "k": 3,
+  "latency_scope": "warm cached embeddings plus index/search, single run",
+  "backends": {
+    "numpy": {
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.8888888888888888,
+      "seconds": 0.005710899999940011
+    },
+    "faiss": {
+      "precision_at_k": 0.3333333333333333,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 0.8888888888888888,
+      "seconds": 0.044733199999882345
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "plan": {
+    "seed": 42,
+    "dev_ids": [
+      405,
+      15,
+      7,
+      482
+    ],
+    "test_ids": [
+      6,
+      65,
+      446,
+      496,
+      40,
+      611,
+      212,
+      85
+    ],
+    "threshold_grid": [
+      0.5,
+      0.65,
+      0.8
+    ],
+    "method": "320-token windows, stride 240, lexical/semantic RRF k=60, top3",
+    "test_policy": "Official test subset IDs frozen before tuning; one final evaluation. Remaining official test documents untouched.",
+    "archive_sha256": "e03fc77bbf8b53e2976a250e81d8a294bc3d5e5fb014521e477dee9340d6287b"
+  },
+  "trials": [
+    {
+      "threshold": 0.5,
+      "classification": {
+        "accuracy": 0.6470588235294118,
+        "classification_report": {
+          "CONTRADICTION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "ENTAILMENT": {
+            "precision": 0.6875,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.7586206896551724,
+            "support": 39.0
+          },
+          "NEUTRAL": {
+            "precision": 0.6470588235294118,
+            "recall": 0.4583333333333333,
+            "f1-score": 0.5365853658536586,
+            "support": 24.0
+          },
+          "accuracy": 0.6470588235294118,
+          "macro avg": {
+            "precision": 0.44485294117647056,
+            "recall": 0.43482905982905984,
+            "f1-score": 0.431735351836277,
+            "support": 68.0
+          },
+          "weighted avg": {
+            "precision": 0.6226751730103807,
+            "recall": 0.6470588235294118,
+            "f1-score": 0.6244743481917578,
+            "support": 68.0
+          }
+        },
+        "labels": [
+          "CONTRADICTION",
+          "ENTAILMENT",
+          "NEUTRAL"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            33,
+            4
+          ],
+          [
+            1,
+            12,
+            11
+          ]
+        ]
+      },
+      "contradiction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.047619047619047616,
+        "tp": 0,
+        "fp": 3,
+        "fn": 5,
+        "tn": 60,
+        "false_negative_rate": 1.0
+      }
+    },
+    {
+      "threshold": 0.65,
+      "classification": {
+        "accuracy": 0.6911764705882353,
+        "classification_report": {
+          "CONTRADICTION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "ENTAILMENT": {
+            "precision": 0.7560975609756098,
+            "recall": 0.7948717948717948,
+            "f1-score": 0.775,
+            "support": 39.0
+          },
+          "NEUTRAL": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 24.0
+          },
+          "accuracy": 0.6911764705882353,
+          "macro avg": {
+            "precision": 0.4742547425474255,
+            "recall": 0.48717948717948717,
+            "f1-score": 0.48055555555555557,
+            "support": 68.0
+          },
+          "weighted avg": {
+            "precision": 0.6689383070301291,
+            "recall": 0.6911764705882353,
+            "f1-score": 0.6797794117647059,
+            "support": 68.0
+          }
+        },
+        "labels": [
+          "CONTRADICTION",
+          "ENTAILMENT",
+          "NEUTRAL"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            3,
+            2
+          ],
+          [
+            2,
+            31,
+            6
+          ],
+          [
+            1,
+            7,
+            16
+          ]
+        ]
+      },
+      "contradiction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.047619047619047616,
+        "tp": 0,
+        "fp": 3,
+        "fn": 5,
+        "tn": 60,
+        "false_negative_rate": 1.0
+      }
+    },
+    {
+      "threshold": 0.8,
+      "classification": {
+        "accuracy": 0.6764705882352942,
+        "classification_report": {
+          "CONTRADICTION": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 5.0
+          },
+          "ENTAILMENT": {
+            "precision": 0.84375,
+            "recall": 0.6923076923076923,
+            "f1-score": 0.7605633802816901,
+            "support": 39.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5757575757575758,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 24.0
+          },
+          "accuracy": 0.6764705882352942,
+          "macro avg": {
+            "precision": 0.4731691919191919,
+            "recall": 0.4946581196581197,
+            "f1-score": 0.4757433489827856,
+            "support": 68.0
+          },
+          "weighted avg": {
+            "precision": 0.6871239973262032,
+            "recall": 0.6764705882352942,
+            "f1-score": 0.671499585749793,
+            "support": 68.0
+          }
+        },
+        "labels": [
+          "CONTRADICTION",
+          "ENTAILMENT",
+          "NEUTRAL"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            2,
+            27,
+            10
+          ],
+          [
+            1,
+            4,
+            19
+          ]
+        ]
+      },
+      "contradiction": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_positive_rate": 0.047619047619047616,
+        "tp": 0,
+        "fp": 3,
+        "fn": 5,
+        "tn": 60,
+        "false_negative_rate": 1.0
+      }
+    }
+  ],
+  "selected_threshold": 0.65,
+  "test_labels_used": false,
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "device": "cpu",
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "nli_model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "nli_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "cache_dir": ".cache/finclause",
+      "batch_size": 16,
+      "top_k": 5,
+      "similarity_threshold": 0.55,
+      "low_confidence_threshold": 0.6,
+      "contradiction_threshold": 0.8,
+      "local_files_only": true
+    },
+    "versions": {
+      "numpy": "2.4.6",
+      "scikit-learn": "1.7.2",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "torch": "2.15.0",
+      "faiss-cpu": "1.16.0"
+    }
+  }
+}
