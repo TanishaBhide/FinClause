@@ -125,6 +125,18 @@ export interface LoanOverview {
   financial_conditions_count: number;
 }
 
+export interface ExtractedClause {
+  clause_id: string;
+  original_text: string;
+  cleaned_text: string;
+  simplified_text: string;
+  page_number: number;
+  page_numbers: number[];
+  section_heading?: string | null;
+  source_locations: SourceLocation[];
+  entity_bboxes: EntityBboxGroup[];
+}
+
 export interface PresentationLayer {
   unique_conditions: Array<FinancialCondition & { clause_ids: string[]; mention_count: number }>;
   categories: Array<{ category: string; label: string; unique_count: number; mention_count: number; clause_ids: string[] }>;
@@ -177,6 +189,7 @@ export interface AnalysisResponse {
   nli_available: boolean;
   overview: LoanOverview;
   conditions: FinancialCondition[];
+  extracted_clauses?: ExtractedClause[];
   important_conditions: FinancialCondition[];
   inconsistencies: PossibleContradiction[];
   entities: Array<{

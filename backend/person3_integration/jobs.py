@@ -34,7 +34,7 @@ class AnalysisJobStore:
                 document_id TEXT PRIMARY KEY, filename TEXT NOT NULL, page_count INTEGER NOT NULL,
                 pdf_path TEXT NOT NULL, kfs_path TEXT, use_ocr INTEGER NOT NULL, prefer_ml INTEGER,
                 status TEXT NOT NULL, stage TEXT NOT NULL, progress REAL NOT NULL,
-                error TEXT, result_json TEXT, timings_json TEXT NOT NULL DEFAULT '{}',
+                error TEXT, error_detail TEXT, result_json TEXT, timings_json TEXT NOT NULL DEFAULT '{}',
                 completed_stages_json TEXT NOT NULL DEFAULT '[]',
                 partial_json TEXT,
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -44,6 +44,8 @@ class AnalysisJobStore:
                 db.execute("ALTER TABLE jobs ADD COLUMN completed_stages_json TEXT NOT NULL DEFAULT '[]'")
             if "partial_json" not in columns:
                 db.execute("ALTER TABLE jobs ADD COLUMN partial_json TEXT")
+            if "error_detail" not in columns:
+                db.execute("ALTER TABLE jobs ADD COLUMN error_detail TEXT")
             db.execute("UPDATE jobs SET status='queued', stage='Queued for analysis', updated_at=CURRENT_TIMESTAMP WHERE status='processing'")
 
     def save_upload(self, document_id: str, filename: str, pdf: bytes, kfs: bytes | None) -> tuple[Path, Path | None]:
@@ -76,22 +78,26 @@ class AnalysisJobStore:
                  int(use_ocr), None if prefer_ml is None else int(prefer_ml)))
 
     def update(self, document_id: str, *, status: str | None = None, stage: str | None = None,
-               progress: float | None = None, error: str | None = None,
+               progress: float | None = None, error: str | None = None, error_detail: str | None = None,
                result: dict[str, Any] | None = None, timings: dict[str, float] | None = None,
                partial: dict[str, Any] | None = None) -> None:
         values, assignments = [], []
-        for key, value in (("status", status), ("stage", stage), ("progress", progress), ("error", error)):
+        for key, value in (("status", status), ("stage", stage), ("progress", progress), ("error", error),
+                           ("error_detail", error_detail)):
             if value is not None:
                 assignments.append(f"{key}=?"); values.append(value)
         if result is not None:
             assignments.append("result_json=?"); values.append(json.dumps(result, ensure_ascii=False))
-        if partial is not None:
-            assignments.append("partial_json=?"); values.append(json.dumps(partial, ensure_ascii=False))
         if timings is not None:
             assignments.append("timings_json=?"); values.append(json.dumps(timings))
         assignments.append("updated_at=CURRENT_TIMESTAMP")
         with self._connect() as db:
-            previous = db.execute("SELECT stage,completed_stages_json FROM jobs WHERE document_id=?", (document_id,)).fetchone()
+            previous = db.execute("SELECT stage,completed_stages_json,partial_json FROM jobs WHERE document_id=?", (document_id,)).fetchone()
+            if partial is not None:
+                merged_partial = json.loads(previous["partial_json"] or "{}") if previous else {}
+                merged_partial.update(partial)
+                assignments.append("partial_json=?")
+                values.append(json.dumps(merged_partial, ensure_ascii=False))
             if stage is not None and previous is not None and previous["stage"] != stage:
                 completed = json.loads(previous["completed_stages_json"] or "[]")
                 if previous["stage"] not in {"Uploaded", "Queued for analysis", "Starting analysis"} and previous["stage"] not in completed:
@@ -120,4 +126,16 @@ class AnalysisJobStore:
     def claim(self, document_id: str) -> bool:
         with self._connect() as db:
             cur = db.execute("UPDATE jobs SET status='processing', stage='Starting analysis', updated_at=CURRENT_TIMESTAMP WHERE document_id=? AND status='queued'", (document_id,))
+            return cur.rowcount == 1
+
+    def retry(self, document_id: str) -> bool:
+        """Queue a complete retry from the stored PDF, retaining any extracted evidence."""
+        with self._connect() as db:
+            cur = db.execute(
+                """UPDATE jobs SET status='queued', stage='Queued for retry', progress=0,
+                   error=NULL, error_detail=NULL, result_json=NULL, timings_json='{}',
+                   completed_stages_json='[]', updated_at=CURRENT_TIMESTAMP
+                   WHERE document_id=? AND status='failed'""",
+                (document_id,),
+            )
             return cur.rowcount == 1

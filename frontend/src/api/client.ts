@@ -1,4 +1,4 @@
-import type { AnalysisResponse, FinancialCondition, HealthResponse, PossibleContradiction } from "../types/analysis";
+import type { AnalysisResponse, ExtractedClause, FinancialCondition, HealthResponse, PossibleContradiction } from "../types/analysis";
 
 export interface AnalysisJob {
   document_id: string;
@@ -9,6 +9,7 @@ export interface AnalysisJob {
   completed_stages?: string[];
   progress: number;
   error?: string | null;
+  error_detail?: string | null;
   timings?: Record<string, number>;
   partial?: {
     extraction_complete: boolean;
@@ -19,6 +20,17 @@ export interface AnalysisJob {
     possible_contradictions?: PossibleContradiction[];
     contradictions_complete: boolean;
   } | null;
+}
+
+export interface ExtractionSnapshot {
+  document_id: string;
+  filename: string;
+  total_pages: number;
+  extracted_clauses: number;
+  extracted_entities: number;
+  overview: Partial<AnalysisResponse["overview"]>;
+  clauses: ExtractedClause[];
+  entities: AnalysisResponse["entities"];
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, "") || "";
@@ -70,8 +82,22 @@ export async function getDocumentStatus(documentId: string): Promise<AnalysisJob
   return (await res.json()) as AnalysisJob;
 }
 
+export async function retryDocumentAnalysis(documentId: string): Promise<AnalysisJob> {
+  const res = await fetch(`${API_BASE}/api/document/${encodeURIComponent(documentId)}/retry`, { method: "POST" });
+  if (!res.ok) throw new Error(await extractErrorMessage(res));
+  return (await res.json()) as AnalysisJob;
+}
+
+export async function getDocumentExtraction(documentId: string): Promise<ExtractionSnapshot> {
+  const res = await fetch(`${API_BASE}/api/document/${encodeURIComponent(documentId)}/extraction`);
+  if (res.status === 202) throw new Error("Extraction is not ready yet.");
+  if (!res.ok) throw new Error(await extractErrorMessage(res));
+  return (await res.json()) as ExtractionSnapshot;
+}
+
 export async function getDocumentAnalysis(documentId: string): Promise<AnalysisResponse> {
   const res = await fetch(`${API_BASE}/api/document/${encodeURIComponent(documentId)}`);
+  if (res.status === 202) throw new Error("Final analysis is still being saved.");
   if (!res.ok) {
     throw new Error(await extractErrorMessage(res));
   }

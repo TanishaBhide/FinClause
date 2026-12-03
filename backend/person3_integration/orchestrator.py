@@ -102,6 +102,7 @@ class FinClauseAnalysisResult:
     pages: list[dict[str, Any]]
     charts: dict[str, Any]
     presentation: dict[str, Any] = field(default_factory=dict)
+    extracted_clauses: list[dict[str, Any]] = field(default_factory=list)
     performance_timings: dict[str, float] = field(default_factory=dict)
     notices: list[str] = field(default_factory=list)
     warnings: list[dict[str, Any]] = field(default_factory=list)
@@ -126,6 +127,7 @@ class FinClauseAnalysisResult:
             "pages": self.pages,
             "charts": self.charts,
             "presentation": self.presentation,
+            "extracted_clauses": self.extracted_clauses,
             "performance_timings": self.performance_timings,
             "notices": self.notices,
             "warnings": self.warnings,
@@ -432,10 +434,51 @@ def analyze_loan_agreement(
             code="NO_CLAUSES_FOUND",
         )
 
+    # Persist useful Member 1 evidence before invoking Member 2. This allows the
+    # client to explore exactly what was read even if a later model stage fails.
+    entities_out = [
+        {
+            "entity_id": e.entity_id,
+            "label": str(e.label),
+            "friendly_label": ENTITY_LABEL_FRIENDLY.get(str(e.label), str(e.label).replace("_", " ").title()),
+            "surface_text": e.surface_text,
+            "normalized_value": e.normalized_value,
+            "numeric_value": e.numeric_value,
+            "unit": e.unit,
+            "currency": e.currency,
+            "clause_id": e.clause_id,
+            "page_number": e.page_number,
+            "bboxes": [b.model_dump(mode="json") for b in e.bboxes],
+            "attributes": dict(e.attributes),
+        }
+        for e in m1_result.entities
+    ]
+    extracted_clause_items = []
+    for clause in m1_result.clauses:
+        clause_entities = m1_result.entities_for_clause(clause.clause_id)
+        extracted_clause_items.append({
+            "clause_id": clause.clause_id,
+            "original_text": clause.original_text,
+            "cleaned_text": clause.cleaned_text,
+            "simplified_text": clause.simplified_text,
+            "page_number": clause.page_numbers[0] if clause.page_numbers else 1,
+            "page_numbers": list(clause.page_numbers),
+            "section_heading": clause.heading,
+            "source_locations": [loc.model_dump(mode="json") for loc in clause.source_locations],
+            "entity_bboxes": [
+                {"entity_id": e.entity_id, "label": str(e.label), "page_number": e.page_number,
+                 "bboxes": [b.model_dump(mode="json") for b in e.bboxes]}
+                for e in clause_entities if e.bboxes
+            ],
+        })
+
     if partial_callback is not None:
         partial_callback({"extraction_complete": True, "extracted_clauses": len(m1_result.clauses),
                           "extracted_entities": len(m1_result.entities), "financial_conditions_processed": 0,
-                          "checked_findings": [], "contradictions_complete": False})
+                          "checked_findings": [], "contradictions_complete": False,
+                          "overview": _extract_overview(m1_result, []),
+                          "extracted_clause_items": extracted_clause_items,
+                          "extracted_entity_items": entities_out})
 
     kfs_result: Optional[ExtractionResult] = None
     if kfs_pdf_bytes:
@@ -459,11 +502,10 @@ def analyze_loan_agreement(
         engine, engine_notices = create_engine()
         notices.extend(engine_notices)
 
-    notify("Classifying clauses and checking for inconsistencies", 0.50)
+    notify("Classifying financial clauses", 0.50)
     intelligence_started = time.perf_counter()
     m2_result = engine.analyze(payload, progress_callback=progress_callback)
     intelligence_seconds = time.perf_counter() - intelligence_started
-    notify("Classification, retrieval and contradiction checks complete", 0.70)
 
     if explainer is None:
         explainer = ClauseExplainer(
@@ -590,24 +632,6 @@ def analyze_loan_agreement(
                           "contradictions_complete": True})
     notify("Explanations validated and source references attached", 0.95)
 
-    entities_out = [
-        {
-            "entity_id": e.entity_id,
-            "label": str(e.label),
-            "friendly_label": ENTITY_LABEL_FRIENDLY.get(str(e.label), str(e.label).replace("_", " ").title()),
-            "surface_text": e.surface_text,
-            "normalized_value": e.normalized_value,
-            "numeric_value": e.numeric_value,
-            "unit": e.unit,
-            "currency": e.currency,
-            "clause_id": e.clause_id,
-            "page_number": e.page_number,
-            "bboxes": [b.model_dump(mode="json") for b in e.bboxes],
-            "attributes": dict(e.attributes),
-        }
-        for e in m1_result.entities
-    ]
-
     pages_out = [
         {
             "page_number": p.page_number,
@@ -674,6 +698,7 @@ def analyze_loan_agreement(
         pages=pages_out,
         charts=charts,
         presentation=presentation,
+        extracted_clauses=extracted_clause_items,
         performance_timings=performance_timings,
         notices=notices,
         warnings=warnings_out,

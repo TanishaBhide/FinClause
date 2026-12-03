@@ -142,6 +142,42 @@ def test_job_store_recovers_interrupted_upload_after_restart(tmp_path: Path) -> 
     assert Path(job["pdf_path"]).read_bytes() == pdf_bytes
 
 
+def test_extraction_snapshot_is_persisted_and_status_poll_stays_compact(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("FINCLAUSE_DATA_DIR", str(tmp_path / "snapshot-data"))
+    app = create_app()
+    store = app.state.jobs
+    doc_id = "doc_extraction_snapshot"
+    pdf_path, _ = store.save_upload(doc_id, "agreement.pdf", b"%PDF-snapshot", None)
+    store.create(doc_id, "agreement.pdf", 1, pdf_path, None, False, False)
+    clauses = [{"clause_id": "C1", "original_text": "Fee applies.", "cleaned_text": "Fee applies.",
+                "simplified_text": "A fee applies.", "page_number": 1, "page_numbers": [1],
+                "source_locations": [], "entity_bboxes": []}]
+    entities = [{"entity_id": "E1", "label": "PROCESSING_FEE", "friendly_label": "Processing fee",
+                 "surface_text": "₹500", "normalized_value": "INR 500", "numeric_value": 500,
+                 "unit": "INR", "currency": "INR", "clause_id": "C1", "page_number": 1, "bboxes": []}]
+    store.update(doc_id, status="processing", stage="Classifying clauses", progress=0.35,
+                 partial={"extraction_complete": True, "extracted_clauses": 1, "extracted_entities": 1,
+                          "extracted_clause_items": clauses, "extracted_entity_items": entities,
+                          "overview": {"loan_amount": "INR 100000"}})
+    store.update(doc_id, progress=0.55, partial={"financial_conditions_processed": 0})
+    client = TestClient(app)
+    status = client.get(f"/api/document/{doc_id}/status").json()
+    assert status["progress"] == 0.55
+    assert status["partial"]["extraction_complete"] is True
+    assert "extracted_clause_items" not in status["partial"]
+    snapshot = client.get(f"/api/document/{doc_id}/extraction").json()
+    assert snapshot["clauses"] == clauses
+    assert snapshot["entities"] == entities
+    assert snapshot["overview"]["loan_amount"] == "INR 100000"
+    store.update(doc_id, status="failed", stage="Failed", error="Model failure",
+                 error_detail="Checking potential contradictions: model failure")
+    assert store.retry(doc_id) is True
+    retried = store.get(doc_id)
+    assert retried["status"] == "queued" and retried["progress"] == 0
+    assert retried["partial"]["extracted_clause_items"] == clauses
+    assert retried["error"] is None and retried["error_detail"] is None
+
+
 def test_fastapi_endpoints_end_to_end(monkeypatch, tmp_path: Path) -> None:
     monkeypatch.setenv("FINCLAUSE_CACHE_DIR", str(tmp_path / "empty_cache"))
     monkeypatch.setenv("FINCLAUSE_PREFER_ML", "false")
@@ -186,7 +222,7 @@ def test_fastapi_endpoints_end_to_end(monkeypatch, tmp_path: Path) -> None:
         time.sleep(0.05)
     assert status["status"] == "completed", status
     assert status["progress"] == 1.0
-    assert "Classification, retrieval and contradiction checks complete" in status["completed_stages"]
+    assert "Potential contradiction checks complete" in status["completed_stages"]
     assert status["partial"]["extraction_complete"] is True
     assert status["partial"]["contradictions_complete"] is True
     data = client.get(f"/api/document/{doc_id}").json()

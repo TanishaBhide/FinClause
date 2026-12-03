@@ -133,12 +133,16 @@ def create_app() -> FastAPI:
             log.info("Analysis %s completed: %s", doc_id, timings)
         except FinClauseSystemError as exc:
             timings["total_analysis_seconds"] = time.perf_counter() - started
-            jobs.update(doc_id, status="failed", stage="Failed", error=exc.message, timings=timings)
+            current = jobs.get(doc_id) or {}
+            jobs.update(doc_id, status="failed", stage="Failed", error=exc.message,
+                        error_detail=f"{current.get('stage', 'Analysis')}: {exc.detail or exc.message}", timings=timings)
         except Exception as exc:
             log.exception("Background analysis failed for %s", doc_id)
             timings["total_analysis_seconds"] = time.perf_counter() - started
+            current = jobs.get(doc_id) or {}
             jobs.update(doc_id, status="failed", stage="Failed",
-                        error="Analysis failed unexpectedly. Please retry or contact support.", timings=timings)
+                        error="Analysis failed unexpectedly. Your extracted information has been saved. Please retry or contact support.",
+                        error_detail=f"{current.get('stage', 'Analysis')}: {exc.__class__.__name__}: {exc}", timings=timings)
 
     def enqueue(job: dict[str, Any]) -> None:
         _EXECUTOR.submit(run_job, job)
@@ -229,11 +233,51 @@ def create_app() -> FastAPI:
     async def get_document_status(document_id: str) -> dict[str, Any]:
         job = jobs.get(document_id)
         if job is None: raise HTTPException(status_code=404, detail="Document job not found.")
+        partial = job["partial"] or {}
+        # Keep frequent polling small. Full extracted clauses, entities and contradiction
+        # evidence are fetched once from their dedicated/result endpoints.
+        status_partial = {key: value for key, value in partial.items()
+                          if key not in {"extracted_clause_items", "extracted_entity_items", "possible_contradictions"}}
         return {"document_id": document_id, "filename": job["filename"], "total_pages": job["page_count"],
                 "status": job["status"], "stage": job["stage"], "progress": job["progress"],
-                "completed_stages": job["completed_stages"], "partial": job["partial"],
-                "error": job["error"], "timings": job["timings"],
+                "completed_stages": job["completed_stages"], "partial": status_partial,
+                "error": job["error"], "error_detail": job.get("error_detail"), "timings": job["timings"],
                 "created_at": job["created_at"], "updated_at": job["updated_at"]}
+
+    @app.post("/api/document/{document_id}/retry")
+    async def retry_document_analysis(document_id: str) -> JSONResponse:
+        if not jobs.retry(document_id):
+            job = jobs.get(document_id)
+            if job is None:
+                raise HTTPException(status_code=404, detail="Document job not found.")
+            raise HTTPException(status_code=409, detail="Only failed analyses can be retried.")
+        job = jobs.get(document_id)
+        assert job is not None
+        enqueue(job)
+        return JSONResponse(status_code=202, content={
+            "document_id": job["document_id"], "filename": job["filename"],
+            "total_pages": job["page_count"], "status": job["status"],
+            "stage": job["stage"], "progress": job["progress"],
+            "completed_stages": job["completed_stages"],
+        })
+
+    @app.get("/api/document/{document_id}/extraction")
+    async def get_document_extraction(document_id: str) -> JSONResponse:
+        job = jobs.get(document_id)
+        if job is None: raise HTTPException(status_code=404, detail="Document extraction not found.")
+        partial = job["partial"] or {}
+        if not partial.get("extraction_complete"):
+            return JSONResponse(status_code=202, content={"document_id": document_id, "status": job["status"], "stage": job["stage"]})
+        return JSONResponse(content={
+            "document_id": document_id,
+            "filename": job["filename"],
+            "total_pages": job["page_count"],
+            "extracted_clauses": partial.get("extracted_clauses", 0),
+            "extracted_entities": partial.get("extracted_entities", 0),
+            "overview": partial.get("overview", {}),
+            "clauses": partial.get("extracted_clause_items", []),
+            "entities": partial.get("extracted_entity_items", []),
+        })
 
     @app.get("/api/document/{document_id}")
     async def get_document(document_id: str) -> JSONResponse:
@@ -264,9 +308,12 @@ def create_app() -> FastAPI:
             if clause_id or highlight:
                 target = None
                 if clause_id:
+                    source_clauses = [*(result["conditions"] or []), *(result.get("extracted_clauses", []) or [])] if result else [
+                        *(partial.get("checked_findings", []) or []),
+                        *(partial.get("extracted_clause_items", []) or []),
+                    ]
                     target = next(
-                        (c for c in (result["conditions"] if result else partial.get("checked_findings", []))
-                         if c["clause_id"] == clause_id),
+                        (c for c in source_clauses if c["clause_id"] == clause_id),
                         None,
                     )
                 if target is not None:
