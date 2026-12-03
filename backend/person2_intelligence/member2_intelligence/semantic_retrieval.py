@@ -1,5 +1,6 @@
 """Normalized cosine/FAISS candidate retrieval with identity and scope safeguards."""
 import numpy as np
+import time
 
 
 class SemanticRetriever:
@@ -12,7 +13,15 @@ class SemanticRetriever:
                category_filter: bool=False) -> list[dict]:
         if not queries or not corpus:
             return []
-        a, b = self.encoder.encode([q['text'] for q in queries]), self.encoder.encode([c['text'] for c in corpus])
+        embedding_started = time.perf_counter()
+        query_texts = [q['text'] for q in queries]
+        corpus_texts = [c['text'] for c in corpus]
+        if queries is corpus or (len(queries) == len(corpus) and all(q is c for q, c in zip(queries, corpus))):
+            a = b = self.encoder.encode(query_texts)
+        else:
+            a, b = self.encoder.encode(query_texts), self.encoder.encode(corpus_texts)
+        embedding_seconds = time.perf_counter() - embedding_started
+        similarity_started = time.perf_counter()
         a = np.ascontiguousarray(a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-12), dtype='float32')
         b = np.ascontiguousarray(b / np.maximum(np.linalg.norm(b, axis=1, keepdims=True), 1e-12), dtype='float32')
         if self.backend == 'faiss':
@@ -42,6 +51,8 @@ class SemanticRetriever:
                 if len(matches) == self.top_k:
                     break
             results.append({'clause_id': q['clause_id'], 'document_id': q['document_id'], 'matches': matches})
+        self.last_timings = {'embedding_seconds': embedding_seconds,
+                             'similarity_search_seconds': time.perf_counter() - similarity_started}
         return results
 
     def pairs(self, clauses: list[dict]) -> list[tuple[dict, dict, float]]:

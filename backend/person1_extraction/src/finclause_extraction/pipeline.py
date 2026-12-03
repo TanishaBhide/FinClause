@@ -74,7 +74,10 @@ class ExtractionPipeline:
     def extractor(self) -> FinancialEntityExtractor:
         if self._extractor is None:
             logger.info("Loading NLP pipeline (spaCy model: %s)", self.config.spacy_model if self.config.use_spacy else "none")
+            model_started = time.perf_counter()
             self._extractor = FinancialEntityExtractor(self.config)
+            self._extractor_initialization_seconds = time.perf_counter() - model_started
+            self._extractor_initialized_this_run = True
         return self._extractor
 
     # ------------------------------------------------------------------ #
@@ -91,6 +94,8 @@ class ExtractionPipeline:
     ) -> ExtractionResult:
         """Run the full pipeline on a PDF path or PDF bytes."""
         started = time.perf_counter()
+        self._stage_timings = {"ocr_seconds": 0.0, "pdf_text_extraction_seconds": 0.0}
+        self._extractor_initialized_this_run = False
         name = filename or (Path(source).name if not isinstance(source, (bytes, bytearray)) else "document.pdf")
         doc_id = document_id or "doc_unknown"
         try:
@@ -147,6 +152,7 @@ class ExtractionPipeline:
 
         for index in range(doc.page_count):
             number = index + 1
+            native_started = time.perf_counter()
             try:
                 page = doc[index]
                 blocks = extract_native_blocks(page, number, document_id, include_words=True)
@@ -157,7 +163,9 @@ class ExtractionPipeline:
                 state["unextracted_pages"].append(number)
                 pages.append(Page(page_number=number, width=0, height=0, extraction_method=ExtractionMethod.NONE,
                                   native_char_count=0, is_empty=False, needs_ocr=False))
+                self._stage_timings["pdf_text_extraction_seconds"] += time.perf_counter() - native_started
                 continue
+            self._stage_timings["pdf_text_extraction_seconds"] += time.perf_counter() - native_started
 
             want_ocr = cfg.use_ocr and (assessment.needs_ocr or (cfg.force_ocr and not assessment.is_empty))
             method, ocr_applied = ExtractionMethod.NATIVE, False
@@ -192,7 +200,9 @@ class ExtractionPipeline:
                 if ocr_available:
                     try:
                         logger.info("Running OCR on page %d (%s)", number, assessment.reason or "force_ocr")
+                        ocr_started = time.perf_counter()
                         ocr_result = ocr_page_with_info(page, number, document_id, replace(cfg, include_words=True))
+                        self._stage_timings["ocr_seconds"] += time.perf_counter() - ocr_started
                         ocr_blocks = ocr_result.blocks
                         ocr_chars = sum(len("".join(b.text.split())) for b in ocr_blocks)
                         if assessment.needs_ocr or ocr_chars > assessment.native_char_count:
@@ -235,7 +245,9 @@ class ExtractionPipeline:
         for code, message in extractor.load_warnings:
             warnings.append(ExtractionWarning(code=code, message=message))
 
+        phase_started = time.perf_counter()
         segmentation = segment_pages(pages, cfg)
+        self._stage_timings["clause_segmentation_seconds"] = time.perf_counter() - phase_started
         segs = segmentation.clauses
         line_boxes = {l.line_id: l.bbox for p in pages for b in p.blocks for l in b.lines}
         if segmentation.artifacts:
@@ -270,7 +282,9 @@ class ExtractionPipeline:
             )
             for s in segs
         ]
+        phase_started = time.perf_counter()
         extractions = extractor.extract_batch(contexts)
+        self._stage_timings["entity_extraction_seconds"] = time.perf_counter() - phase_started
 
         entities: list[Entity] = []
         for seg, extraction in zip(segs, extractions):
@@ -314,11 +328,13 @@ class ExtractionPipeline:
 
         doc_type, doc_evidence = detect_document_type("\n".join(s.clause.cleaned_text for s in segs))
         key_points = []
+        phase_started = time.perf_counter()
         if cfg.generate_summary:
             for seg in segs:
                 if seg.clause.clause_type not in (ClauseType.HEADING.value, ClauseType.SECTION.value):
                     seg.clause.simplified_text = simplify_text(seg.clause.cleaned_text)
             key_points = build_key_points([s.clause for s in segs], entities)
+        self._stage_timings["summary_generation_seconds"] = time.perf_counter() - phase_started
 
         if not cfg.include_words:
             for page in pages:
@@ -343,6 +359,8 @@ class ExtractionPipeline:
             document_type=doc_type,
             document_type_evidence=doc_evidence,
             processing_time_seconds=round(time.perf_counter() - started, 3),
+            stage_timings_seconds={**{k: round(v, 4) for k, v in getattr(self, "_stage_timings", {}).items()},
+                                   "entity_model_initialization_seconds": round(getattr(self, "_extractor_initialization_seconds", 0.0), 4) if getattr(self, "_extractor_initialized_this_run", False) else 0.0},
         )
         result = ExtractionResult(
             document_id=info.document_id,

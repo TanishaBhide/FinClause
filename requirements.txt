@@ -8,7 +8,7 @@
 -e backend/person1_extraction
 
 # Person 2 - financial intelligence (classification, retrieval, contradictions)
-# -r backend/<person2_module>/requirements.txt
+-r backend/person2_intelligence/requirements.txt
 
-# Person 3 - explanations, FastAPI integration
-# -r backend/<person3_module>/requirements.txt
+# Person 3 - explanations, validation, FastAPI backend
+-r backend/person3_integration/requirements.txt

@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@layer base {
+  :root { font-family: Inter, "Segoe UI", Arial, sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; }
+  body { margin: 0; background: #f3f6f8; color: #102131; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  button, input, select { font: inherit; }
+  button { -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; }
+}
+
+/* The architectural grid is drawn with an SVG pattern so the interface uses only solid colors. */
+.fintech-grid-bg {
+  background-color: #f2f5f7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23172f3d' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+.fintech-upload-page { color: #102131; background: #f2f5f7; }
+.fintech-topbar { height: 76px; background: #fbfcfd; border-bottom: 1px solid #dce4e8; position: relative; z-index: 2; }
+.fintech-topbar-inner { max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.fintech-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; min-width: 220px; }
+.fintech-brand-mark { width: 39px; height: 39px; border-radius: 11px; color: #f8fbfc; background: #102739; display: grid; place-items: center; font-size: 13px; font-weight: 750; letter-spacing: -.04em; box-shadow: 0 4px 10px #10273922; }
+.fintech-brand-copy { display: grid; gap: 2px; }
+.fintech-brand-copy strong { color: #122a3b; font-size: 18px; line-height: 1; letter-spacing: -.04em; }
+.fintech-brand-copy small { color: #70828e; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.fintech-nav-links { display: flex; align-items: center; gap: 34px; color: #526673; font-size: 12px; font-weight: 600; }
+.fintech-nav-links a { text-decoration: none; transition: color .18s ease; }
+.fintech-nav-links a:hover { color: #167d7b; }
+.fintech-secure-label { color: #61747f; font-size: 11px; display: flex; align-items: center; gap: 9px; min-width: 220px; justify-content: flex-end; }
+.secure-dot, .file-status-dot { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #258f80; }
+
+.fintech-hero { min-height: calc(100vh - 76px); position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 78px max(32px, calc((100vw - 1160px) / 2)) 24px; }
+.fintech-hero::before { content: ""; width: 480px; height: 480px; position: absolute; right: -170px; top: 90px; border: 1px solid #2b69741c; border-radius: 50%; pointer-events: none; animation: orbitDrift 24s ease-in-out infinite alternate; }
+.fintech-hero::after { content: ""; width: 310px; height: 310px; position: absolute; right: -86px; top: 175px; border: 1px solid #2b69741c; border-radius: 50%; pointer-events: none; animation: orbitDrift 30s ease-in-out -8s infinite alternate-reverse; }
+.fintech-hero-content { width: 100%; max-width: 1160px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 510px); gap: clamp(44px, 7vw, 96px); align-items: center; position: relative; z-index: 1; }
+.fintech-hero-copy { padding: 20px 0; }
+.fintech-eyebrow { display: flex; align-items: center; gap: 10px; color: #347778; font-size: 10px; letter-spacing: .17em; font-weight: 750; margin-bottom: 24px; }
+.eyebrow-rule { width: 28px; height: 2px; background: #2f8882; }
+.fintech-hero-copy h1 { color: #112a3a; font-size: clamp(42px, 5.1vw, 66px); line-height: 1.04; letter-spacing: -.055em; font-weight: 620; margin: 0; }
+.fintech-hero-copy h1 span { color: #287c7c; }
+.fintech-hero-description { color: #526672; max-width: 485px; font-size: 16px; line-height: 1.72; margin: 22px 0 30px; }
+.fintech-proof-points { display: flex; flex-wrap: wrap; gap: 18px 25px; }
+.fintech-proof-points > div { display: flex; align-items: center; gap: 10px; }
+.proof-number { align-self: flex-start; color: #378985; font-size: 10px; font-weight: 750; letter-spacing: .08em; padding-top: 3px; }
+.fintech-proof-points span:last-child { display: grid; gap: 3px; }
+.fintech-proof-points strong { color: #213b4a; font-size: 11px; font-weight: 700; }
+.fintech-proof-points small { color: #72838c; font-size: 10px; }
+.fintech-trust-line { display: flex; gap: 9px; align-items: center; color: #526c72; font-size: 11px; margin-top: 38px; }
+.fintech-trust-line svg { color: #33847e; }
+
+.fintech-upload-card { background: #fbfcfd; border: 1px solid #dbe4e8; border-radius: 18px; padding: 29px; box-shadow: 0 18px 46px #17314112, 0 2px 5px #1731410b; position: relative; }
+.upload-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.upload-card-kicker { color: #69808b; font-size: 9px; font-weight: 750; letter-spacing: .15em; }
+.upload-card-heading h2 { color: #152e3d; font-size: 21px; line-height: 1.2; letter-spacing: -.04em; margin: 6px 0 0; font-weight: 650; }
+.pdf-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #dbe5e7; border-radius: 999px; padding: 6px 9px; color: #516773; font-size: 10px; font-weight: 700; }
+.pdf-pill svg { color: #277e7c; }
+.fintech-dropzone { min-height: 174px; padding: 25px 24px; display: flex; align-items: center; gap: 16px; position: relative; cursor: pointer; background: #f7f9fa; border: 1px dashed #aabdc5; border-radius: 13px; transition: border-color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.fintech-dropzone:hover, .fintech-dropzone:focus-within { border-color: #318984; background: #f0f7f6; box-shadow: inset 0 0 0 1px #31898420; }
+.fintech-dropzone.is-dragging { border: 1px solid #24857f; background: #e9f4f2; transform: scale(1.012); box-shadow: inset 0 0 0 2px #24857f22; }
+.fintech-dropzone.is-disabled { cursor: wait; opacity: .65; }
+.fintech-dropzone.has-file { min-height: 118px; }
+.dropzone-icon { height: 48px; width: 48px; flex: 0 0 48px; border-radius: 13px; display: grid; place-items: center; color: #227a79; background: #e8f1f1; border: 1px solid #d8e7e6; animation: iconLift 4s ease-in-out infinite; }
+.dropzone-copy { min-width: 0; display: grid; gap: 7px; }
+.dropzone-copy strong { color: #203b49; font-size: 13px; font-weight: 650; }
+.dropzone-copy small { color: #73848d; font-size: 11px; }
+.browse-link { color: #167c7a; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.dropzone-arrow { margin-left: auto; color: #718993; align-self: flex-start; }
+.upload-format-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; color: #778892; font-size: 9px; padding: 13px 2px 4px; }
+.format-divider { height: 3px; width: 3px; border-radius: 50%; background: #99aab1; }
+.selected-file-card { display: flex; align-items: center; gap: 12px; background: #f2f7f6; border: 1px solid #d6e7e4; border-radius: 11px; padding: 12px 13px; margin-top: 14px; }
+.selected-file-icon { width: 35px; height: 35px; display: grid; place-items: center; flex: 0 0 35px; border-radius: 9px; background: #e2efed; color: #277d79; }
+.selected-file-copy { display: grid; gap: 5px; min-width: 0; flex: 1; }
+.selected-file-copy strong { color: #24404d; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selected-file-copy small { display: flex; align-items: center; gap: 7px; color: #71848b; font-size: 9px; }
+.file-status-dot { width: 5px; height: 5px; }
+.icon-button { border: 0; background: transparent; color: #788990; border-radius: 7px; padding: 7px; cursor: pointer; transition: color .15s, background .15s; }
+.icon-button:hover { background: #e4eeec; color: #253e4a; }
+.fintech-options { border-top: 1px solid #e4eaed; margin-top: 20px; }
+.options-trigger { width: 100%; border: 0; background: transparent; color: #516772; padding: 15px 1px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-size: 11px; font-weight: 650; }
+.options-trigger svg { color: #728991; }
+.options-panel { border-top: 1px solid #ebeff1; padding: 15px 0 4px; display: grid; gap: 19px; }
+.toggle-row { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; }
+.toggle-row input { width: 15px; height: 15px; accent-color: #287f7a; margin: 2px 0 0; }
+.toggle-row span { display: grid; gap: 5px; }
+.toggle-row strong, .kfs-picker > label { color: #334c59; font-size: 10px; font-weight: 650; }
+.toggle-row small { color: #7c8b92; font-size: 9px; line-height: 1.5; }
+.kfs-picker { display: grid; gap: 9px; }
+.kfs-picker > label span { color: #829199; font-weight: 450; margin-left: 5px; }
+.kfs-picker input[type="file"] { width: 100%; color: #637782; font-size: 10px; }
+.kfs-picker input::file-selector-button { border: 1px solid #d4dfe3; background: #f7f9fa; color: #38515d; border-radius: 7px; padding: 7px 10px; margin-right: 9px; cursor: pointer; }
+.clear-kfs { justify-self: start; color: #52737b; background: transparent; border: 0; padding: 0; font-size: 9px; cursor: pointer; }
+.fintech-error { display: flex; align-items: flex-start; gap: 9px; color: #9c3d36; background: #fff3f1; border: 1px solid #f1d2cc; border-radius: 9px; padding: 11px 12px; font-size: 11px; margin-top: 15px; }
+.fintech-error svg { flex: 0 0 auto; }
+.fintech-primary-button { width: 100%; display: flex; justify-content: center; align-items: center; gap: 11px; min-height: 50px; border: 1px solid #112c3d; border-radius: 10px; background: #122e3f; color: #f8fbfc; margin-top: 21px; padding: 0 18px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 12px #122e3f1b; transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.fintech-primary-button:hover:not(:disabled) { background: #1a4051; transform: translateY(-1px); box-shadow: 0 8px 17px #122e3f25; }
+.fintech-primary-button:active:not(:disabled) { transform: translateY(1px) scale(.995); box-shadow: 0 2px 5px #122e3f18; }
+.fintech-primary-button:disabled { background: #aabac1; border-color: #aabac1; cursor: not-allowed; box-shadow: none; }
+.button-loader { width: 14px; height: 14px; border: 2px solid #ffffff5c; border-top-color: #fff; border-radius: 50%; animation: loaderTurn .8s linear infinite; }
+.upload-card-foot { display: flex; align-items: center; justify-content: center; gap: 7px; color: #7c8c92; margin-top: 15px; font-size: 9px; }
+.upload-card-foot svg { color: #43877d; }
+.fintech-hero-foot { max-width: 1160px; width: 100%; margin: 54px auto 0; padding-top: 16px; border-top: 1px solid #dbe3e6; display: flex; justify-content: space-between; color: #829198; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+
+/* Dark upload workspace: restrained motion stays on the panels and never competes with the form. */
+.fintech-upload-page { color: #e5eef1; background: #0b1923; }
+.fintech-topbar { background: #101f2a; border-bottom-color: #263943; }
+.fintech-brand-copy strong { color: #eef4f6; }
+.fintech-brand-copy small { color: #8ea2aa; }
+.fintech-brand-mark { background: #1c4351; box-shadow: 0 5px 16px #0004; }
+.fintech-nav-links { color: #b2c2c8; }
+.fintech-nav-links a:hover { color: #70c8c0; }
+.fintech-secure-label { color: #9fb1b8; }
+.fintech-grid-bg {
+  background-color: #0b1923;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%237ec7c0' stroke-opacity='.075' stroke-width='1'/%3E%3C/svg%3E");
+}
+.fintech-hero::before, .fintech-hero::after { border-color: #52a9a21c; }
+.fintech-eyebrow { color: #78c6c0; }
+.eyebrow-rule { background: #53a9a2; }
+.fintech-hero-copy h1 { color: #edf4f6; }
+.fintech-hero-copy h1 span { color: #69bbb5; }
+.fintech-hero-description { color: #a7bbc2; }
+.fintech-proof-points > div {
+  min-width: 130px; padding: 11px 12px; border: 1px solid #253b46; border-radius: 10px;
+  background: #10232e; box-shadow: 0 8px 22px #00000012;
+  animation: tileEnter .48s cubic-bezier(.2,.8,.2,1) both;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.fintech-proof-points > div:nth-child(2) { animation-delay: 100ms; }
+.fintech-proof-points > div:nth-child(3) { animation-delay: 190ms; }
+.fintech-proof-points > div:hover { transform: translateY(-3px); border-color: #397d7c; background: #142c37; }
+.proof-number { color: #70c8c0; }
+.fintech-proof-points strong { color: #e0eaed; }
+.fintech-proof-points small { color: #91a7af; }
+.fintech-trust-line { color: #a7bbc2; }
+.fintech-trust-line svg { color: #69bdb5; }
+.fintech-upload-card {
+  color: #e4ecef; background: #11232e; border-color: #2a414c;
+  box-shadow: 0 22px 60px #0005, 0 2px 8px #0003;
+  animation: tileEnter .62s cubic-bezier(.2,.8,.2,1) 120ms both;
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.fintech-upload-card:hover { transform: translateY(-2px); border-color: #3a6269; box-shadow: 0 28px 70px #0006, 0 0 0 1px #438f8820; }
+.upload-card-kicker { color: #8ba6af; }
+.upload-card-heading h2 { color: #eef4f6; }
+.pdf-pill { color: #bdcbd0; border-color: #344b56; background: #142a35; }
+.pdf-pill svg { color: #74c7c0; }
+.fintech-dropzone {
+  background: #0d1d27; border-color: #45606a;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.fintech-dropzone:hover, .fintech-dropzone:focus-within { border-color: #56aaa3; background: #122a34; box-shadow: inset 0 0 0 1px #56aaa330, 0 0 0 3px #56aaa314; }
+.fintech-dropzone.is-dragging { border-color: #75d0c7; background: #15363e; box-shadow: inset 0 0 0 2px #75d0c733, 0 0 0 4px #75d0c718; }
+.dropzone-icon { color: #77cbc4; background: #17343d; border-color: #2c555d; }
+.dropzone-copy strong { color: #e2ecef; }
+.dropzone-copy small { color: #9aafb6; }
+.browse-link { color: #78cbc4; }
+.dropzone-arrow { color: #8ca6ae; }
+.upload-format-row { color: #91a7ae; }
+.format-divider { background: #607a82; }
+.selected-file-card { background: #142e37; border-color: #31545a; }
+.selected-file-icon { background: #1b3b43; color: #7acbc3; }
+.selected-file-copy strong { color: #e4edef; }
+.selected-file-copy small { color: #9db1b7; }
+.file-status-dot { background: #64c4a3; }
+.icon-button { color: #a3b5ba; }
+.icon-button:hover { background: #203d45; color: #eef5f6; }
+.fintech-options { border-top-color: #2b3e48; }
+.options-trigger { color: #c0cdd1; }
+.options-trigger:hover { color: #78cbc4; }
+.options-trigger svg { color: #91a9af; }
+.options-panel { border-top-color: #263b45; }
+.toggle-row strong, .kfs-picker > label { color: #d4e0e3; }
+.toggle-row small, .kfs-picker > label span { color: #96abb1; }
+.toggle-row input { accent-color: #54a9a2; }
+.kfs-picker input[type="file"] { color: #b3c1c6; }
+.kfs-picker input::file-selector-button { border-color: #3c535d; background: #172d38; color: #d0dcdf; }
+.clear-kfs { color: #83c7c1; }
+.fintech-error { color: #ffb7aa; background: #382527; border-color: #714044; }
+.fintech-primary-button { background: #167b79; border-color: #248b86; box-shadow: 0 7px 18px #0003; }
+.fintech-primary-button:hover:not(:disabled) { background: #1b918b; box-shadow: 0 9px 23px #0004; }
+.fintech-primary-button:disabled { background: #314650; border-color: #314650; color: #b1c0c5; }
+.upload-card-foot { color: #9aadb3; }
+.upload-card-foot svg { color: #70c6b6; }
+.fintech-hero-foot { border-top-color: #263a44; color: #81969e; }
+
+@keyframes tileEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.fintech-status-shell { min-height: 100vh; display: grid; place-items: center; padding: 24px; background-color: #0b1a24; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M44 0H0V44' fill='none' stroke='%23d6e3e9' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E"); color: #e8f0f3; }
+.fintech-status-card { width: min(100%, 620px); border: 1px solid #314550; background: #12232e; border-radius: 17px; padding: 27px; box-shadow: 0 25px 70px #0004; animation: panelEnter .35s ease both; }
+.fintech-status-card h1, .fintech-status-card h2, .fintech-status-card h3 { color: #edf4f6; }
+.fintech-status-card p, .fintech-status-card li { color: #a9bbc2; }
+.fintech-status-card .text-slate-500 { color: #91a6ae; }
+.fintech-status-card .border-slate-100 { border-color: #30444f; }
+.fintech-status-card .text-slate-900 { color: #edf4f6; }
+.fintech-status-card .text-slate-700 { color: #c7d4d9; }
+.fintech-status-card .text-slate-800 { color: #d9e3e6; }
+.fintech-status-card .text-emerald-800 { color: #78c7b1; }
+.fintech-status-card .text-blue-700 { color: #71c7c0; }
+.fintech-status-card .bg-slate-900 { background: #1b3e4c; }
+.fintech-status-card .border-slate-300 { border-color: #516773; }
+
+/* Dark palette tokens keep every existing dashboard workflow, chart, and PDF control consistent. */
+.fintech-dashboard {
+  --color-white: #11232e;
+  --color-slate-50: #0b1923;
+  --color-slate-100: #142630;
+  --color-slate-200: #273b46;
+  --color-slate-300: #3c505a;
+  --color-slate-400: #83969e;
+  --color-slate-500: #a2b2b8;
+  --color-slate-600: #bdc9ce;
+  --color-slate-700: #d1dbdf;
+  --color-slate-800: #e2e9eb;
+  --color-slate-900: #f3f7f8;
+  --color-blue-50: #142d38;
+  --color-blue-100: #1a3a45;
+  --color-blue-600: #318d89;
+  --color-blue-700: #70c8c0;
+  --color-blue-800: #a7dfd9;
+  --color-emerald-50: #15332f;
+  --color-emerald-200: #2f6156;
+  --color-emerald-700: #8bd2b7;
+  --color-emerald-800: #a4dec8;
+  --color-amber-50: #382d1c;
+  --color-amber-200: #65502e;
+  --color-amber-700: #e7bb69;
+  --color-amber-800: #f0cc82;
+  --color-rose-50: #3a2527;
+  --color-rose-200: #6b3d41;
+  --color-rose-700: #e89a94;
+  --color-rose-800: #f0b0aa;
+  background-color: #0b1923;
+  color: #e4ecef;
+  animation: panelEnter .32s ease both;
+}
+.fintech-dashboard header.sticky { background-color: #101f2a; border-color: #263943; }
+.fintech-dashboard .border-slate-100 { border-color: #20333d; }
+.fintech-dashboard .border-slate-200 { border-color: #2a3e49; }
+.fintech-dashboard .shadow-sm { box-shadow: 0 8px 25px #0002; }
+.fintech-dashboard .bg-slate-900.text-white { background-color: #183a49; }
+.fintech-dashboard .bg-slate-900.text-white:hover { background-color: #245160; }
+.fintech-dashboard .bg-slate-900:not(.text-white) { background-color: #1a3d4a; }
+.fintech-dashboard .bg-blue-50\/50, .fintech-dashboard .bg-blue-50\/40 { background-color: #15303b; }
+.fintech-dashboard .bg-amber-50\/70 { background-color: #342b1e; }
+.fintech-dashboard .bg-amber-50 { background-color: #382d1c; }
+.fintech-dashboard .bg-rose-50 { background-color: #3a2527; }
+.fintech-dashboard .bg-emerald-50 { background-color: #15332f; }
+.fintech-dashboard .bg-slate-100 { background-color: #172a35; }
+.fintech-dashboard footer { background-color: #101f2a; border-color: #273a44; }
+.fintech-dashboard .recharts-cartesian-grid line { stroke: #31434d; }
+.fintech-dashboard .recharts-tooltip-wrapper .recharts-default-tooltip { background-color: #12242f !important; border-color: #30434d !important; color: #e4ecef !important; }
+.fintech-dashboard details[open] > :not(summary) { animation: panelEnter .22s ease both; }
+.fintech-dashboard button:focus-visible, .fintech-upload-page button:focus-visible, .fintech-upload-page a:focus-visible, .fintech-dropzone:focus-visible { outline: 3px solid #49a9a1; outline-offset: 3px; }
+
+.fintech-enter { animation: pageEnter .38s cubic-bezier(.2,.7,.2,1) both; }
+.animate-fade-up { animation: fadeSlideUp .48s cubic-bezier(.16, 1, .3, 1) both; }
+.animate-delay-1 { animation-delay: 80ms; }
+.animate-delay-2 { animation-delay: 150ms; }
+.animate-delay-3 { animation-delay: 220ms; }
+.animate-panel-enter { animation: panelEnter .25s ease both; }
+.animate-highlight-pulse { animation: highlightPulse 2s ease-in-out infinite; }
+
+@keyframes pageEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeSlideUp { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes panelEnter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes iconLift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes loaderTurn { to { transform: rotate(360deg); } }
+@keyframes orbitDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-12px, 9px, 0); } }
+@keyframes highlightPulse { 0%, 100% { stroke-opacity: .95; fill-opacity: .16; } 50% { stroke-opacity: .45; fill-opacity: .28; } }
+
+@media (max-width: 900px) {
+  .fintech-hero { padding-top: 52px; }
+  .fintech-hero-content { grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 34px; }
+  .fintech-hero-copy h1 { font-size: clamp(39px, 5.8vw, 54px); }
+  .fintech-nav-links { gap: 18px; }
+  .fintech-secure-label { min-width: auto; }
+}
+@media (max-width: 700px) {
+  .fintech-topbar { height: 66px; }
+  .fintech-topbar-inner { padding: 0 18px; }
+  .fintech-nav-links { display: none; }
+  .fintech-secure-label { font-size: 0; min-width: 0; }
+  .fintech-secure-label .secure-dot { width: 8px; height: 8px; }
+  .fintech-hero { min-height: auto; padding: 40px 18px 21px; }
+  .fintech-hero-content { grid-template-columns: 1fr; gap: 27px; }
+  .fintech-hero-copy { padding: 10px 0 0; }
+  .fintech-hero-copy h1 { font-size: clamp(39px, 10vw, 54px); }
+  .fintech-hero-description { font-size: 14px; margin: 17px 0 23px; }
+  .fintech-proof-points { gap: 15px 18px; }
+  .fintech-proof-points small { font-size: 9px; }
+  .fintech-trust-line { margin-top: 24px; }
+  .fintech-upload-card { padding: 21px 18px; border-radius: 15px; }
+  .upload-card-heading h2 { font-size: 19px; }
+  .fintech-dropzone { min-height: 150px; padding: 20px 15px; gap: 12px; }
+  .dropzone-icon { width: 42px; height: 42px; flex-basis: 42px; }
+  .dropzone-copy strong { font-size: 11px; }
+  .dropzone-copy small { font-size: 10px; }
+  .fintech-hero-foot { margin-top: 30px; font-size: 7px; gap: 12px; }
+  .fintech-status-card { padding: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

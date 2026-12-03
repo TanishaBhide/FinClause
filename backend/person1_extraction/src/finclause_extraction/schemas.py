@@ -330,6 +330,7 @@ class ExtractionMetadata(_Model):
                                   "emi_terms | unknown (keyword based)")
     document_type_evidence: list[str] = Field(default_factory=list)
     processing_time_seconds: Optional[float] = None
+    stage_timings_seconds: dict[str, float] = Field(default_factory=dict)
 
 
 class ExtractionResult(_Model):

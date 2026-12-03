@@ -13,6 +13,7 @@ dist/
 .ruff_cache/
 .coverage
 htmlcov/
+.finclause-data/
 
 # Secrets / local config
 .env

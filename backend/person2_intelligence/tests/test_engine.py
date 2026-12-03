@@ -185,3 +185,43 @@ def test_nli_batch_keeps_abstention_positions_and_label_mapping():
     assert output[1] is None
     assert output[0]['label']==output[2]['label']=='ENTAILMENT'
     assert predictor.predict_pairs([])==[]
+
+
+def test_engine_batches_all_nli_candidates_without_dropping_pairs():
+    from member2_intelligence import EngineConfig
+    class MockNLI:
+        def __init__(self): self.batch_sizes=[]
+        def predict_pairs(self,pairs):
+            self.batch_sizes.append(len(pairs))
+            return [{'label':'NEUTRAL','probabilities':{'ENTAILMENT':0.1,'NEUTRAL':0.8,'CONTRADICTION':0.1}} for _ in pairs]
+    engine=FinancialIntelligenceEngine(config=EngineConfig(batch_size=2),mode='rules')
+    nli=MockNLI();engine.nli=nli
+    payload={'document_id':'D','clauses':[{'clause_id':f'C{i}','page_number':i,'text':f'A processing fee of {i}% applies.'} for i in (1,2,3)]}
+    progress=[]
+    engine.analyze(payload,progress_callback=lambda stage,pct: progress.append((stage,pct)))
+    assert nli.batch_sizes==[4,2]
+    assert sum(nli.batch_sizes)==2*3  # all three unordered candidate pairs, both directions
+    assert engine.last_timings['candidate_pair_count']==3
+    assert engine.last_timings['nli_input_count']==6
+    assert engine.last_timings['unique_nli_input_count']==6
+    assert [pct for _,pct in progress]==sorted(pct for _,pct in progress)
+    assert progress[-1][0]=='Potential contradiction checks complete'
+
+
+def test_engine_reuses_exact_duplicate_nli_inputs_without_dropping_pairs():
+    from member2_intelligence import EngineConfig
+    class MockNLI:
+        def __init__(self): self.inputs=[]
+        def predict_pairs(self,pairs):
+            self.inputs.extend(pairs)
+            return [{'label':'NEUTRAL','probabilities':{'ENTAILMENT':0.1,'NEUTRAL':0.8,'CONTRADICTION':0.1}} for _ in pairs]
+    engine=FinancialIntelligenceEngine(config=EngineConfig(batch_size=2),mode='rules')
+    nli=MockNLI();engine.nli=nli
+    text='A processing fee applies under this agreement.'
+    payload={'document_id':'D','clauses':[{'clause_id':f'C{i}','page_number':i,'text':text} for i in (1,2,3)]}
+    result=engine.analyze(payload)
+    assert engine.last_timings['candidate_pair_count']==3
+    assert engine.last_timings['nli_input_count']==6
+    assert engine.last_timings['unique_nli_input_count']==1
+    assert len(nli.inputs)==1
+    assert len(result['related_clauses'])==3

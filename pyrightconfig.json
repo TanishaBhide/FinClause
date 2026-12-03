@@ -1,0 +1,21 @@
+{
+  "include": [
+    "backend/person3_integration",
+    "backend/person1_extraction/src",
+    "backend/person2_intelligence"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/.pytest_cache",
+    "frontend/node_modules",
+    "frontend/dist"
+  ],
+  "pythonVersion": "3.10",
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": [
+    "backend/person1_extraction/src",
+    "backend/person2_intelligence",
+    "backend"
+  ]
+}
