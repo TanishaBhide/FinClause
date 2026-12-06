@@ -700,6 +700,7 @@ def analyze_loan_agreement(
         presentation=presentation,
         extracted_clauses=extracted_clause_items,
         performance_timings=performance_timings,
+
         notices=notices,
         warnings=warnings_out,
         m1_result=m1_result,

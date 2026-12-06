@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, Body
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -32,8 +32,10 @@ from .orchestrator import (
 )
 from .pdf_highlighter import render_highlighted_page, render_page_thumbnail
 from .jobs import AnalysisJobStore
+from .translation import TranslationError, translate_sections
 
 load_dotenv(REPO_ROOT / ".env", override=False)
+load_dotenv(REPO_ROOT / "backend" / ".env", override=False)
 
 log = logging.getLogger("finclause.api")
 
@@ -287,6 +289,21 @@ def create_app() -> FastAPI:
         if job["status"] != "completed":
             return JSONResponse(status_code=202, content={"document_id": document_id, "status": job["status"], "stage": job["stage"]})
         return JSONResponse(content=job["result"])
+
+    @app.post("/api/document/{document_id}/translation")
+    async def translate_document_summary(document_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+        job = jobs.get(document_id)
+        if job is None:
+            raise HTTPException(status_code=404, detail="Document not found.")
+        language = payload.get("language")
+        sections = payload.get("sections")
+        if language not in {"hi", "kn"} or not isinstance(sections, list):
+            raise HTTPException(status_code=400, detail="A supported language and summary sections are required.")
+        try:
+            translated = await run_in_threadpool(translate_sections, document_id, language, sections)
+            return {"language": language, "sections": translated}
+        except TranslationError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     @app.get("/api/document/{document_id}/page/{page_number}")
     async def get_document_page(
