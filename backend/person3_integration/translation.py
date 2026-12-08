@@ -6,23 +6,158 @@ import json
 import os
 import re
 import threading
-from concurrent.futures import ThreadPoolExecutor
+import time
+from collections import OrderedDict
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
 import httpx
-from dotenv import load_dotenv
+from dotenv import dotenv_values, load_dotenv
 from sarvamai import SarvamAI
 from sarvamai.core.api_error import ApiError
 from sarvamai.environment import SarvamAIEnvironment
 
-_CACHE: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+from . import groq_translation
+
+_CACHE: dict[tuple[str, str, str, bool], list[dict[str, Any]]] = {}
 _LOCK = threading.RLock()
 _CLIENT: SarvamAI | None = None
 _CLIENT_CONFIG: tuple[str, str] | None = None
 _NUMBER_VALUE = r"(?:\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 _NUMBERS = re.compile(rf"\u20b9\s*{_NUMBER_VALUE}|\b{_NUMBER_VALUE}%?", re.I)
 _LANGS = {"hi": "hi-IN", "kn": "kn-IN"}
+_MAX_CHARS = 1000  # Mayura v1 input limit
+_SENTENCE_END = re.compile(r"[.;?!]\s+(?=[A-Z(\"'₹])")
+_RETRIES = 2
+_RETRY_BACKOFF_SECONDS = (0.4, 1.2)
+#: Bump when the post-processing rules in _translate_request change, so stale cached output is not reused.
+_CACHE_VERSION = "2"
+_INFLIGHT: dict[tuple[tuple[str, str, str], str], Future] = {}
+_POOLS: dict[str, ThreadPoolExecutor] = {}
+
+
+def _worker_count() -> int:
+    try:
+        return max(1, min(16, int(os.environ.get("FINCLAUSE_TRANSLATION_WORKERS", "8"))))
+    except ValueError:
+        return 8
+
+
+def _executor(name: str) -> ThreadPoolExecutor:
+    with _LOCK:
+        if name not in _POOLS:
+            _POOLS[name] = ThreadPoolExecutor(max_workers=_worker_count(), thread_name_prefix=f"finclause-{name}")
+        return _POOLS[name]
+
+
+def _pool() -> ThreadPoolExecutor:
+    """Shared pool for translation requests (one per process, not one per HTTP request)."""
+    return _executor("translation")
+
+
+def _fallback_pool() -> ThreadPoolExecutor:
+    """Separate pool for fallback pieces, so a request waiting on its pieces can never starve the main pool."""
+    return _executor("translation-fallback")
+
+
+class _TranslationCache:
+    """String-level translation cache: in memory (LRU) and in append-only JSONL files on disk.
+
+    Keyed by (target language, model, mode) and the SHA-256 of the English text, so the same
+    sentence is never sent to Sarvam twice, across documents and across server restarts.
+    Location: ``FINCLAUSE_TRANSLATION_CACHE`` (a directory, or ``off``), otherwise
+    ``<FINCLAUSE_DATA_DIR or .finclause-data>/translation_cache``.
+    """
+
+    def __init__(self, max_entries: int = 20000) -> None:
+        self._memory: OrderedDict[tuple[tuple[str, str, str], str], str] = OrderedDict()
+        self._loaded: set[tuple[str, str, str]] = set()
+        self._max = max_entries
+        self._lock = threading.RLock()
+
+    @staticmethod
+    def _directory() -> Path | None:
+        setting = os.environ.get("FINCLAUSE_TRANSLATION_CACHE", "").strip()
+        if setting.lower() in {"off", "0", "false", "none"}:
+            return None
+        if setting:
+            return Path(setting)
+        base = Path(os.environ.get("FINCLAUSE_DATA_DIR", ".finclause-data"))
+        if not base.is_absolute():
+            base = Path(__file__).resolve().parents[2] / base
+        return base / "translation_cache"
+
+    def _file(self, namespace: tuple[str, str, str]) -> Path | None:
+        directory = self._directory()
+        if directory is None:
+            return None
+        target, model, mode = namespace
+        return directory / f"{target}-{re.sub(r'[^A-Za-z0-9.-]', '_', model)}-{mode}-v{_CACHE_VERSION}.jsonl"
+
+    @staticmethod
+    def _key(text: str) -> str:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+    def _load(self, namespace: tuple[str, str, str]) -> None:
+        if namespace in self._loaded:
+            return
+        self._loaded.add(namespace)
+        path = self._file(namespace)
+        if path is None or not path.exists():
+            return
+        try:
+            with path.open(encoding="utf-8") as handle:
+                for line in handle:
+                    try:
+                        row = json.loads(line)
+                        self._memory[(namespace, row["k"])] = row["v"]
+                    except (ValueError, KeyError, TypeError):
+                        continue  # a partially written line is ignored, never fatal
+        except OSError:
+            return
+
+    def get(self, namespace: tuple[str, str, str], text: str) -> str | None:
+        with self._lock:
+            self._load(namespace)
+            key = (namespace, self._key(text))
+            value = self._memory.get(key)
+            if value is not None:
+                self._memory.move_to_end(key)
+            return value
+
+    def put(self, namespace: tuple[str, str, str], text: str, translated: str) -> None:
+        with self._lock:
+            self._load(namespace)
+            digest = self._key(text)
+            self._memory[(namespace, digest)] = translated
+            self._memory.move_to_end((namespace, digest))
+            while len(self._memory) > self._max:
+                self._memory.popitem(last=False)
+            path = self._file(namespace)
+            if path is None:
+                return
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                with path.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps({"k": digest, "v": translated}, ensure_ascii=False) + "\n")
+            except OSError:
+                pass  # caching is an optimisation; never fail a translation because of it
+
+    def clear_memory(self) -> None:
+        with self._lock:
+            self._memory.clear()
+            self._loaded.clear()
+
+
+_TRANSLATION_CACHE = _TranslationCache()
+
+
+def clear_memory_cache() -> None:
+    """Drop in-memory caches (the on-disk cache is kept). Useful for tests and benchmarks."""
+    with _LOCK:
+        _CACHE.clear()
+    _TRANSLATION_CACHE.clear_memory()
 
 
 class TranslationError(ValueError):
@@ -35,6 +170,12 @@ def _load_project_environment() -> None:
     # .env files; existing process environment variables retain precedence.
     load_dotenv(project_root / ".env", override=False)
     load_dotenv(project_root / "backend" / ".env", override=False)
+    # A variable that was empty when the server started (e.g. "GROQ_API_KEY=" before the key was
+    # pasted in) must not block the value added to .env later: fill empty values from the files.
+    for env_file in (project_root / ".env", project_root / "backend" / ".env"):
+        for name, value in dotenv_values(env_file).items():
+            if value and not os.environ.get(name, "").strip():
+                os.environ[name] = value
 
 
 def _client() -> tuple[SarvamAI, str, str]:
@@ -68,6 +209,42 @@ def _client() -> tuple[SarvamAI, str, str]:
         return _CLIENT, model, mode
 
 
+def _clean_output(translated: str, target: str) -> str:
+    """Language-specific clean-up shared by all providers (currency words, EMI/GST wording...)."""
+    # When an amount is marked, Mayura may add the currency word as well;
+    # the original ₹ token already expresses it and should stand alone.
+    translated = re.sub(
+        rf"(?P<amount>₹\s*{_NUMBER_VALUE})\s*(?:रुपये|रूपये|रुपए|रूपए|रु\.?|ರೂಪಾಯಿಗಳು|ರೂಪಾಯಿಗಳ|ರೂಪಾಯಿ|ರೂ)",
+        r"\g<amount>", translated, flags=re.I,
+    )
+    translated = re.sub(
+        rf"({_NUMBER_VALUE}%)\s*(?:रुपये|रूपये|रुपए|रूपए|रु\.?|ರೂಪಾಯಿಗಳು|ರೂಪಾಯಿಗಳ|ರೂಪಾಯಿ|ರೂ)",
+        r"\1", translated, flags=re.I,
+    )
+    # Mayura sometimes repeats the unit after retaining a percentage sign.
+    translated = re.sub(rf"({_NUMBER_VALUE}%)\s*(?:प्रतिशत|ಶೇಕಡಾ|ಶೇಕಡ)", r"\1", translated)
+    if target == "hi-IN":
+        translated = re.sub(r"\bई?एमआई\b|\bEMI\b", "मासिक किस्त", translated, flags=re.I)
+        translated = re.sub(r"जी\.?एस\.?टी\.?|\bGST\b", "वस्तु एवं सेवा कर", translated, flags=re.I)
+        # "monthly EMI" -> "मासिक EMI" -> "मासिक मासिक किस्त": drop the doubled word
+        translated = re.sub(r"(?:मासिक\s+)+मासिक किस्त", "मासिक किस्त", translated)
+    elif target == "kn-IN":
+        translated = re.sub(r"\bEMI\b", "ಮಾಸಿಕ ಕಂತು", translated, flags=re.I)
+        translated = re.sub(r"\bGST\b", "ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ", translated, flags=re.I)
+        translated = re.sub(r"(?:(?:ಮಾಸಿಕ|ತಿಂಗಳ)\s+)+ಮಾಸಿಕ ಕಂತು", "ಮಾಸಿಕ ಕಂತು", translated)
+        translated = re.sub(rf"(₹\s*{_NUMBER_VALUE})(?=[\u0c80-\u0cff])", r"\1 ", translated)
+        translated = re.sub(rf"({_NUMBER_VALUE}%)\s*(?:ಒಂದು\s+)?ವರ್ಷವಾಗಿದೆ", r"\1 ಪ್ರತಿ ವರ್ಷ ಇದೆ", translated)
+        translated = re.sub(
+            rf"ದಂಡವು\s*(₹\s*{_NUMBER_VALUE})\s*ಜೊತೆಗೆ ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ ಜೊತೆಗೆ ಪ್ರತಿ ವಿಫಲ ಪ್ರಯತ್ನಕ್ಕೆ ಅನ್ವಯವಾಗುತ್ತದೆ",
+            r"ಪ್ರತಿ ವಿಫಲ ಪ್ರಯತ್ನಕ್ಕೆ \1 ದಂಡ ಮತ್ತು ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ ಪಾವತಿಸಬೇಕು", translated,
+        )
+        translated = re.sub(
+            rf"ಬಡ್ಡಿ(?:\s+ದರ(?:ವು)?)?\s+({_NUMBER_VALUE}%)\s+(\d+\s+ತಿಂಗಳುಗಳಿಗೆ)\s+ವರ್ಷಕ್ಕೆ(?:\.\s*ಇರುತ್ತದೆ)?\.?",
+            r"ವಾರ್ಷಿಕ ಬಡ್ಡಿದರ \1 ಆಗಿದೆ; ಅವಧಿ \2.", translated,
+        )
+    return translated
+
+
 def _translate_request(text: str, target: str) -> str:
     client, model, mode = _client()
     # Keep amounts, dates, and numeric values/percentages exact while leaving
@@ -81,14 +258,27 @@ def _translate_request(text: str, target: str) -> str:
     request_text = _NUMBERS.sub(protect, text)
     try:
         def request(value: str) -> str:
-            result = client.text.translate(
-                input=value,
-                source_language_code="en-IN",
-                target_language_code=target,
-                model=model,
-                mode=mode,
-                numerals_format="international",
-            )
+            # Transient failures (rate limiting, 5xx, timeouts) are retried briefly with
+            # backoff instead of failing the whole summary on a single slow call.
+            for attempt in range(_RETRIES + 1):
+                try:
+                    result = client.text.translate(
+                        input=value,
+                        source_language_code="en-IN",
+                        target_language_code=target,
+                        model=model,
+                        mode=mode,
+                        numerals_format="international",
+                    )
+                    break
+                except ApiError as exc:
+                    transient = exc.status_code == 429 or (exc.status_code or 0) >= 500
+                    if not transient or attempt == _RETRIES:
+                        raise
+                except (httpx.TimeoutException, httpx.NetworkError, TimeoutError):
+                    if attempt == _RETRIES:
+                        raise
+                time.sleep(_RETRY_BACKOFF_SECONDS[attempt])
             value = getattr(result, "translated_text", None)
             if not isinstance(value, str) or not value.strip():
                 raise TranslationError("Sarvam returned an empty translation.")
@@ -114,45 +304,23 @@ def _translate_request(text: str, target: str) -> str:
                 right = value[len(value.rstrip()):]
                 return left + request(value.strip()) + right
 
-            pieces: list[str] = []
+            # Split into [text, value, text, value, ...]; values stay verbatim, the text
+            # pieces are translated in parallel (previously one after another).
+            segments: list[tuple[bool, str]] = []
             cursor = 0
             for match in _NUMBERS.finditer(text):
                 if match.start() > cursor:
-                    pieces.append(translate_piece(text[cursor:match.start()]))
-                pieces.append(match.group())
+                    segments.append((True, text[cursor:match.start()]))
+                segments.append((False, match.group()))
                 cursor = match.end()
             if cursor < len(text):
-                pieces.append(translate_piece(text[cursor:]))
-            translated = "".join(pieces).strip()
-        # When an amount is marked, Mayura may add the currency word as well;
-        # the original ₹ token already expresses it and should stand alone.
-        translated = re.sub(
-            rf"(?P<amount>₹\s*{_NUMBER_VALUE})\s*(?:रुपये|रूपये|रुपए|रूपए|रु\.?|ರೂಪಾಯಿಗಳು|ರೂಪಾಯಿಗಳ|ರೂಪಾಯಿ|ರೂ)",
-            r"\g<amount>", translated, flags=re.I,
-        )
-        translated = re.sub(
-            rf"({_NUMBER_VALUE}%)\s*(?:रुपये|रूपये|रुपए|रूपए|रु\.?|ರೂಪಾಯಿಗಳು|ರೂಪಾಯಿಗಳ|ರೂಪಾಯಿ|ರೂ)",
-            r"\1", translated, flags=re.I,
-        )
-        # Mayura sometimes repeats the unit after retaining a percentage sign.
-        translated = re.sub(rf"({_NUMBER_VALUE}%)\s*(?:प्रतिशत|ಶೇಕಡಾ|ಶೇಕಡ)", r"\1", translated)
-        if target == "hi-IN":
-            translated = re.sub(r"\bई?एमआई\b|\bEMI\b", "मासिक किस्त", translated, flags=re.I)
-            translated = re.sub(r"जी\.?एस\.?टी\.?|\bGST\b", "वस्तु एवं सेवा कर", translated, flags=re.I)
-        elif target == "kn-IN":
-            translated = re.sub(r"\bEMI\b", "ಮಾಸಿಕ ಕಂತು", translated, flags=re.I)
-            translated = re.sub(r"\bGST\b", "ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ", translated, flags=re.I)
-            translated = re.sub(rf"(₹\s*{_NUMBER_VALUE})(?=[\u0c80-\u0cff])", r"\1 ", translated)
-            translated = re.sub(rf"({_NUMBER_VALUE}%)\s*(?:ಒಂದು\s+)?ವರ್ಷವಾಗಿದೆ", r"\1 ಪ್ರತಿ ವರ್ಷ ಇದೆ", translated)
-            translated = re.sub(
-                rf"ದಂಡವು\s*(₹\s*{_NUMBER_VALUE})\s*ಜೊತೆಗೆ ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ ಜೊತೆಗೆ ಪ್ರತಿ ವಿಫಲ ಪ್ರಯತ್ನಕ್ಕೆ ಅನ್ವಯವಾಗುತ್ತದೆ",
-                r"ಪ್ರತಿ ವಿಫಲ ಪ್ರಯತ್ನಕ್ಕೆ \1 ದಂಡ ಮತ್ತು ಸರಕು ಮತ್ತು ಸೇವಾ ತೆರಿಗೆ ಪಾವತಿಸಬೇಕು", translated,
-            )
-            translated = re.sub(
-                rf"ಬಡ್ಡಿ(?:\s+ದರ(?:ವು)?)?\s+({_NUMBER_VALUE}%)\s+(\d+\s+ತಿಂಗಳುಗಳಿಗೆ)\s+ವರ್ಷಕ್ಕೆ(?:\.\s*ಇರುತ್ತದೆ)?\.?",
-                r"ವಾರ್ಷಿಕ ಬಡ್ಡಿದರ \1 ಆಗಿದೆ; ಅವಧಿ \2.", translated,
-            )
-        return translated
+                segments.append((True, text[cursor:]))
+            futures = [_fallback_pool().submit(translate_piece, value) if is_text else None for is_text, value in segments]
+            translated = "".join(
+                future.result() if future is not None else value
+                for future, (_, value) in zip(futures, segments)
+            ).strip()
+        return _clean_output(translated, target)
     except ApiError as exc:
         status = exc.status_code
         if status == 403:
@@ -177,19 +345,131 @@ def _translate_request(text: str, target: str) -> str:
         raise TranslationError("Sarvam translation request failed unexpectedly.") from None
 
 
-def _translate_text(text: str, target: str) -> str:
-    """Mayura v1 has a 1,000-character limit; split long source excerpts safely."""
+def _provider() -> str:
+    """'groq' or 'sarvam'. FINCLAUSE_TRANSLATION_PROVIDER overrides; by default Groq is used when
+    GROQ_API_KEY is set, otherwise Sarvam."""
+    _load_project_environment()
+    choice = os.environ.get("FINCLAUSE_TRANSLATION_PROVIDER", "auto").strip().lower()
+    if choice in {"groq", "sarvam"}:
+        return choice
+    if groq_translation.is_configured():
+        return "groq"
+    if os.environ.get("FINCLAUSE_TRANSLATION_URL", "").strip() and (
+            os.environ.get("FINCLAUSE_TRANSLATION_API_KEY", "").strip() or os.environ.get("SARVAM_API_KEY", "").strip()):
+        return "sarvam"
+    raise TranslationError("Translation is not configured. Add GROQ_API_KEY to the project .env file "
+                           "(or configure Sarvam), then restart the backend.")
+
+
+def provider_status() -> dict[str, Any]:
+    """For the health endpoint: which provider is configured (never reveals keys)."""
+    try:
+        provider = _provider()
+    except TranslationError as exc:
+        return {"available": False, "provider": None, "message": str(exc)}
+    model = None
+    if provider == "groq":
+        try:
+            model = groq_translation.model_name()
+        except groq_translation.GroqError as exc:
+            return {"available": False, "provider": "groq", "message": str(exc)}
+    return {"available": True, "provider": provider, "model": model}
+
+
+def _namespace(target: str) -> tuple[str, str, str]:
+    """Cache namespace: translations from different providers/models are kept apart."""
+    if _provider() == "groq":
+        try:
+            return (target, groq_translation.model_name(), "groq")
+        except groq_translation.GroqError as exc:
+            raise TranslationError(str(exc)) from None
+    _, model, mode = _client()
+    return (target, model, mode)
+
+
+def _protect(text: str) -> tuple[str, list[str]]:
+    values: list[str] = []
+
+    def protect(match: re.Match[str]) -> str:
+        values.append(match.group())
+        return f"[[{884731 + len(values) - 1}]]"
+
+    return _NUMBERS.sub(protect, text), values
+
+
+def _restore(translated: str, values: list[str]) -> str | None:
+    for index, original in enumerate(values):
+        pattern = re.compile(rf"(?:\[\s*\])*\[*\s*{884731 + index}\s*\]*")
+        if not pattern.search(translated):
+            return None
+        translated = pattern.sub(lambda _match: original, translated)
+    return translated
+
+
+def _translate_owned_groq(texts: list[str], target: str) -> list[str]:
+    """Translate with Groq in batches; numbers are protected and verified, failures fall back safely."""
+    try:
+        protected = [_protect(text) for text in texts]
+        results = groq_translation.translate_protected(
+            [p for p, _ in protected], target, _pool(), lambda i, t: _restore(t, protected[i][1]))
+        failed = [i for i, value in enumerate(results) if value is None]
+        if failed:
+            # Translate only the words around each value; the values themselves are never sent.
+            plans: list[tuple[int, list[tuple[bool, str]]]] = []
+            pieces: list[str] = []
+            for i in failed:
+                segments: list[tuple[bool, str]] = []
+                cursor = 0
+                for match in _NUMBERS.finditer(texts[i]):
+                    if match.start() > cursor:
+                        segments.append((True, texts[i][cursor:match.start()]))
+                    segments.append((False, match.group()))
+                    cursor = match.end()
+                if cursor < len(texts[i]):
+                    segments.append((True, texts[i][cursor:]))
+                plans.append((i, segments))
+                pieces.extend(value.strip() for is_text, value in segments if is_text and value.strip())
+            piece_out = groq_translation.translate_protected(pieces, target, _pool(), lambda _i, t: t) if pieces else []
+            lookup = iter(piece_out)
+            for i, segments in plans:
+                parts = []
+                for is_text, value in segments:
+                    if is_text and value.strip():
+                        translated_piece = next(lookup)
+                        lead = value[: len(value) - len(value.lstrip())]
+                        trail = value[len(value.rstrip()):]
+                        parts.append(lead + (translated_piece or value.strip()) + trail)
+                    else:
+                        parts.append(value)
+                results[i] = "".join(parts).strip()
+        return [_clean_output(value or text, target) for value, text in zip(results, texts)]
+    except groq_translation.GroqError as exc:
+        raise TranslationError(str(exc)) from None
+
+
+def _split_chunks(text: str) -> list[str]:
+    """Mayura v1 has a 1,000-character limit: split long text, preferring sentence ends, then spaces."""
     remaining = text.strip()
     pieces: list[str] = []
-    while len(remaining) > 1000:
-        split_at = remaining.rfind(" ", 0, 1000)
+    while len(remaining) > _MAX_CHARS:
+        window = remaining[:_MAX_CHARS]
+        ends = [m.end() for m in _SENTENCE_END.finditer(window)]
+        split_at = ends[-1] if ends and ends[-1] > _MAX_CHARS // 2 else window.rfind(" ")
         if split_at < 1:
-            split_at = 1000
+            split_at = _MAX_CHARS
         pieces.append(remaining[:split_at].strip())
         remaining = remaining[split_at:].strip()
     if remaining:
         pieces.append(remaining)
-    return " ".join(_translate_request(piece, target) for piece in pieces)
+    return pieces
+
+
+def _translate_text(text: str, target: str) -> str:
+    """Translate one text of any length; its ≤1,000-character chunks are translated in parallel."""
+    chunks = _split_chunks(text)
+    if len(chunks) <= 1:
+        return _translate_request(chunks[0], target) if chunks else ""
+    return " ".join(future.result() for future in [_pool().submit(_translate_request, c, target) for c in chunks])
 
 
 def _numbers(text: str) -> list[str]:
@@ -197,18 +477,87 @@ def _numbers(text: str) -> list[str]:
 
 
 def _translate_many(values: list[str], target: str) -> list[str]:
+    """Translate many strings with as little waiting as possible.
+
+    * each distinct string is translated once (titles and phrases repeat across sections);
+    * strings already translated before (any document, any earlier server run) come from the cache;
+    * a string another request is already translating is awaited, not requested again;
+    * every chunk of every remaining string is sent to the worker pool at once.
+    """
     if not values:
         return []
-    workers = max(1, min(8, int(os.environ.get("FINCLAUSE_TRANSLATION_WORKERS", "6")), len(values)))
-    with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="finclause-translation") as pool:
-        return list(pool.map(lambda value: _translate_text(value, target), values))
+    namespace = _namespace(target)  # validates configuration before any work is queued
+    use_groq = namespace[2] == "groq"
+    unique = list(dict.fromkeys(value.strip() for value in values))
+    results: dict[str, str] = {}
+    owned: dict[str, Future] = {}
+    awaited: dict[str, Future] = {}
+    for text in unique:
+        if not text:
+            results[text] = ""
+            continue
+        cached = _TRANSLATION_CACHE.get(namespace, text)
+        if cached is not None:
+            results[text] = cached
+            continue
+        with _LOCK:
+            pending = _INFLIGHT.get((namespace, text))
+            if pending is None:
+                pending = Future()
+                _INFLIGHT[(namespace, text)] = pending
+                owned[text] = pending
+            else:
+                awaited[text] = pending
+
+    if use_groq and owned:
+        # Groq: a few batched requests for all strings (rate-limit friendly); results wrapped as futures
+        groq_future: Future = Future()
+        try:
+            groq_future.set_result(dict(zip(owned, _translate_owned_groq(list(owned), target))))
+        except BaseException as exc:  # noqa: BLE001
+            groq_future.set_exception(exc)
+        chunk_futures = {text: [_pool().submit(lambda t=text: groq_future.result()[t])] for text in owned}
+    else:
+        chunk_futures = {text: [_pool().submit(_translate_request, chunk, target) for chunk in _split_chunks(text)]
+                         for text in owned}
+    first_error: BaseException | None = None
+    for text, futures in chunk_futures.items():
+        try:
+            if first_error is not None:
+                for future in futures:
+                    future.cancel()  # do not spend credits once the summary has already failed
+            translated = " ".join(future.result() for future in futures)
+            if sorted(_numbers(text)) == sorted(_numbers(translated)):
+                _TRANSLATION_CACHE.put(namespace, text, translated)  # only cache validated translations
+            results[text] = translated
+            owned[text].set_result(translated)
+        except BaseException as exc:  # noqa: BLE001 - re-raised below after every waiter is released
+            error = exc if isinstance(exc, TranslationError) else TranslationError("Sarvam translation request failed.")
+            owned[text].set_exception(error)
+            first_error = first_error or error
+        finally:
+            with _LOCK:
+                _INFLIGHT.pop((namespace, text), None)
+    for text, future in awaited.items():
+        try:
+            results[text] = future.result()
+        except BaseException as exc:  # noqa: BLE001
+            first_error = first_error or exc
+    if first_error is not None:
+        raise first_error
+    return [results[value.strip()] for value in values]
 
 
-def translate_sections(document_id: str, language: str, sections: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def translate_sections(
+    document_id: str, language: str, sections: list[dict[str, Any]], include_evidence: bool = True,
+) -> list[dict[str, Any]]:
+    """Translate summary sections. With ``include_evidence=False`` the (long, collapsed) source
+    statements stay in English, so the visible summary can be shown first and the evidence
+    translated in a second request (which then reuses every already-translated string)."""
     if language not in _LANGS:
         raise TranslationError("Unsupported translation language.")
     digest = hashlib.sha256(json.dumps(sections, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
-    cache_key = (document_id, language, digest)
+    cache_key = (document_id, language, digest, include_evidence)
     with _LOCK:
         if cache_key in _CACHE:
             return _CACHE[cache_key]
@@ -220,7 +569,8 @@ def translate_sections(document_id: str, language: str, sections: list[dict[str,
             values.append(str(section["intro"]))
         for item in section.get("items", []):
             values.append(str(item.get("text", "")))
-            values.extend(str(value) for value in item.get("evidence", []) or [])
+            if include_evidence:
+                values.extend(str(value) for value in item.get("evidence", []) or [])
     translated_values = iter(_translate_many(values, _LANGS[language]))
 
     translated_sections = []
@@ -238,7 +588,7 @@ def translate_sections(document_id: str, language: str, sections: list[dict[str,
             if sorted(source_numbers) != sorted(translated_numbers):
                 translated["review"] = True
                 translated["translation_warning"] = "Financial values could not be validated in this translated section. Please review the English version."
-            if item.get("evidence"):
+            if item.get("evidence") and include_evidence:
                 translated["evidence"] = [next(translated_values) for _ in item["evidence"]]
             translated_items.append(translated)
         out["items"] = translated_items

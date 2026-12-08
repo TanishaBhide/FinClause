@@ -35,9 +35,14 @@ export interface ExtractionSnapshot {
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, "") || "";
 
-export async function translateSummary(documentId: string, language: "hi" | "kn", sections: unknown[], signal?: AbortSignal): Promise<any[]> {
+/**
+ * Translate the borrower summary. With includeEvidence=false the long, collapsed source statements
+ * stay in English so the visible summary comes back quickly; a second call with includeEvidence=true
+ * reuses every string the backend already translated and only adds the source statements.
+ */
+export async function translateSummary(documentId: string, language: "hi" | "kn", sections: unknown[], signal?: AbortSignal, includeEvidence = true): Promise<any[]> {
   const res = await fetch(`${API_BASE}/api/document/${encodeURIComponent(documentId)}/translation`, {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ language, sections }), signal,
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ language, sections, include_evidence: includeEvidence }), signal,
   });
   if (!res.ok) throw new Error(await extractErrorMessage(res));
   return (await res.json()).sections;
