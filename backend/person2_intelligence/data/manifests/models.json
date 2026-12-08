@@ -29,8 +29,8 @@
       "source_url": "https://huggingface.co/MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
       "smoke_probabilities": {
         "ENTAILMENT": 0.9954751133918762,
-        "NEUTRAL": 0.003845012513920665,
-        "CONTRADICTION": 0.0006798919639550149
+        "NEUTRAL": 0.003845014376565814,
+        "CONTRADICTION": 0.0006798922549933195
       }
     }
   ],

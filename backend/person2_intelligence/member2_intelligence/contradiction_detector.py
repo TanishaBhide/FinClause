@@ -1,4 +1,6 @@
 """Pinned, local DeBERTa pair inference with actual config-derived label mapping."""
+import os
+
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 from .config import EngineConfig
@@ -8,6 +10,9 @@ class NLIPredictor:
     def __init__(self, config: EngineConfig) -> None:
         self.config = config
         self.device = ('cuda' if torch.cuda.is_available() else 'cpu') if config.device == 'auto' else config.device
+        if self.device == 'cpu':
+            # PyTorch defaults to physical cores only; FINCLAUSE_TORCH_THREADS overrides.
+            torch.set_num_threads(max(1, int(os.environ.get('FINCLAUSE_TORCH_THREADS', os.cpu_count() or 1))))
         kwargs = dict(revision=config.nli_revision, cache_dir=config.cache_dir, local_files_only=config.local_files_only)
         model_path=config.nli_model
         if config.local_files_only:
@@ -29,6 +34,9 @@ class NLIPredictor:
         for i,(a,b) in enumerate(pairs):
             tokens=self.tokenizer(a,b,truncation=False)
             if len(tokens['input_ids'])<=limit:valid.append((i,tokens))
+        # Similar lengths in the same batch = far less padding computed on CPU. Results are written
+        # back by original position, so output order and values are unchanged.
+        valid.sort(key=lambda item: len(item[1]['input_ids']))
         for start in range(0,len(valid),self.config.batch_size):
             batch=valid[start:start+self.config.batch_size]
             tokens=self.tokenizer.pad([t for _,t in batch],padding=True,return_tensors='pt')

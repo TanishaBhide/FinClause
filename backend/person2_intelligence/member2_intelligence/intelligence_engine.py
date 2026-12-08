@@ -90,6 +90,10 @@ class FinancialIntelligenceEngine:
                 # Bounded category-only baseline, not falsely described as semantic retrieval.
                 related = [b for b in financial[i + 1:] if a['category'] == b['category']][:self.config.top_k]
                 candidates.extend((a, b, None) for b in related)
+        candidates_before_cap = len(candidates)
+        if self.config.max_nli_pairs and len(candidates) > self.config.max_nli_pairs:
+            # Highest semantic similarity first; category-only pairs (no similarity) after them.
+            candidates = sorted(candidates, key=lambda c: (c[2] is None, -(c[2] or 0.0)))[:self.config.max_nli_pairs]
         retrieval_seconds = time.perf_counter() - retrieval_started
         notify('Finding candidate financial clause pairs', 0.55)
         # NLI inputs are collected and scored in model-sized batches instead of one
@@ -152,6 +156,7 @@ class FinancialIntelligenceEngine:
         self.last_timings = {'classification_seconds': classification_seconds,
                              'retrieval_seconds': retrieval_seconds, 'nli_seconds': nli_seconds,
                              'candidate_pair_count': len(candidates),
+                             'candidate_pairs_before_cap': candidates_before_cap,
                              'nli_input_count': nli_input_count,
                              'unique_nli_input_count': unique_nli_input_count,
                              'total_intelligence_seconds': time.perf_counter() - analysis_started}
