@@ -17,7 +17,26 @@ const stableSummaryHash = (value: string) => {
   for (let index = 0; index < value.length; index += 1) hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
   return (hash >>> 0).toString(36);
 };
-const loadTranslation = (documentId: string, language: "hi" | "kn", signature: string, sections: SummarySection[]) => {
+// Two-phase translation: the visible summary first, then the collapsed source statements ("evidence").
+// When the second phase finishes, listeners swap the full version in without any loading state.
+type TranslationUpgradeListener = (target: { documentId: string; language: "hi" | "kn"; signature: string }, sections: SummarySection[]) => void;
+const translationUpgradeListeners = new Set<TranslationUpgradeListener>();
+const translationUpgrades = new Set<string>();
+const hasEvidence = (sections: SummarySection[]) => sections.some(section => section.items.some(item => (item.evidence?.length ?? 0) > 0));
+const upgradeWithEvidence = (key: string, documentId: string, language: "hi" | "kn", signature: string, sections: SummarySection[]) => {
+  if (translationUpgrades.has(key) || !hasEvidence(sections)) return;
+  translationUpgrades.add(key);
+  translateSummary(documentId, language, sections, undefined, true)
+    .then(result => {
+      const full = result as SummarySection[];
+      translatedSummaryCache.set(key, full);
+      translationUpgradeListeners.forEach(listener => listener({ documentId, language, signature }, full));
+    })
+    .catch(() => { translationUpgrades.delete(key); /* keep the summary; source statements stay in English */ });
+};
+// withEvidence=false is used by the background prefetch: it prepares only the visible summary, and the
+// long source statements are translated only for a language the reader actually opens (saves tokens).
+const loadTranslation = (documentId: string, language: "hi" | "kn", signature: string, sections: SummarySection[], withEvidence = true) => {
   const key = `${documentId}:${language}:${signature}`;
   const cached = translatedSummaryCache.get(key);
   if (cached) return { promise: Promise.resolve(cached), release: () => undefined };
@@ -28,11 +47,12 @@ const loadTranslation = (documentId: string, language: "hi" | "kn", signature: s
   }
   const controller = new AbortController();
   const entry = { promise: Promise.resolve([] as SummarySection[]), controller, consumers: 1 };
-  entry.promise = translateSummary(documentId, language, sections, controller.signal)
+  entry.promise = translateSummary(documentId, language, sections, controller.signal, !hasEvidence(sections))
     .then(result => {
       const translated = result as SummarySection[];
-      translatedSummaryCache.set(key, translated);
-      return translated;
+      if (!translatedSummaryCache.has(key)) translatedSummaryCache.set(key, translated);
+      if (withEvidence) upgradeWithEvidence(key, documentId, language, signature, sections);
+      return translatedSummaryCache.get(key) ?? translated;
     })
     .finally(() => { if (translationInFlight.get(key) === entry) translationInFlight.delete(key); });
   translationInFlight.set(key, entry);
@@ -217,7 +237,7 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({ data, onRe
   const summarySignature = useMemo(() => stableSummaryHash(JSON.stringify(sections)), [sections]);
   const [displayLanguage, setDisplayLanguage] = useState<UiLanguage>("en");
   const [translatedSections, setTranslatedSections] = useState<Record<string, SummarySection[]>>({});
-  const [translationState, setTranslationState] = useState<{ language: "hi" | "kn"; status: "loading" | "error" } | null>(null);
+  const [translationState, setTranslationState] = useState<{ language: "hi" | "kn"; status: "loading" | "error"; detail?: string } | null>(null);
   const visibleLanguage = displayLanguage !== "en" && !translatedSections[`${displayLanguage}:${summarySignature}`] ? "en" : displayLanguage;
   const ui = labels[visibleLanguage];
   const translationStatus = language === "en" ? "ready" : translatedSections[`${language}:${summarySignature}`] ? "ready" : translationState?.language === language ? translationState.status : "idle";
@@ -229,6 +249,7 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({ data, onRe
       setTranslatedSections(previous => previous[`${language}:${summarySignature}`] === cached ? previous : { ...previous, [`${language}:${summarySignature}`]: cached });
       setDisplayLanguage(language);
       setTranslationState(previous => previous?.language === language && previous.status === "loading" ? null : previous);
+      upgradeWithEvidence(key, data.document_id, language, summarySignature, sections);  // prefetched summary: add source statements now
       return;
     }
     let current = true;
@@ -240,10 +261,37 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({ data, onRe
         setTranslatedSections(previous => previous[`${language}:${summarySignature}`] === result ? previous : { ...previous, [`${language}:${summarySignature}`]: result });
         setDisplayLanguage(language);
         setTranslationState(previous => previous?.language === language ? null : previous);
+        upgradeWithEvidence(key, data.document_id, language, summarySignature, sections);
       })
-      .catch(() => { if (current) { setDisplayLanguage("en"); setTranslationState({ language, status: "error" }); } });
+      .catch((error: unknown) => { if (current) { setDisplayLanguage("en"); setTranslationState({ language, status: "error", detail: error instanceof Error ? error.message : undefined }); } });
     return () => { current = false; request.release(); };
   }, [data.document_id, language, sections, summarySignature]);
+  // Swap in the version with translated source statements as soon as phase two finishes.
+  useEffect(() => {
+    const listener: TranslationUpgradeListener = ({ documentId, language: lang, signature }, full) => {
+      if (documentId !== data.document_id || signature !== summarySignature) return;
+      setTranslatedSections(previous => ({ ...previous, [`${lang}:${signature}`]: full }));
+    };
+    translationUpgradeListeners.add(listener);
+    return () => { translationUpgradeListeners.delete(listener); };
+  }, [data.document_id, summarySignature]);
+  // Prefetch Hindi, then Kannada, shortly after the English summary is on screen, so switching
+  // language is normally instant. The backend caches every translated sentence, so this costs
+  // Sarvam credits only once per new sentence. Disable with VITE_TRANSLATION_PREFETCH=false.
+  useEffect(() => {
+    if (import.meta.env.VITE_TRANSLATION_PREFETCH === "false" || sections.length === 0) return;
+    let cancelled = false;
+    const releases: Array<() => void> = [];
+    const prefetch = (languages: Array<"hi" | "kn">) => {
+      const [next, ...rest] = languages;
+      if (cancelled || !next) return;
+      const request = loadTranslation(data.document_id, next, summarySignature, sections, false);
+      releases.push(request.release);
+      request.promise.catch(() => undefined).finally(() => prefetch(rest));
+    };
+    const timer = window.setTimeout(() => prefetch(["hi", "kn"]), 800);
+    return () => { cancelled = true; window.clearTimeout(timer); releases.forEach(release => release()); };
+  }, [data.document_id, sections, summarySignature]);
   const displaySections = visibleLanguage === "en" ? sections : translatedSections[`${visibleLanguage}:${summarySignature}`] || sections;
   const localizedTitle = (id: string, fallback: string) => ({ loan:ui.loan, repayments:ui.repay, charges:ui.fees, early:ui.early, obligations:ui.obligations, checks:ui.things }[id] || fallback);
 
@@ -331,7 +379,7 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({ data, onRe
         <section aria-label="Complete simplified loan summary" className="flex min-h-[500px] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-700 bg-[#0c1b25] shadow-xl shadow-black/20 xl:h-full">
           <header className="border-b border-slate-700 bg-[#10212c] p-5 sm:p-6"><div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[11px] font-semibold uppercase tracking-[.19em] text-teal-300">{ui.agreement}</p><h2 className="mt-1.5 text-xl font-semibold text-white sm:text-2xl">{ui.summary}</h2></div><div role="group" aria-label="Language" className="inline-flex rounded-lg border border-slate-600 bg-[#0b1923] p-1">{([["en","English"],["hi","हिंदी"],["kn","ಕನ್ನಡ"]] as const).map(([code,name])=><button key={code} type="button" aria-pressed={language===code} onClick={()=>setLanguage(code)} className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition ${language===code?"bg-teal-400 text-slate-950":"text-slate-300 hover:bg-slate-800"}`}>{name}</button>)}</div></div>
             <div className="mt-4 flex flex-wrap items-center gap-2"><button type="button" onClick={playSummary} disabled={!allChunks.length||narration==="playing"||!('speechSynthesis' in window)||translationStatus==="loading"||language!==visibleLanguage} className="inline-flex items-center gap-2 rounded-lg bg-teal-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300 disabled:cursor-default disabled:opacity-60">{!('speechSynthesis' in window)?<VolumeX size={16}/>:<Play size={16}/>} {narration==="paused"?ui.resume:narration==="playing"?ui.reading:ui.listen}</button><button type="button" onClick={pauseSummary} disabled={narration!=="playing"} className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2.5 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-40"><Pause size={15}/>{ui.pause}</button><button type="button" onClick={stopNarration} disabled={narration==="idle"} className="inline-flex items-center gap-2 rounded-lg border border-slate-600 px-3 py-2.5 text-sm text-slate-200 hover:bg-slate-800 disabled:opacity-40"><Square size={13}/>{ui.stop}</button></div>
-            {translationStatus==="loading"&&<p role="status" className="mt-3 text-xs text-teal-200">{labels[language].loading}</p>}{translationStatus==="error"&&<p role="alert" className="mt-3 text-xs text-amber-300">{labels[language].error}</p>}
+            {translationStatus==="loading"&&<p role="status" className="mt-3 text-xs text-teal-200">{labels[language].loading}</p>}{translationStatus==="error"&&<p role="alert" className="mt-3 text-xs text-amber-300">{labels[language].error}{translationState?.detail?<span className="block mt-1 text-amber-200/80">{translationState.detail}</span>:null}</p>}
             {narrationError&&<p role="alert" className="mt-3 text-xs text-amber-300">{narrationError}</p>}{narration!=="idle"&&<p aria-live="polite" className="mt-3 text-xs text-teal-200">{narration==="paused"?ui.paused:ui.reading} · {visibleLanguage==="hi"?"भाग":visibleLanguage==="kn"?"ಭಾಗ":"Part"} {Math.min(narrationChunk+1,allChunks.length)} {visibleLanguage==="hi"?"में से":visibleLanguage==="kn"?"ರಲ್ಲಿ":"of"} {allChunks.length}</p>}
             {!('speechSynthesis' in window)&&<p role="status" className="mt-3 text-xs text-amber-200">{ui.narrationUnavailable}</p>}
           </header>

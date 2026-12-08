@@ -123,6 +123,10 @@ class AnalysisJobStore:
             rows = db.execute("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at").fetchall()
         return [dict(r) for r in rows]
 
+    def processing_ids(self) -> list[str]:
+        with self._connect() as db:
+            return [r[0] for r in db.execute("SELECT document_id FROM jobs WHERE status='processing'").fetchall()]
+
     def claim(self, document_id: str) -> bool:
         with self._connect() as db:
             cur = db.execute("UPDATE jobs SET status='processing', stage='Starting analysis', updated_at=CURRENT_TIMESTAMP WHERE document_id=? AND status='queued'", (document_id,))

@@ -32,7 +32,7 @@ from .orchestrator import (
 )
 from .pdf_highlighter import render_highlighted_page, render_page_thumbnail
 from .jobs import AnalysisJobStore
-from .translation import TranslationError, translate_sections
+from .translation import TranslationError, provider_status, translate_sections
 
 load_dotenv(REPO_ROOT / ".env", override=False)
 load_dotenv(REPO_ROOT / "backend" / ".env", override=False)
@@ -172,6 +172,7 @@ def create_app() -> FastAPI:
             "nli_available": engine.nli is not None,
             "ocr_available": ocr_available,
             "tesseract_version": tesseract_version,
+            "translation": provider_status(),
             "notices": notices,
         }
 
@@ -240,8 +241,16 @@ def create_app() -> FastAPI:
         # evidence are fetched once from their dedicated/result endpoints.
         status_partial = {key: value for key, value in partial.items()
                           if key not in {"extracted_clause_items", "extracted_entity_items", "possible_contradictions"}}
+        stage = job["stage"]
+        if job["status"] == "queued":
+            # Documents are analysed one at a time; say why this one is still at 0% instead of looking stuck.
+            ahead = sum(1 for j in jobs.pending() if j["created_at"] < job["created_at"] and j["document_id"] != document_id)
+            running = 1 if jobs.processing_ids() else 0
+            if ahead + running:
+                stage = f"Waiting for {ahead + running} earlier document(s) to finish analysing; this one starts next" \
+                    if ahead == 0 else f"Waiting in queue: {ahead + running} document(s) ahead of this one"
         return {"document_id": document_id, "filename": job["filename"], "total_pages": job["page_count"],
-                "status": job["status"], "stage": job["stage"], "progress": job["progress"],
+                "status": job["status"], "stage": stage, "progress": job["progress"],
                 "completed_stages": job["completed_stages"], "partial": status_partial,
                 "error": job["error"], "error_detail": job.get("error_detail"), "timings": job["timings"],
                 "created_at": job["created_at"], "updated_at": job["updated_at"]}
@@ -300,7 +309,8 @@ def create_app() -> FastAPI:
         if language not in {"hi", "kn"} or not isinstance(sections, list):
             raise HTTPException(status_code=400, detail="A supported language and summary sections are required.")
         try:
-            translated = await run_in_threadpool(translate_sections, document_id, language, sections)
+            include_evidence = payload.get("include_evidence", True) is not False
+            translated = await run_in_threadpool(translate_sections, document_id, language, sections, include_evidence)
             return {"language": language, "sections": translated}
         except TranslationError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc

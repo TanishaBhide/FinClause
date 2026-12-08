@@ -162,6 +162,9 @@ def create_engine(
         cache_dir=resolved_cache,
         local_files_only=offline,
         contradiction_threshold=threshold,
+        # Scoring every candidate pair took ~15 min for a 23-page agreement on CPU; the most similar
+        # pairs are scored first. 0 disables the cap.
+        max_nli_pairs=int(os.environ.get("FINCLAUSE_MAX_NLI_PAIRS", "120")),
     )
 
     if use_ml:
